@@ -284,10 +284,10 @@ export const SIDEBAR_WIDTH = '16rem';
 export const SIDEBAR_WIDTH_MOBILE = '18rem';
 ```
 
-For multiple sidebars in your application, you can use the `--sidebar-width` and `--sidebar-width-mobile` CSS variables in the `style` prop.
+For multiple sidebars in your application, you can use the `--sidebar-width` CSS variable in the `style` prop.
 
 ```svelte
-<Sidebar.Provider style="--sidebar-width: 20rem; --sidebar-width-mobile: 20rem;">
+<Sidebar.Provider style="--sidebar-width: 20rem;">
 	<Sidebar.Root />
 </Sidebar.Provider>
 ```

@@ -32,6 +32,7 @@ Values in `:root` are for light mode and values in `.dark` are for dark mode. Th
 
 .dark {
 	--background: oklch(0.39 0.045 295);
+	--primary: oklch(0.73 0.15 295);
 	--card: oklch(0.285 0.016 295);
 }
 ```

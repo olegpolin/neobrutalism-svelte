@@ -9,7 +9,7 @@ description: How to set up your project and add components.
 
 ## Create a project
 
-Create a SvelteKit project with Tailwind CSS. The default answers work for every prompt:
+The components need Svelte 5.56 or later. Create a SvelteKit project with Tailwind CSS. The default answers work for every prompt:
 
 ```
 npx sv create my-app --add tailwindcss

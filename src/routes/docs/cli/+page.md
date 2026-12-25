@@ -9,7 +9,7 @@ description: Use the shadcn-svelte CLI to add components to your project.
 
 ## init
 
-Set up a project. This installs dependencies, adds the `cn` util and creates the CSS variables.:
+Set up a project. This installs dependencies, adds the `cn` util and creates the CSS variables:
 
 ```
 npx shadcn-svelte@latest init --preset b0

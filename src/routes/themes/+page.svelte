@@ -7,7 +7,8 @@
 	import Seo from '#lib/components/seo.svelte';
 	import Showcase from '#lib/components/showcase/showcase.svelte';
 	import ThemeSwatches from '#lib/components/theme-swatches.svelte';
-	import { radii, themeCode, themes } from '#lib/themes.js';
+	import { themeCode } from '#lib/theme-code.js';
+	import { radii, themes } from '#lib/themes.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
@@ -18,6 +19,7 @@
 
 	let radius = $state(defaultRadius);
 	let copied = $state(false);
+	let timeout: ReturnType<typeof setTimeout>;
 
 	const name = $derived(theme.current || themes[0]);
 
@@ -39,7 +41,8 @@
 	async function copy() {
 		await navigator.clipboard.writeText(themeCode(name, radius));
 		copied = true;
-		setTimeout(() => (copied = false), 2000);
+		clearTimeout(timeout);
+		timeout = setTimeout(() => (copied = false), 2000);
 	}
 </script>
 

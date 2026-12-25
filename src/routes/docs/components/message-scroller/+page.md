@@ -99,7 +99,10 @@ description: A chat scroll container that anchors turns, opens saved transcripts
 					<MessageScroller.Viewport>
 						<MessageScroller.Content aria-busy={streaming} class="p-(--card-spacing)">
 							{#each messages as message (message.id)}
-								<MessageScroller.Item messageId={message.id} scrollAnchor={message.role === 'user'}>
+								<MessageScroller.Item
+									messageId={String(message.id)}
+									scrollAnchor={message.role === 'user'}
+								>
 									<Message.Root align={message.role === 'user' ? 'end' : 'start'}>
 										<Message.Content>
 											<Bubble.Root variant={message.role === 'user' ? 'default' : 'secondary'}>
@@ -291,7 +294,10 @@ In the following example, the user's message is anchored. When you send a new me
 					<MessageScroller.Viewport>
 						<MessageScroller.Content class="p-(--card-spacing)">
 							{#each messages as message (message.id)}
-								<MessageScroller.Item messageId={message.id} scrollAnchor={message.role === anchor}>
+								<MessageScroller.Item
+									messageId={String(message.id)}
+									scrollAnchor={message.role === anchor}
+								>
 									<Message.Root align={message.role === 'user' ? 'end' : 'start'}>
 										<Message.Content>
 											<Bubble.Root variant={message.role === 'user' ? 'default' : 'secondary'}>
@@ -543,7 +549,10 @@ Adjust the peek amount in the example below to see how it affects the conversati
 				<MessageScroller.Viewport>
 					<MessageScroller.Content aria-busy={streaming} class="p-(--card-spacing)">
 						{#each messages as message (message.id)}
-							<MessageScroller.Item messageId={message.id} scrollAnchor={message.role === 'user'}>
+							<MessageScroller.Item
+								messageId={String(message.id)}
+								scrollAnchor={message.role === 'user'}
+							>
 								<Message.Root align={message.role === 'user' ? 'end' : 'start'}>
 									<Message.Content>
 										<Bubble.Root variant={message.role === 'user' ? 'default' : 'secondary'}>
@@ -689,7 +698,10 @@ follow-output takes over from the anchor.
 					<MessageScroller.Viewport>
 						<MessageScroller.Content aria-busy={streaming} class="p-(--card-spacing)">
 							{#each messages as message (message.id)}
-								<MessageScroller.Item messageId={message.id} scrollAnchor={message.role === 'user'}>
+								<MessageScroller.Item
+									messageId={String(message.id)}
+									scrollAnchor={message.role === 'user'}
+								>
 									<Message.Root align={message.role === 'user' ? 'end' : 'start'}>
 										<Message.Content>
 											<Bubble.Root variant={message.role === 'user' ? 'default' : 'secondary'}>
@@ -1507,7 +1519,7 @@ rows.
 			<MessageScroller.Content class="block min-h-full">
 				<div class="relative w-full" style="height: {virtualizer.getTotalSize()}px">
 					{#each virtualizer.getVirtualItems() as virtualItem (virtualItem.key)}
-						{@const message = messages[virtualItem.index]}
+						{const message = $derived(messages[virtualItem.index])}
 						{#if message}
 							<div
 								data-index={virtualItem.index}

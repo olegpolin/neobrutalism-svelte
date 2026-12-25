@@ -3,7 +3,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 
 	function onkeydown(e: KeyboardEvent) {
-		if (e.key.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+		if (e.key?.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
 		// Ignore typing in fields and type-to-select in menus.
 		if (
 			(e.target as Element).closest(
