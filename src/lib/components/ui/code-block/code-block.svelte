@@ -2,7 +2,7 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const codeBlockVariants = tv({
-		base: 'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg border bg-card text-sm data-[size=sm]:text-xs',
+		base: 'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg border bg-card text-sm outline-offset-2 outline-ring has-[pre:focus-visible]:outline-3 data-[size=sm]:text-xs',
 		variants: {
 			variant: {
 				default: 'text-card-foreground',

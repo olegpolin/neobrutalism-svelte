@@ -124,6 +124,21 @@
 			animation-iteration-count: 1 !important;
 		}
 	}
+
+	/* Windows high contrast removes backgrounds, so mark the selected items again. */
+	@media (forced-colors: active) {
+		:is([data-highlighted], [data-selected], [data-state='on'], [aria-current]),
+		[role='tab'][data-state='active'] {
+			forced-color-adjust: none;
+			background: Highlight !important;
+			color: HighlightText !important;
+		}
+
+		/* The real input is hidden behind the cells with transparent text. */
+		[data-slot='input-otp'] {
+			forced-color-adjust: none;
+		}
+	}
 }
 
 @layer components {

@@ -55,7 +55,7 @@
 	tabindex={0}
 	style="counter-reset: line {startLine - 1};{style ?? ''}"
 	class={cn(
-		'min-h-0 min-w-0 scrollbar-thin overflow-auto p-3 text-start font-mono leading-relaxed group-data-[size=sm]/code-block:p-2.5 focus-visible:-outline-offset-3 data-wrap:wrap-anywhere data-wrap:whitespace-pre-wrap',
+		'min-h-0 min-w-0 scrollbar-thin overflow-auto p-3 text-start font-mono leading-relaxed outline-none group-data-[size=sm]/code-block:p-2.5 data-wrap:wrap-anywhere data-wrap:whitespace-pre-wrap',
 		className
 	)}
 	{...restProps}>{@render content()}</pre>

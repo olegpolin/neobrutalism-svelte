@@ -14,9 +14,11 @@
 
 	const emblaCtx = getEmblaContext('<Carousel.Content/>');
 
-	const options = $derived<CarouselOptions>({
+	const getOptions = (): CarouselOptions => ({
 		container: '[data-embla-container]',
 		slides: '[data-embla-slide]',
+		direction: document.dir === 'rtl' ? 'rtl' : 'ltr',
+		breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
 		...emblaCtx.options,
 		axis: emblaCtx.orientation === 'horizontal' ? 'x' : 'y'
 	});
@@ -25,7 +27,10 @@
 <div
 	data-slot="carousel-content"
 	class="-m-1.5 overflow-hidden p-1.5"
-	{@attach fromAction(emblaCarouselSvelte, () => ({ options, plugins: emblaCtx.plugins }))}
+	{@attach fromAction(emblaCarouselSvelte, () => ({
+		options: getOptions(),
+		plugins: emblaCtx.plugins
+	}))}
 	{...{ onemblaInit: emblaCtx.onInit }}
 >
 	<div

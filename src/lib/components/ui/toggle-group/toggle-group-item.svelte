@@ -23,7 +23,7 @@
 	data-size={ctx.size || size}
 	data-spacing={ctx.spacing}
 	class={cn(
-		'shrink-0 focus-visible:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=default]:not-first:-ms-0.5 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=default]:not-first:-mt-0.5 data-[spacing=0]:data-[variant=outline]:rounded-none group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-t-0',
+		'shrink-0 focus-visible:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=default]:not-first:-ms-0.5 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=default]:not-first:-mt-0.5 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:rounded-s-none group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-s-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:not-last:rounded-e-none group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:rounded-t-none group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-t-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:not-last:rounded-b-none',
 		toggleVariants({
 			variant: ctx.variant || variant,
 			size: ctx.size || size

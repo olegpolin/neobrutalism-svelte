@@ -15,7 +15,7 @@
 	bind:ref
 	data-slot="progress"
 	class={cn(
-		'relative flex h-4 w-full items-center overflow-hidden rounded-lg border bg-card',
+		'relative flex h-4 w-full items-center overflow-hidden rounded-lg border bg-card rtl:-scale-x-100',
 		className
 	)}
 	{value}
