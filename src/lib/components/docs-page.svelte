@@ -34,11 +34,13 @@
 		children: Snippet;
 	} = $props();
 
+	const sources = import.meta.glob('/src/lib/components/ui/*/index.ts');
 	const pages = docsNav.flatMap((group) => group.items);
 	const index = $derived(pages.findIndex(({ href }) => href === page.url.pathname));
 	const previous = $derived(pages[index - 1]);
 	const next = $derived(pages[index + 1]);
-	const component = $derived(page.url.pathname.match(/^\/docs\/components\/(.+)/)?.[1]);
+	const component = $derived(page.url.pathname.split('/')[3]);
+	const hasSource = $derived(`/src/lib/components/ui/${component}/index.ts` in sources);
 	const headings = $derived(plugin_data?.toc?.headings ?? []);
 </script>
 
@@ -51,7 +53,7 @@
 			<p class="text-lg text-balance text-muted-foreground">
 				{description}
 			</p>
-			{#if doc || api || component}
+			{#if doc || api || hasSource}
 				<div class="flex flex-wrap gap-2 pt-4">
 					{#if doc}
 						<Badge href={doc} target="_blank" rel="noreferrer" variant="outline">
@@ -63,7 +65,7 @@
 							API Reference <ArrowUpRightIcon data-icon="inline-end" />
 						</Badge>
 					{/if}
-					{#if component}
+					{#if hasSource}
 						<Badge
 							href="{siteConfig.github}/tree/main/src/lib/components/ui/{component}"
 							target="_blank"

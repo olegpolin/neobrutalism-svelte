@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { docsNav } from '#lib/navigation.js';
+	import { Toaster } from '#lib/components/ui/sonner/index.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
+
+<Toaster />
 
 <div class="flex flex-1 items-start">
 	<nav
