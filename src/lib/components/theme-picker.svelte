@@ -1,0 +1,19 @@
+<script lang="ts">
+	import PaletteIcon from '@lucide/svelte/icons/palette';
+	import { buttonVariants } from '#lib/components/ui/button/index.js';
+	import * as Popover from '#lib/components/ui/popover/index.js';
+	import ThemeSwatches from '#lib/components/theme-swatches.svelte';
+</script>
+
+<Popover.Root>
+	<Popover.Trigger class={buttonVariants({ size: 'icon' })} aria-label="Change color">
+		<PaletteIcon />
+	</Popover.Trigger>
+	<Popover.Content align="end" class="w-auto">
+		<Popover.Header>
+			<Popover.Title>Color</Popover.Title>
+		</Popover.Header>
+		<ThemeSwatches />
+		<a href="/themes" class="text-sm underline decoration-2 underline-offset-4">Customize theme</a>
+	</Popover.Content>
+</Popover.Root>
