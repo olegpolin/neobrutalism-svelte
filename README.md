@@ -1,56 +1,42 @@
-# sv
+# neobrutalism-svelte
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Neobrutalist components for Svelte, based on [shadcn-svelte](https://www.shadcn-svelte.com). Thick borders, hard shadows and loud colors, in light and dark mode.
 
-## Creating a project
+**[neobrutalism-svelte.flenze.com](https://neobrutalism-svelte.flenze.com)**
 
-If you're seeing this, you've probably already done this step. Congrats!
+[![The home page of neobrutalism-svelte](static/showcase.png)](https://neobrutalism-svelte.flenze.com)
+
+## Usage
+
+Set up shadcn-svelte in a SvelteKit project with Tailwind CSS, then add the theme and any component:
 
 ```sh
-# create a new project
-npx sv create my-app
+npx shadcn-svelte@latest init --preset b0
+npx shadcn-svelte@latest add https://neobrutalism-svelte.flenze.com/r/theme.json
+npx shadcn-svelte@latest add https://neobrutalism-svelte.flenze.com/r/button.json
 ```
 
-To recreate this project with the same configuration:
+See the [installation guide](https://neobrutalism-svelte.flenze.com/docs/installation) for details, and the [themes page](https://neobrutalism-svelte.flenze.com/themes) for more colors.
+
+## Development
 
 ```sh
-# recreate this project
-npx sv@1.12.1 create --template minimal --types ts --add tailwindcss="plugins:none" prettier --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+| Path                         | What it holds                                           |
+| ---------------------------- | ------------------------------------------------------- |
+| `src/lib/components/ui`      | The components                                          |
+| `src/lib/components/blocks`  | Whole pages, listed in `src/lib/blocks.ts`              |
+| `src/lib/components/charts`  | Chart examples                                          |
+| `src/routes/layout.css`      | The theme                                               |
+| `src/routes/themes.css`      | The other colors                                        |
+| `src/routes/docs/components` | A page for each component. Blocks marked `run` are live |
+| `scripts/registry.js`        | Writes `registry.json` from the files above             |
 
-To create a production version of your app:
+`npm run build` generates the registry in `static/r` and builds the site. Run `npm run check` and `npm run lint` before you open a pull request.
 
-```sh
-npm run build
-```
+## Credits
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Built on [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) and inspired by [neobrutalism.dev](https://www.neobrutalism.dev). Their licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
