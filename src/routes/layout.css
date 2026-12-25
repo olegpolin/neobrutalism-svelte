@@ -15,18 +15,18 @@
 	--card-foreground: var(--foreground);
 	--popover: var(--card);
 	--popover-foreground: var(--foreground);
-	--primary: oklch(0.85 0.175 88);
+	--primary: oklch(0.85 0.174 88);
 	--primary-foreground: oklch(0.145 0 0);
 	--secondary: color-mix(in oklab, var(--primary) 35%, var(--card));
 	--secondary-foreground: var(--foreground);
 	--muted: color-mix(in oklab, var(--background), var(--foreground) 6%);
-	--muted-foreground: oklch(0.41 0.012 88);
+	--muted-foreground: oklch(0.38 0.012 88);
 	--accent: var(--primary);
 	--accent-foreground: var(--primary-foreground);
-	--destructive: oklch(0.52 0.21 27);
+	--destructive: oklch(0.45 0.18 27);
 	--border: oklch(0.145 0 0);
 	--input: var(--border);
-	--ring: oklch(0.58 0.22 262);
+	--ring: oklch(0.5 0.24 264);
 	--chart-1: var(--primary);
 	--chart-2: oklch(0.82 0.12 225);
 	--chart-3: oklch(0.64 0.21 25);
@@ -44,12 +44,14 @@
 }
 
 .dark {
-	--background: oklch(0.21 0.012 75);
+	--background: oklch(0.39 0.045 85);
 	--foreground: oklch(0.97 0.006 75);
-	--card: oklch(0.265 0.012 75);
-	--muted-foreground: oklch(0.78 0.012 75);
-	--destructive: oklch(0.76 0.13 22);
-	--border: oklch(0.9 0.012 90);
+	--card: oklch(0.285 0.016 85);
+	--muted: color-mix(in oklab, var(--background), var(--foreground) 12%);
+	--muted-foreground: oklch(0.89 0.012 88);
+	--destructive: oklch(0.8 0.1 20);
+	--border: oklch(0 0 0);
+	--ring: oklch(0.75 0.13 250);
 }
 
 @theme inline {
@@ -113,7 +115,7 @@
 		@apply bg-background font-medium text-foreground;
 	}
 	html {
-		@apply scroll-pt-20 font-sans;
+		@apply font-sans;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		*:not(.animate-spin) {
@@ -129,7 +131,7 @@
 		--typeset-size: 1rem;
 
 		:not(pre) > code {
-			@apply rounded-sm border bg-card px-1 py-0.5;
+			@apply rounded-sm border bg-card box-decoration-clone px-1 py-0.5;
 		}
 	}
 
@@ -142,7 +144,7 @@
 
 /* Grid paper behind component previews and page sections. */
 @utility paper {
-	--line: color-mix(in oklab, var(--border) 10%, transparent);
+	--line: color-mix(in oklab, var(--border) 12%, transparent);
 	background-image:
 		linear-gradient(var(--line) 1px, transparent 1px),
 		linear-gradient(90deg, var(--line) 1px, transparent 1px);

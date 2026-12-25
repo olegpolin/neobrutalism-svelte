@@ -1,19 +1,26 @@
-/* The color themes. Yellow repeats the defaults of layout.css. */
+/* The color themes. `<name>-duotone` pairs the same main color with a contrasting page. */
 
-[data-theme='yellow'] {
+[data-theme^='yellow'] {
 	--background: oklch(0.96 0.025 88);
-	--primary: oklch(0.85 0.175 88);
+	--primary: oklch(0.85 0.174 88);
 	--chart-2: oklch(0.82 0.12 225);
 	--chart-3: oklch(0.64 0.21 25);
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.74 0.19 150);
 }
-.dark[data-theme='yellow'] {
-	--background: oklch(0.21 0.012 75);
-	--card: oklch(0.265 0.012 75);
+.dark[data-theme^='yellow'] {
+	--background: oklch(0.39 0.045 85);
+	--card: oklch(0.285 0.016 85);
+}
+[data-theme='yellow-duotone'] {
+	--background: oklch(0.83 0.08 285);
+}
+.dark[data-theme='yellow-duotone'] {
+	--background: oklch(0.39 0.07 285);
+	--card: oklch(0.285 0.016 285);
 }
 
-[data-theme='orange'] {
+[data-theme^='orange'] {
 	--background: oklch(0.945 0.032 57);
 	--primary: oklch(0.76 0.165 57);
 	--chart-2: oklch(0.82 0.12 225);
@@ -21,12 +28,19 @@
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.82 0.11 355);
 }
-.dark[data-theme='orange'] {
-	--background: oklch(0.21 0.02 57);
-	--card: oklch(0.265 0.02 57);
+.dark[data-theme^='orange'] {
+	--background: oklch(0.39 0.065 52);
+	--card: oklch(0.285 0.016 52);
+}
+[data-theme='orange-duotone'] {
+	--background: oklch(0.83 0.09 235);
+}
+.dark[data-theme='orange-duotone'] {
+	--background: oklch(0.39 0.07 235);
+	--card: oklch(0.285 0.016 235);
 }
 
-[data-theme='red'] {
+[data-theme^='red'] {
 	--background: oklch(0.935 0.031 25);
 	--primary: oklch(0.69 0.19 25);
 	--chart-2: oklch(0.82 0.12 225);
@@ -34,12 +48,19 @@
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.82 0.11 355);
 }
-.dark[data-theme='red'] {
-	--background: oklch(0.21 0.02 25);
-	--card: oklch(0.265 0.02 25);
+.dark[data-theme^='red'] {
+	--background: oklch(0.39 0.045 25);
+	--card: oklch(0.285 0.016 25);
+}
+[data-theme='red-duotone'] {
+	--background: oklch(0.83 0.09 235);
+}
+.dark[data-theme='red-duotone'] {
+	--background: oklch(0.39 0.07 235);
+	--card: oklch(0.285 0.016 235);
 }
 
-[data-theme='pink'] {
+[data-theme^='pink'] {
 	--background: oklch(0.94 0.032 355);
 	--primary: oklch(0.78 0.145 355);
 	--chart-2: oklch(0.88 0.18 97);
@@ -47,12 +68,19 @@
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.74 0.19 150);
 }
-.dark[data-theme='pink'] {
-	--background: oklch(0.21 0.02 355);
-	--card: oklch(0.265 0.02 355);
+.dark[data-theme^='pink'] {
+	--background: oklch(0.39 0.045 355);
+	--card: oklch(0.285 0.016 355);
+}
+[data-theme='pink-duotone'] {
+	--background: oklch(0.9 0.1 165);
+}
+.dark[data-theme='pink-duotone'] {
+	--background: oklch(0.39 0.07 165);
+	--card: oklch(0.285 0.016 165);
 }
 
-[data-theme='fuchsia'] {
+[data-theme^='fuchsia'] {
 	--background: oklch(0.94 0.045 325);
 	--primary: oklch(0.76 0.2 325);
 	--chart-2: oklch(0.88 0.18 97);
@@ -60,12 +88,19 @@
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.72 0.12 185);
 }
-.dark[data-theme='fuchsia'] {
-	--background: oklch(0.21 0.02 325);
-	--card: oklch(0.265 0.02 325);
+.dark[data-theme^='fuchsia'] {
+	--background: oklch(0.39 0.045 325);
+	--card: oklch(0.285 0.016 325);
+}
+[data-theme='fuchsia-duotone'] {
+	--background: oklch(0.93 0.11 97);
+}
+.dark[data-theme='fuchsia-duotone'] {
+	--background: oklch(0.39 0.045 97);
+	--card: oklch(0.285 0.016 97);
 }
 
-[data-theme='violet'] {
+[data-theme^='violet'] {
 	--background: oklch(0.935 0.033 295);
 	--primary: oklch(0.73 0.15 295);
 	--chart-2: oklch(0.88 0.18 97);
@@ -73,12 +108,19 @@
 	--chart-4: oklch(0.82 0.12 225);
 	--chart-5: oklch(0.74 0.19 150);
 }
-.dark[data-theme='violet'] {
-	--background: oklch(0.21 0.02 295);
-	--card: oklch(0.265 0.02 295);
+.dark[data-theme^='violet'] {
+	--background: oklch(0.39 0.045 295);
+	--card: oklch(0.285 0.016 295);
+}
+[data-theme='violet-duotone'] {
+	--background: oklch(0.9 0.1 165);
+}
+.dark[data-theme='violet-duotone'] {
+	--background: oklch(0.39 0.07 165);
+	--card: oklch(0.285 0.016 165);
 }
 
-[data-theme='blue'] {
+[data-theme^='blue'] {
 	--background: oklch(0.935 0.03 258);
 	--primary: oklch(0.71 0.15 258);
 	--chart-2: oklch(0.88 0.18 97);
@@ -86,12 +128,19 @@
 	--chart-4: oklch(0.82 0.11 355);
 	--chart-5: oklch(0.74 0.19 150);
 }
-.dark[data-theme='blue'] {
-	--background: oklch(0.21 0.02 258);
-	--card: oklch(0.265 0.02 258);
+.dark[data-theme^='blue'] {
+	--background: oklch(0.39 0.045 258);
+	--card: oklch(0.285 0.016 258);
+}
+[data-theme='blue-duotone'] {
+	--background: oklch(0.86 0.09 60);
+}
+.dark[data-theme='blue-duotone'] {
+	--background: oklch(0.39 0.06 57);
+	--card: oklch(0.285 0.016 57);
 }
 
-[data-theme='sky'] {
+[data-theme^='sky'] {
 	--background: oklch(0.94 0.037 225);
 	--primary: oklch(0.8 0.135 225);
 	--chart-2: oklch(0.88 0.18 97);
@@ -99,12 +148,19 @@
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.74 0.19 150);
 }
-.dark[data-theme='sky'] {
-	--background: oklch(0.21 0.02 225);
-	--card: oklch(0.265 0.02 225);
+.dark[data-theme^='sky'] {
+	--background: oklch(0.39 0.045 225);
+	--card: oklch(0.285 0.016 225);
+}
+[data-theme='sky-duotone'] {
+	--background: oklch(0.83 0.08 285);
+}
+.dark[data-theme='sky-duotone'] {
+	--background: oklch(0.39 0.07 285);
+	--card: oklch(0.285 0.016 285);
 }
 
-[data-theme='teal'] {
+[data-theme^='teal'] {
 	--background: oklch(0.945 0.045 183);
 	--primary: oklch(0.8 0.135 183);
 	--chart-2: oklch(0.64 0.21 25);
@@ -112,12 +168,19 @@
 	--chart-4: oklch(0.68 0.24 335);
 	--chart-5: oklch(0.76 0.165 57);
 }
-.dark[data-theme='teal'] {
-	--background: oklch(0.21 0.02 183);
-	--card: oklch(0.265 0.02 183);
+.dark[data-theme^='teal'] {
+	--background: oklch(0.39 0.045 183);
+	--card: oklch(0.285 0.016 183);
+}
+[data-theme='teal-duotone'] {
+	--background: oklch(0.86 0.09 60);
+}
+.dark[data-theme='teal-duotone'] {
+	--background: oklch(0.39 0.06 57);
+	--card: oklch(0.285 0.016 57);
 }
 
-[data-theme='green'] {
+[data-theme^='green'] {
 	--background: oklch(0.945 0.055 152);
 	--primary: oklch(0.8 0.19 152);
 	--chart-2: oklch(0.62 0.2 292);
@@ -125,12 +188,19 @@
 	--chart-4: oklch(0.64 0.21 25);
 	--chart-5: oklch(0.82 0.12 225);
 }
-.dark[data-theme='green'] {
-	--background: oklch(0.21 0.02 152);
-	--card: oklch(0.265 0.02 152);
+.dark[data-theme^='green'] {
+	--background: oklch(0.39 0.045 152);
+	--card: oklch(0.285 0.016 152);
+}
+[data-theme='green-duotone'] {
+	--background: oklch(0.86 0.09 60);
+}
+.dark[data-theme='green-duotone'] {
+	--background: oklch(0.39 0.06 57);
+	--card: oklch(0.285 0.016 57);
 }
 
-[data-theme='lime'] {
+[data-theme^='lime'] {
 	--background: oklch(0.96 0.065 125);
 	--primary: oklch(0.88 0.205 125);
 	--chart-2: oklch(0.82 0.12 225);
@@ -138,12 +208,19 @@
 	--chart-4: oklch(0.62 0.2 292);
 	--chart-5: oklch(0.82 0.11 355);
 }
-.dark[data-theme='lime'] {
-	--background: oklch(0.21 0.014 135);
-	--card: oklch(0.265 0.014 135);
+.dark[data-theme^='lime'] {
+	--background: oklch(0.39 0.06 128);
+	--card: oklch(0.285 0.016 128);
+}
+[data-theme='lime-duotone'] {
+	--background: oklch(0.83 0.09 235);
+}
+.dark[data-theme='lime-duotone'] {
+	--background: oklch(0.39 0.07 235);
+	--card: oklch(0.285 0.016 235);
 }
 
-[data-theme='bone'] {
+[data-theme^='bone'] {
 	--background: oklch(0.955 0.012 80);
 	--primary: oklch(0.8 0.05 80);
 	--chart-2: oklch(0.62 0.2 292);
@@ -151,7 +228,14 @@
 	--chart-4: oklch(0.82 0.12 225);
 	--chart-5: oklch(0.88 0.205 125);
 }
-.dark[data-theme='bone'] {
-	--background: oklch(0.21 0.006 75);
-	--card: oklch(0.265 0.006 75);
+.dark[data-theme^='bone'] {
+	--background: oklch(0.39 0.012 75);
+	--card: oklch(0.285 0.016 75);
+}
+[data-theme='bone-duotone'] {
+	--background: oklch(0.93 0.11 97);
+}
+.dark[data-theme='bone-duotone'] {
+	--background: oklch(0.39 0.045 97);
+	--card: oklch(0.285 0.016 97);
 }
