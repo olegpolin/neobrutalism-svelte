@@ -3,7 +3,7 @@
 	import { cn } from '#lib/utils.js';
 
 	export const navigationMenuTriggerStyle = tv({
-		base: 'hover:bg-muted focus:bg-muted data-open:hover:bg-muted data-open:focus:bg-muted data-open:bg-muted/50 focus-visible:ring-ring/50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all focus-visible:ring-3 focus-visible:outline-1 disabled:opacity-50 group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center outline-none disabled:pointer-events-none'
+		base: 'group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center gap-1 rounded-lg border border-transparent px-3 text-sm font-medium hover:bg-muted disabled:pointer-events-none disabled:opacity-50 data-open:border-border data-open:bg-primary data-open:hover:bg-primary data-open:text-primary-foreground'
 	});
 </script>
 
@@ -21,12 +21,12 @@
 <NavigationMenuPrimitive.Trigger
 	bind:ref
 	data-slot="navigation-menu-trigger"
-	class={cn(navigationMenuTriggerStyle(), 'group', className)}
+	class={cn(navigationMenuTriggerStyle(), className)}
 	{...restProps}
 >
 	{@render children?.()}
 	<ChevronDownIcon
-		class="relative top-px ml-1 size-3 transition duration-300 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
+		class="size-4 transition-transform duration-100 group-data-open/navigation-menu-trigger:rotate-180"
 		aria-hidden="true"
 	/>
 </NavigationMenuPrimitive.Trigger>

@@ -12,6 +12,6 @@
 <DrawerPrimitive.Title
 	bind:ref
 	data-slot="drawer-title"
-	class={cn('text-base font-medium text-foreground', className)}
+	class={cn('text-lg leading-tight font-bold', className)}
 	{...restProps}
 />

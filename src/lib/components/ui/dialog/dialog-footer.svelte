@@ -19,7 +19,7 @@
 	bind:this={ref}
 	data-slot="dialog-footer"
 	class={cn(
-		'-mx-5 -mb-5 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-background px-5 py-4 sm:flex-row sm:justify-end',
+		'-mx-5 -mb-5 flex flex-col-reverse gap-3 border-t bg-background px-5 py-4 sm:flex-row sm:justify-end',
 		className
 	)}
 	{...restProps}

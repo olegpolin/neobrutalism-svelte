@@ -15,8 +15,7 @@
 	bind:ref
 	data-slot="command-item"
 	class={cn(
-		"group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
-		'data-disabled:pointer-events-none data-disabled:opacity-50',
+		"group/command-item relative flex cursor-default items-center gap-1.5 rounded-sm border border-transparent px-2 py-1 text-sm outline-none select-none data-selected:border-border data-selected:bg-accent data-selected:text-accent-foreground data-selected:[--muted-foreground:currentColor] data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		className
 	)}
 	{...restProps}

@@ -25,5 +25,5 @@
 	{...restProps}
 >
 	{@render children?.()}
-	<ChevronDownIcon class="pointer-events-none size-4" />
+	<ChevronDownIcon />
 </SelectPrimitive.Trigger>

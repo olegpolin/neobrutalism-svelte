@@ -7,7 +7,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		sideOffset = 4,
+		sideOffset = 8,
 		align = 'center',
 		portalProps,
 		...restProps
@@ -22,6 +22,7 @@
 		data-slot="popover-content"
 		{sideOffset}
 		{align}
+		collisionPadding={8}
 		class={cn(
 			'z-50 flex w-72 flex-col gap-2.5 rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-md outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
 			className

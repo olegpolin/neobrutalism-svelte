@@ -12,6 +12,6 @@
 <MenubarPrimitive.Separator
 	bind:ref
 	data-slot="menubar-separator"
-	class={cn('-mx-1 my-1 h-px bg-border', className)}
+	class={cn('-mx-1 my-1 h-0.5 bg-border', className)}
 	{...restProps}
 />
