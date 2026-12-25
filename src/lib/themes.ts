@@ -19,8 +19,7 @@ export const radii = ['0px', '5px', '10px'];
 const duotone = '-duotone';
 
 /** Splits a theme name into its color and whether it is a duotone. */
-export function parseTheme(name?: string) {
-	const theme = name || themes[0];
+export function parseTheme(theme = '') {
 	return { color: theme.replace(duotone, ''), isDuotone: theme.endsWith(duotone) };
 }
 

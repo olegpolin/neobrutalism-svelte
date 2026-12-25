@@ -31,7 +31,7 @@
 				size="sm"
 				{href}
 				aria-current={href === current ? 'page' : undefined}
-				class="aria-[current]:border-border aria-[current]:bg-primary aria-[current]:text-primary-foreground"
+				class="focus-visible:z-10 aria-[current]:border-border aria-[current]:bg-primary aria-[current]:text-primary-foreground"
 			>
 				{title}
 			</Button>

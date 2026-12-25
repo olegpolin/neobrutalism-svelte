@@ -17,7 +17,8 @@
 	const description = 'Pick a color, a color mode and corners, then copy the CSS to your project.';
 	const defaultRadius = '5px';
 
-	let radius = $state(defaultRadius);
+	// Empty until the saved choice is known, so the default doesn't flash.
+	let radius = $state('');
 	let copied = $state(false);
 	let timeout: ReturnType<typeof setTimeout>;
 

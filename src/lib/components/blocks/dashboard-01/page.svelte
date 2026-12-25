@@ -12,7 +12,7 @@
 <Sidebar.Provider>
 	<AppSidebar />
 	<Sidebar.Inset class="@container/main min-w-0">
-		<header class="flex h-14 shrink-0 items-center gap-2 border-b px-4 md:px-6">
+		<header class="flex min-h-14 shrink-0 flex-wrap items-center gap-2 border-b px-4 py-2 md:px-6">
 			<Sidebar.Trigger class="-ms-1" />
 			<Separator orientation="vertical" class="me-2 data-vertical:h-5 data-vertical:self-auto" />
 			<h1 class="text-lg font-bold">Dashboard</h1>

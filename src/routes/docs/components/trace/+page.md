@@ -97,7 +97,7 @@ description: The building block for reasoning, tool calls, sources and more.
 						{#each sources as source (source.url)}
 							<a href={source.url} target="_blank" rel="noreferrer">
 								<Trace.Line>
-									<Trace.Title>
+									<Trace.Title class="relative">
 										{source.title}
 										<span class="sr-only"> (opens in a new tab)</span>
 									</Trace.Title>
@@ -435,7 +435,7 @@ Wrap the `Trace.Line` in an anchor. For a new tab, use an arrow-up-right icon an
 			<Trace.Icon>
 				<GlobeIcon />
 			</Trace.Icon>
-			<Trace.Title>
+			<Trace.Title class="relative">
 				Install Astro | docs.astro.build
 				<span class="sr-only"> (opens in a new tab)</span>
 			</Trace.Title>
@@ -450,7 +450,7 @@ Wrap the `Trace.Line` in an anchor. For a new tab, use an arrow-up-right icon an
 ```svelte
 <a href="https://docs.astro.build" target="_blank" rel="noreferrer">
 	<Trace.Line>
-		<Trace.Title>
+		<Trace.Title class="relative">
 			Install Astro
 			<span class="sr-only"> (opens in a new tab)</span>
 		</Trace.Title>
@@ -514,7 +514,7 @@ Wrap the `Trace.Line` in the dialog's trigger. The dialog owns its open state, E
 							<Trace.Icon>
 								<GlobeIcon />
 							</Trace.Icon>
-							<Trace.Title>
+							<Trace.Title class="relative">
 								{result.title}
 								<span class="sr-only"> (opens in a new tab)</span>
 							</Trace.Title>
@@ -663,7 +663,7 @@ A collapsible row whose detail is a `Trace.Root` of link rows.
 							<Trace.Icon>
 								<GlobeIcon />
 							</Trace.Icon>
-							<Trace.Title>
+							<Trace.Title class="relative">
 								{source.title}
 								<span class="sr-only"> (opens in a new tab)</span>
 							</Trace.Title>

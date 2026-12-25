@@ -16,7 +16,9 @@ api: https://bits-ui.com/docs/components/link-preview#api-reference
 </script>
 
 <HoverCard.Root openDelay={10} closeDelay={100}>
-	<HoverCard.Trigger class={buttonVariants({ variant: 'link' })}>Hover Here</HoverCard.Trigger>
+	<HoverCard.Trigger href="#top" class={buttonVariants({ variant: 'link' })}>
+		Hover Here
+	</HoverCard.Trigger>
 	<HoverCard.Content class="flex w-64 flex-col gap-0.5">
 		<div class="font-bold">@sveltejs</div>
 		<div>Cybernetically enhanced web apps – created and maintained by @vercel.</div>
@@ -37,7 +39,7 @@ api: https://bits-ui.com/docs/components/link-preview#api-reference
 </script>
 
 <HoverCard.Root>
-	<HoverCard.Trigger>Hover</HoverCard.Trigger>
+	<HoverCard.Trigger href="/docs">Hover</HoverCard.Trigger>
 	<HoverCard.Content>SvelteKit - Web development, streamlined</HoverCard.Content>
 </HoverCard.Root>
 ```
@@ -48,7 +50,7 @@ Use `openDelay` and `closeDelay` on `HoverCard.Root` to control when the card op
 
 ```svelte
 <HoverCard.Root openDelay={100} closeDelay={200}>
-	<HoverCard.Trigger>Hover</HoverCard.Trigger>
+	<HoverCard.Trigger href="/docs">Hover</HoverCard.Trigger>
 	<HoverCard.Content>Content</HoverCard.Content>
 </HoverCard.Root>
 ```
@@ -59,7 +61,7 @@ Use the `side` and `align` props on `HoverCard.Content` to control placement.
 
 ```svelte
 <HoverCard.Root>
-	<HoverCard.Trigger>Hover</HoverCard.Trigger>
+	<HoverCard.Trigger href="/docs">Hover</HoverCard.Trigger>
 	<HoverCard.Content side="top" align="start">Content</HoverCard.Content>
 </HoverCard.Root>
 ```
@@ -77,7 +79,10 @@ Use the `side` and `align` props on `HoverCard.Content` to control placement.
 <div class="flex flex-wrap justify-center gap-4">
 	{#each HOVER_CARD_SIDES as side (side)}
 		<HoverCard.Root openDelay={100} closeDelay={100}>
-			<HoverCard.Trigger class={buttonVariants({ variant: 'outline', class: 'capitalize' })}>
+			<HoverCard.Trigger
+				href="#top"
+				class={buttonVariants({ variant: 'outline', class: 'capitalize' })}
+			>
 				{side}
 			</HoverCard.Trigger>
 			<HoverCard.Content {side} class="w-48">

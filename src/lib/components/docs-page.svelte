@@ -81,7 +81,7 @@
 		<div class="typeset">
 			{@render children()}
 		</div>
-		<footer class="flex justify-between py-6">
+		<footer class="flex flex-wrap justify-between gap-4 py-6">
 			{#if previous}
 				<Button variant="outline" href={previous.href}>
 					<ArrowLeftIcon data-icon="inline-start" />

@@ -14,7 +14,7 @@
 		class="w-full"
 		aria-label="Color mode"
 		bind:value={
-			() => (current.isDuotone ? 'duotone' : 'monochromatic'),
+			() => current.color && (current.isDuotone ? 'duotone' : 'monochromatic'),
 			(value) => value && setTheme(themeName(current.color, value === 'duotone'))
 		}
 	>

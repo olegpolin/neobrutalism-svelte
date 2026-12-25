@@ -212,7 +212,7 @@ Use negative margins with `-mx-(--card-spacing)` to make content go edge to edge
 	</Card.Header>
 	<Card.Content class="-mb-(--card-spacing)">
 		<div
-			class="-mx-(--card-spacing) max-h-48 space-y-4 overflow-y-scroll border-t bg-muted px-(--card-spacing) py-4 text-sm leading-relaxed"
+			class="-mx-(--card-spacing) max-h-48 space-y-4 overflow-y-scroll border-t bg-muted px-(--card-spacing) py-4 text-sm leading-relaxed focus-visible:-outline-offset-3"
 		>
 			<p>
 				These terms govern your use of the workspace, including access to shared documents, project
