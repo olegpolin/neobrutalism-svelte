@@ -98,19 +98,19 @@ api: https://bits-ui.com/docs/components/navigation-menu#api-reference
 			<NavigationMenu.Content>
 				<ul class="w-48">
 					<li>
-						<NavigationMenu.Link href="#">
+						<NavigationMenu.Link href="#top">
 							<CircleAlertIcon />
 							Backlog
 						</NavigationMenu.Link>
 					</li>
 					<li>
-						<NavigationMenu.Link href="#">
+						<NavigationMenu.Link href="#top">
 							<CircleDashedIcon />
 							To Do
 						</NavigationMenu.Link>
 					</li>
 					<li>
-						<NavigationMenu.Link href="#">
+						<NavigationMenu.Link href="#top">
 							<CircleCheckIcon />
 							Done
 						</NavigationMenu.Link>
@@ -182,9 +182,9 @@ All panels share one viewport that resizes between them. Set `viewport={false}` 
 			<NavigationMenu.Trigger>Product</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="w-40">
-					<li><NavigationMenu.Link href="#">Features</NavigationMenu.Link></li>
-					<li><NavigationMenu.Link href="#">Pricing</NavigationMenu.Link></li>
-					<li><NavigationMenu.Link href="#">Changelog</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Features</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Pricing</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Changelog</NavigationMenu.Link></li>
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
@@ -192,8 +192,8 @@ All panels share one viewport that resizes between them. Set `viewport={false}` 
 			<NavigationMenu.Trigger>Company</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="w-40">
-					<li><NavigationMenu.Link href="#">About</NavigationMenu.Link></li>
-					<li><NavigationMenu.Link href="#">Careers</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">About</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Careers</NavigationMenu.Link></li>
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
@@ -216,9 +216,9 @@ Add `NavigationMenu.Indicator` to the list to point at the open trigger. It work
 			<NavigationMenu.Trigger>Product</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="w-40">
-					<li><NavigationMenu.Link href="#">Features</NavigationMenu.Link></li>
-					<li><NavigationMenu.Link href="#">Pricing</NavigationMenu.Link></li>
-					<li><NavigationMenu.Link href="#">Changelog</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Features</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Pricing</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Changelog</NavigationMenu.Link></li>
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
@@ -226,8 +226,8 @@ Add `NavigationMenu.Indicator` to the list to point at the open trigger. It work
 			<NavigationMenu.Trigger>Company</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="w-40">
-					<li><NavigationMenu.Link href="#">About</NavigationMenu.Link></li>
-					<li><NavigationMenu.Link href="#">Careers</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">About</NavigationMenu.Link></li>
+					<li><NavigationMenu.Link href="#top">Careers</NavigationMenu.Link></li>
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>

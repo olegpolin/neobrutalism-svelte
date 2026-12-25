@@ -299,7 +299,7 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 				{/snippet}
 			</InputOTP.Root>
 			<Field.Description>
-				<a href="##">I no longer have access to this email address.</a>
+				<a href="#top">I no longer have access to this email address.</a>
 			</Field.Description>
 		</Field.Field>
 	</Card.Content>
@@ -308,7 +308,7 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 			<Button type="submit" class="w-full">Verify</Button>
 			<div class="text-sm text-muted-foreground">
 				Having trouble signing in?
-				<a href="##" class="underline underline-offset-4"> Contact support </a>
+				<a href="#top" class="underline underline-offset-4"> Contact support </a>
 			</div>
 		</Field.Field>
 	</Card.Footer>

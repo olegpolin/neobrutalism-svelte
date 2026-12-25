@@ -716,7 +716,7 @@ A chain of thought is a collapsible row with step rows inside. Set the parent's 
 						<Badge variant="secondary">github.com</Badge>
 					</Trace.CollapsibleContent>
 				</Trace.Collapsible>
-				<a href="#steps">
+				<a href="#top">
 					<Trace.Line>
 						<Trace.Icon>
 							<FileTextIcon />
@@ -949,7 +949,7 @@ Three levels: the turn, a summary, and the rows. Text between steps sits between
 			</Trace.Root>
 			<p class="text-sm">Node is installed and pnpm is not. Reading the docs config.</p>
 			<Trace.Root>
-				<a href="#turn">
+				<a href="#top">
 					<Trace.Line>
 						<Trace.Icon>
 							<FileTextIcon />

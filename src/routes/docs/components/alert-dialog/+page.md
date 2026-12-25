@@ -212,7 +212,7 @@ Use the `variant` prop of `AlertDialog.Action` to add a destructive action butto
 			</AlertDialog.Media>
 			<AlertDialog.Title>Delete chat?</AlertDialog.Title>
 			<AlertDialog.Description>
-				This will permanently delete this chat conversation. View <a href="##">Settings</a> to delete
+				This will permanently delete this chat conversation. View <a href="#top">Settings</a> to delete
 				any memories saved during this chat.
 			</AlertDialog.Description>
 		</AlertDialog.Header>

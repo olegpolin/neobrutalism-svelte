@@ -32,6 +32,8 @@ The theme adds the colors, borders, shadows and fonts to your global stylesheet.
 
 Every color on the [themes page](/themes) can be added on top of it in the same way.
 
+On Windows, make sure your stylesheet uses LF line endings first. With CRLF, the CLI writes invalid CSS.
+
 ## Add components
 
 Add components using their registry URL. For example, to add the button:

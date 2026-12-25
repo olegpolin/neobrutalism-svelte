@@ -77,7 +77,7 @@ description: A composable, themeable and customizable sidebar component.
 										<Sidebar.MenuSub>
 											{#each section.items as item (item)}
 												<Sidebar.MenuSubItem>
-													<Sidebar.MenuSubButton href="##" isActive={item === 'Starred'}>
+													<Sidebar.MenuSubButton href="#top" isActive={item === 'Starred'}>
 														<span>{item}</span>
 													</Sidebar.MenuSubButton>
 												</Sidebar.MenuSubItem>
@@ -97,7 +97,7 @@ description: A composable, themeable and customizable sidebar component.
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton>
 								{#snippet child({ props })}
-									<a href="##" {...props}>
+									<a href="#top" {...props}>
 										<project.icon />
 										<span>{project.name}</span>
 									</a>
@@ -228,7 +228,7 @@ description: A composable, themeable and customizable sidebar component.
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton isActive={item.title === 'Inbox'}>
 									{#snippet child({ props })}
-										<a href="##" {...props}>
+										<a href="#top" {...props}>
 											<item.icon />
 											<span>{item.title}</span>
 										</a>
@@ -373,7 +373,7 @@ Use `variant` to choose between a sidebar with a line towards the content, a flo
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton isActive={item.title === 'Inbox'}>
 								{#snippet child({ props })}
-									<a href="##" {...props}>
+									<a href="#top" {...props}>
 										<item.icon />
 										<span>{item.title}</span>
 									</a>
@@ -607,7 +607,7 @@ Use `Sidebar.GroupAction` to add a button to the group.
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton>
 									{#snippet child({ props })}
-										<a href="##" {...props}>
+										<a href="#top" {...props}>
 											<project.icon />
 											<span>{project.name}</span>
 										</a>
@@ -703,7 +703,7 @@ The `Sidebar.Menu` component is used for building a menu within a `Sidebar.Group
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton isActive={index === 0}>
 									{#snippet child({ props })}
-										<a href="##" {...props}>
+										<a href="#top" {...props}>
 											<project.icon />
 											<span>{project.name}</span>
 										</a>
@@ -730,7 +730,7 @@ Use the `isActive` prop to mark a menu item as active.
 ```svelte
 <Sidebar.MenuButton isActive>
 	{#snippet child({ props })}
-		<a href="##" {...props}>Home</a>
+		<a href="#top" {...props}>Home</a>
 	{/snippet}
 </Sidebar.MenuButton>
 ```
@@ -766,7 +766,7 @@ The `Sidebar.MenuAction` component is used to render a menu action within a `Sid
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton isActive={index === 0}>
 									{#snippet child({ props })}
-										<a href="##" {...props}>
+										<a href="#top" {...props}>
 											<project.icon />
 											<span>{project.name}</span>
 										</a>
@@ -820,13 +820,13 @@ The `Sidebar.MenuSub` component is used to render a submenu within a `Sidebar.Me
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton>
 								{#snippet child({ props })}
-									<a href="##" {...props}>{section.title}</a>
+									<a href="#top" {...props}>{section.title}</a>
 								{/snippet}
 							</Sidebar.MenuButton>
 							<Sidebar.MenuSub>
 								{#each section.items as item (item)}
 									<Sidebar.MenuSubItem>
-										<Sidebar.MenuSubButton href="##" isActive={item === 'Data Fetching'}>
+										<Sidebar.MenuSubButton href="#top" isActive={item === 'Data Fetching'}>
 											<span>{item}</span>
 										</Sidebar.MenuSubButton>
 									</Sidebar.MenuSubItem>
@@ -879,7 +879,7 @@ To make it collapsible, wrap the `Sidebar.MenuItem` in a `Collapsible`.
 										<Sidebar.MenuSub>
 											{#each section.items as item (item)}
 												<Sidebar.MenuSubItem>
-													<Sidebar.MenuSubButton href="##" isActive={item === 'Data Fetching'}>
+													<Sidebar.MenuSubButton href="#top" isActive={item === 'Data Fetching'}>
 														<span>{item}</span>
 													</Sidebar.MenuSubButton>
 												</Sidebar.MenuSubItem>
@@ -926,7 +926,7 @@ The `Sidebar.MenuBadge` component is used to render a badge within a `Sidebar.Me
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton isActive={index === 0}>
 									{#snippet child({ props })}
-										<a href="##" {...props}>
+										<a href="#top" {...props}>
 											<project.icon />
 											<span>{project.name}</span>
 										</a>
@@ -1032,7 +1032,7 @@ Use `bind:open` to control the sidebar.
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton>
 									{#snippet child({ props })}
-										<a href="##" {...props}>
+										<a href="#top" {...props}>
 											<project.icon />
 											<span>{project.name}</span>
 										</a>
