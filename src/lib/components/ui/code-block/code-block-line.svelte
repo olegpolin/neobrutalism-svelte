@@ -7,7 +7,7 @@
 			variant: {
 				default: '',
 				added: "bg-secondary **:text-current! after:content-['+']",
-				removed: "bg-muted **:text-current! after:text-destructive after:content-['−']",
+				removed: "bg-muted **:text-current! after:content-['−']",
 				highlighted: 'bg-secondary **:text-current!'
 			}
 		},

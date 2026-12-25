@@ -18,5 +18,5 @@
 	{...restProps}
 >
 	<span class="hidden sm:block">Next</span>
-	<ChevronRightIcon data-icon="inline-end" class="cn-rtl-flip" />
+	<ChevronRightIcon data-icon="inline-end" class="rtl:rotate-180" />
 </PaginationPrimitive.NextButton>

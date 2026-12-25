@@ -34,6 +34,6 @@
 	bind:ref
 	{...restProps}
 >
-	<ChevronRightIcon class="cn-rtl-flip" />
+	<ChevronRightIcon class="rtl:rotate-180" />
 	<span class="sr-only">Next slide</span>
 </Button>

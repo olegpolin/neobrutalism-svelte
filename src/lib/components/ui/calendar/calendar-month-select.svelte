@@ -41,7 +41,7 @@
 				aria-hidden="true"
 			>
 				{monthItems.find((item) => item.value === value)?.label || selectedMonthItem?.label}
-				<ChevronDownIcon class={cn('size-4', className)} />
+				<ChevronDownIcon class="size-4" />
 			</span>
 		{/snippet}
 	</CalendarPrimitive.MonthSelect>

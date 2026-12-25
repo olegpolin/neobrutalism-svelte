@@ -31,6 +31,6 @@
 	}}
 	{...restProps}
 >
-	<PanelLeftIcon class="cn-rtl-flip" />
+	<PanelLeftIcon class="rtl:rotate-180" />
 	<span class="sr-only">Toggle Sidebar</span>
 </Button>

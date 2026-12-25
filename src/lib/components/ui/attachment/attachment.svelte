@@ -2,7 +2,7 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const attachmentVariants = tv({
-		base: 'group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground has-[>a,>button]:hover:bg-muted data-[state=error]:border-destructive data-[state=idle]:border-dashed',
+		base: 'group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground has-[>a,>button]:hover:bg-muted data-[state=error]:border-destructive data-[state=error]:bg-card! data-[state=idle]:border-dashed',
 		variants: {
 			size: {
 				default:

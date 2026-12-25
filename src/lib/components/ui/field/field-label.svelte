@@ -16,7 +16,7 @@
 	data-slot="field-label"
 	class={cn(
 		'group/field-label peer/field-label w-fit leading-snug group-data-[disabled=true]/field:opacity-50 *:data-[slot=field]:p-3',
-		'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted has-[>[data-slot=field]]:has-data-checked:bg-secondary! has-data-checked:**:data-[slot=field-description]:text-secondary-foreground',
+		'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted has-[>[data-slot=field]]:not-has-aria-invalid:has-data-checked:bg-secondary! has-data-checked:**:data-[slot=field-description]:text-secondary-foreground',
 		className
 	)}
 	{...restProps}

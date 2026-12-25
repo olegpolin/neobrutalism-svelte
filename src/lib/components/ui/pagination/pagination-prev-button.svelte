@@ -13,7 +13,7 @@
 </script>
 
 {#snippet Fallback()}
-	<ChevronLeftIcon class={cn('cn-rtl-flip size-4', className)} />
+	<ChevronLeftIcon class="size-4 rtl:rotate-180" />
 	<span>Previous</span>
 {/snippet}
 

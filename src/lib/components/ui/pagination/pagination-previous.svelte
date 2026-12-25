@@ -17,6 +17,6 @@
 	class={cn(buttonVariants({ variant: 'outline' }), 'max-sm:px-2!', className)}
 	{...restProps}
 >
-	<ChevronLeftIcon data-icon="inline-start" class="cn-rtl-flip" />
+	<ChevronLeftIcon data-icon="inline-start" class="rtl:rotate-180" />
 	<span class="hidden sm:block">Previous</span>
 </PaginationPrimitive.PrevButton>
