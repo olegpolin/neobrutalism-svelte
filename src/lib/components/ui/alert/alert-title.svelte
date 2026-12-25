@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="alert-title"
 	class={cn(
-		'font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground',
+		'font-bold group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a]:hover:bg-primary [&_a]:hover:text-primary-foreground',
 		className
 	)}
 	{...restProps}

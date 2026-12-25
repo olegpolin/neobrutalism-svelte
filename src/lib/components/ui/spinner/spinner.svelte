@@ -24,6 +24,6 @@
 	{...stroke != null ? { stroke } : {}}
 	{...legacyClassName != null ? { className: legacyClassName } : {}}
 	aria-label={ariaLabel}
-	class={cn('size-4 animate-spin', className)}
+	class={cn('size-4 animate-spin stroke-3', className)}
 	{...restProps}
 />

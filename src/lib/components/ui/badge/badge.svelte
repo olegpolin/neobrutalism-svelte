@@ -9,7 +9,7 @@
 					'bg-primary text-primary-foreground [a]:hover:bg-secondary [a]:hover:text-secondary-foreground',
 				secondary:
 					'bg-secondary text-secondary-foreground [a]:hover:bg-primary [a]:hover:text-primary-foreground',
-				destructive: 'bg-destructive text-background [a]:hover:bg-foreground',
+				destructive: 'bg-destructive text-card [a]:hover:bg-foreground',
 				outline:
 					'bg-card text-card-foreground [a]:hover:bg-primary [a]:hover:text-primary-foreground',
 				ghost: 'border-transparent hover:border-border hover:bg-muted',
