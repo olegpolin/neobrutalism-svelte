@@ -23,7 +23,7 @@
 	}
 </script>
 
-<Sidebar.Root variant="floating" collapsible="icon">
+<Sidebar.Root collapsible="icon">
 	<Sidebar.Header class="gap-3 p-3 group-data-[collapsible=icon]:hidden">
 		<h2 class="text-lg font-bold">Messages</h2>
 		<Sidebar.Input bind:value={search} type="search" placeholder="Search" aria-label="Search" />
