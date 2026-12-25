@@ -23,7 +23,10 @@
 	</Tabs.List>
 	{#each Object.entries(runners) as [manager, runner] (manager)}
 		<Tabs.Content value={manager} class="relative">
-			<pre class="mr-14 ml-4 no-scrollbar overflow-x-auto py-3.5 font-mono">{runner} {args}</pre>
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<pre
+				tabindex="0"
+				class="mr-14 ml-4 no-scrollbar overflow-x-auto py-3.5 font-mono">{runner} {args}</pre>
 			<CopyButton text="{runner} {args}" />
 		</Tabs.Content>
 	{/each}

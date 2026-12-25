@@ -146,10 +146,10 @@ Set the `orientation` prop to change the button group layout.
 </script>
 
 <ButtonGroup.Root orientation="vertical" aria-label="Media controls" class="h-fit">
-	<Button variant="outline" size="icon">
+	<Button variant="outline" size="icon" aria-label="Add">
 		<Plus />
 	</Button>
-	<Button variant="outline" size="icon">
+	<Button variant="outline" size="icon" aria-label="Remove">
 		<Minus />
 	</Button>
 </ButtonGroup.Root>
@@ -171,7 +171,7 @@ Control the size of buttons using the `size` prop on individual buttons.
 		<Button variant="outline" size="sm">Small</Button>
 		<Button variant="outline" size="sm">Button</Button>
 		<Button variant="outline" size="sm">Group</Button>
-		<Button variant="outline" size="icon-sm">
+		<Button variant="outline" size="icon-sm" aria-label="Add">
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
@@ -179,7 +179,7 @@ Control the size of buttons using the `size` prop on individual buttons.
 		<Button variant="outline">Default</Button>
 		<Button variant="outline">Button</Button>
 		<Button variant="outline">Group</Button>
-		<Button variant="outline" size="icon">
+		<Button variant="outline" size="icon" aria-label="Add">
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
@@ -187,7 +187,7 @@ Control the size of buttons using the `size` prop on individual buttons.
 		<Button variant="outline" size="lg">Large</Button>
 		<Button variant="outline" size="lg">Button</Button>
 		<Button variant="outline" size="lg">Group</Button>
-		<Button variant="outline" size="icon-lg">
+		<Button variant="outline" size="icon-lg" aria-label="Add">
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>

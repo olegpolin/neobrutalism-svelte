@@ -14,7 +14,7 @@ For a styled select component, see the [Select](/docs/components/select) compone
 	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
-<NativeSelect.Root>
+<NativeSelect.Root aria-label="Status">
 	<NativeSelect.Option value="">Select status</NativeSelect.Option>
 	<NativeSelect.Option value="todo">Todo</NativeSelect.Option>
 	<NativeSelect.Option value="in-progress">In Progress</NativeSelect.Option>
@@ -34,7 +34,7 @@ For a styled select component, see the [Select](/docs/components/select) compone
 	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
-<NativeSelect.Root>
+<NativeSelect.Root aria-label="Fruit">
 	<NativeSelect.Option value="">Select a fruit</NativeSelect.Option>
 	<NativeSelect.Option value="apple">Apple</NativeSelect.Option>
 	<NativeSelect.Option value="banana">Banana</NativeSelect.Option>
@@ -51,7 +51,7 @@ Use `NativeSelect.OptGroup` to organize options into categories.
 	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
-<NativeSelect.Root>
+<NativeSelect.Root aria-label="Department">
 	<NativeSelect.Option value="">Select department</NativeSelect.Option>
 	<NativeSelect.OptGroup label="Engineering">
 		<NativeSelect.Option value="frontend">Frontend</NativeSelect.Option>
@@ -80,7 +80,7 @@ Add the `disabled` prop to the `NativeSelect.Root` component to disable the sele
 	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
-<NativeSelect.Root disabled>
+<NativeSelect.Root aria-label="Fruit" disabled>
 	<NativeSelect.Option value="">Disabled</NativeSelect.Option>
 	<NativeSelect.Option value="apple">Apple</NativeSelect.Option>
 	<NativeSelect.Option value="banana">Banana</NativeSelect.Option>
@@ -97,7 +97,7 @@ Use `aria-invalid` to show validation errors and add the `data-invalid` attribut
 	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 </script>
 
-<NativeSelect.Root aria-invalid="true">
+<NativeSelect.Root aria-label="Fruit" aria-invalid="true">
 	<NativeSelect.Option value="">Error state</NativeSelect.Option>
 	<NativeSelect.Option value="apple">Apple</NativeSelect.Option>
 	<NativeSelect.Option value="banana">Banana</NativeSelect.Option>

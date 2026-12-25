@@ -194,10 +194,10 @@ To create a button group, use the `ButtonGroup` component. See the [Button Group
 </script>
 
 <ButtonGroup.Root aria-label="Media controls">
-	<Button variant="outline" size="icon">
+	<Button variant="outline" size="icon" aria-label="Add">
 		<Plus />
 	</Button>
-	<Button variant="outline" size="icon">
+	<Button variant="outline" size="icon" aria-label="Remove">
 		<Minus />
 	</Button>
 </ButtonGroup.Root>

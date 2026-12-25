@@ -38,6 +38,8 @@ Values in `:root` are for light mode and values in `.dark` are for dark mode. Th
 
 Several variables follow the others until you set them yourself:
 
+<div class="typeset-scroll">
+
 | Variable      | Used for                              | Default                   |
 | ------------- | ------------------------------------- | ------------------------- |
 | `--accent`    | Highlighted menu items                | `--primary`               |
@@ -46,6 +48,8 @@ Several variables follow the others until you set them yourself:
 | `--popover`   | Menus, popovers and dialogs           | `--card`                  |
 | `--chart-1`   | The first color in charts             | `--primary`               |
 | `--sidebar`   | The sidebar, with its other variables | `--card`                  |
+
+</div>
 
 Text on `--primary` is always dark, so choose a main color that is bright enough to read it on.
 

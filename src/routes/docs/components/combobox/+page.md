@@ -24,6 +24,7 @@ description: Autocomplete input with a list of suggestions.
 				variant="outline"
 				class="w-52 justify-between"
 				role="combobox"
+				aria-label="Framework"
 				aria-expanded={open}
 			>
 				{value || 'Select a framework'}
@@ -153,6 +154,7 @@ Use `Command.Group` and `Command.Separator` to group items.
 				variant="outline"
 				class="w-60 justify-between"
 				role="combobox"
+				aria-label="Timezone"
 				aria-expanded={open}
 			>
 				{value || 'Select a timezone'}
@@ -239,6 +241,7 @@ You can render a custom component inside `Command.Item`.
 				variant="outline"
 				class="w-52 justify-between"
 				role="combobox"
+				aria-label="Country"
 				aria-expanded={open}
 			>
 				{items.find((country) => country.value === value)?.label || 'Select country'}
@@ -303,6 +306,7 @@ Use the `aria-invalid` prop to make the combobox invalid.
 				variant="outline"
 				class="w-52 justify-between"
 				role="combobox"
+				aria-label="Framework"
 				aria-expanded={open}
 				aria-invalid="true"
 			>
@@ -361,6 +365,7 @@ Use the `disabled` prop to disable the combobox.
 				variant="outline"
 				class="w-52 justify-between"
 				role="combobox"
+				aria-label="Framework"
 				aria-expanded={open}
 			>
 				{value || 'Select a framework'}
@@ -439,6 +444,7 @@ You can trigger the combobox from a button or any other component by using the `
 				variant="outline"
 				class="w-64 justify-between"
 				role="combobox"
+				aria-label="Version"
 				aria-expanded={open}
 			>
 				{value}

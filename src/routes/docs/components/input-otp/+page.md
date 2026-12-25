@@ -16,7 +16,7 @@ api: https://bits-ui.com/docs/components/pin-input#api-reference
 	let value = $state('123456');
 </script>
 
-<InputOTP.Root maxlength={6} bind:value>
+<InputOTP.Root aria-label="One-time code" maxlength={6} bind:value>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells as cell (cell)}
@@ -42,7 +42,7 @@ Input OTP is built on top of Bits UI's [PinInput](https://bits-ui.com/docs/compo
 	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root maxlength={6}>
+<InputOTP.Root aria-label="One-time code" maxlength={6}>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells.slice(0, 3) as cell (cell)}
@@ -72,7 +72,7 @@ Use the `pattern` prop to define a custom pattern for the OTP input.
 
 <Field.Field class="w-fit">
 	<Field.Label for="digits-only">Digits Only</Field.Label>
-	<InputOTP.Root id="digits-only" maxlength={6} pattern={REGEXP_ONLY_DIGITS}>
+	<InputOTP.Root inputId="digits-only" maxlength={6} pattern={REGEXP_ONLY_DIGITS}>
 		{#snippet children({ cells })}
 			<InputOTP.Group>
 				{#each cells as cell (cell)}
@@ -93,7 +93,7 @@ Use the `<InputOTP.Separator />` component to add a separator between input grou
 	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root maxlength={6}>
+<InputOTP.Root aria-label="One-time code" maxlength={6}>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells.slice(0, 2) as cell (cell)}
@@ -125,7 +125,7 @@ Use the `disabled` prop to disable the input.
 	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root id="disabled" maxlength={6} disabled value="123456">
+<InputOTP.Root aria-label="One-time code" maxlength={6} disabled value="123456">
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells.slice(0, 3) as cell (cell)}
@@ -154,7 +154,7 @@ Use `bind:value` to control the input value.
 </script>
 
 <div class="space-y-2">
-	<InputOTP.Root maxlength={6} bind:value>
+	<InputOTP.Root aria-label="One-time code" maxlength={6} bind:value>
 		{#snippet children({ cells })}
 			<InputOTP.Group>
 				{#each cells.slice(0, 6) as cell (cell)}
@@ -180,7 +180,7 @@ Use `aria-invalid` on the slots to show an error state.
 	let value = $state('000000');
 </script>
 
-<InputOTP.Root maxlength={6} bind:value>
+<InputOTP.Root aria-label="One-time code" maxlength={6} bind:value>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells.slice(0, 2) as cell (cell)}
@@ -213,7 +213,7 @@ A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` pro
 	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root maxlength={4} pattern={REGEXP_ONLY_DIGITS}>
+<InputOTP.Root aria-label="One-time code" maxlength={4} pattern={REGEXP_ONLY_DIGITS}>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells as cell (cell)}
@@ -234,7 +234,7 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root maxlength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
+<InputOTP.Root aria-label="One-time code" maxlength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells.slice(0, 3) as cell (cell)}
@@ -279,7 +279,7 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 					Resend Code
 				</Button>
 			</div>
-			<InputOTP.Root maxlength={6} id="otp-verification" required>
+			<InputOTP.Root maxlength={6} inputId="otp-verification" required>
 				{#snippet children({ cells })}
 					<InputOTP.Group
 						class="*:data-[slot=input-otp-slot]:h-12 *:data-[slot=input-otp-slot]:w-11 *:data-[slot=input-otp-slot]:text-xl"

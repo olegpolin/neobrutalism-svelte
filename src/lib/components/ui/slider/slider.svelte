@@ -7,6 +7,8 @@
 		value = $bindable(),
 		orientation = 'horizontal',
 		class: className,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledby,
 		...restProps
 	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();
 </script>
@@ -41,6 +43,8 @@ get along, so we shut typescript up by casting `value` to `never`.
 			<SliderPrimitive.Thumb
 				data-slot="slider-thumb"
 				index={thumb.index}
+				aria-label={ariaLabel}
+				aria-labelledby={ariaLabelledby}
 				class="relative block size-5 shrink-0 rounded-full border border-foreground bg-card select-none after:absolute after:-inset-1 hover:bg-primary active:bg-primary data-disabled:pointer-events-none"
 			/>
 		{/each}

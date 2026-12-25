@@ -37,7 +37,6 @@
 
 <div
 	bind:this={ref}
-	role="group"
 	data-slot="field"
 	data-orientation={orientation}
 	class={cn(fieldVariants({ orientation }), className)}

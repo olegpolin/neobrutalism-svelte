@@ -21,7 +21,7 @@
 		// Outside months, disabled and unavailable
 		'not-data-selected:data-outside-month:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50',
 		// Inner spans
-		'[&>span]:text-xs [&>span]:opacity-70',
+		'[&>span]:text-xs [&>span]:opacity-80',
 		className
 	)}
 	{...restProps}

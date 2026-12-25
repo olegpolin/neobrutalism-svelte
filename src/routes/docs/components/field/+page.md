@@ -574,5 +574,6 @@ Stack `Field.Field` components with `Field.Group`. Add `Field.Separator` to divi
 ## Accessibility
 
 - `Field.Set` and `Field.Legend` keep related controls grouped for keyboard and assistive tech users.
-- `Field.Field` outputs `role="group"` so nested controls inherit labeling from `Field.Label` and `Field.Legend` when combined.
+- Use `Field.Set` with `Field.Legend` to name a group of related controls. `Field.Field` only does the layout, so connect
+  each `Field.Label` to its control with `for`.
 - Apply `Field.Separator` sparingly to ensure screen readers encounter clear section boundaries.
