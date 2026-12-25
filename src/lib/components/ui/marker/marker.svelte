@@ -2,13 +2,13 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const markerVariants = tv({
-		base: "gap-2 text-sm text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 text-left group/marker relative flex w-full items-center",
+		base: "group/marker relative flex min-h-6 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:decoration-2 [a]:underline-offset-4 [a]:hover:text-foreground",
 		variants: {
 			variant: {
 				default: '',
 				separator:
-					'before:h-px before:min-w-0 before:flex-1 before:bg-border after:h-px after:min-w-0 after:flex-1 after:bg-border before:mr-1 after:ml-1',
-				border: 'border-b border-border pb-2'
+					'before:mr-1 before:h-0.5 before:min-w-0 before:flex-1 before:bg-current after:ml-1 after:h-0.5 after:min-w-0 after:flex-1 after:bg-current',
+				border: 'border-b border-current pb-2'
 			}
 		},
 		defaultVariants: {

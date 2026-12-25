@@ -16,6 +16,9 @@
 	data-slot="attachment-action"
 	{variant}
 	{size}
-	class={cn(className)}
+	class={cn(
+		'group-data-[orientation=vertical]/attachment:border-border group-data-[orientation=vertical]/attachment:not-hover:bg-card',
+		className
+	)}
 	{...restProps}
 />

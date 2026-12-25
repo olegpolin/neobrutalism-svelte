@@ -15,8 +15,7 @@
 	data-slot="sidebar-menu-sub"
 	data-sidebar="menu-sub"
 	class={cn(
-		'mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden',
-		'group-data-[collapsible=icon]:hidden',
+		'ml-4 flex min-w-0 flex-col gap-1 border-l border-muted-foreground py-1 pl-2 group-data-[collapsible=icon]:hidden',
 		className
 	)}
 	{...restProps}

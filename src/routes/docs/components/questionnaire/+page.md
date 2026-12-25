@@ -216,7 +216,7 @@ Define the collection once: pass it to `Questionnaire.Root` for progress, action
 
 ## Composition
 
-```text
+```
 Questionnaire.Root
 ├── Questionnaire.Progress
 ├── Questionnaire.Item

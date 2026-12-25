@@ -33,7 +33,7 @@
 					<Avatar.Root><Avatar.Fallback>{mine ? 'ME' : 'MI'}</Avatar.Fallback></Avatar.Root>
 				</Message.Avatar>
 				<Message.Content>
-					<Bubble.Root variant={mine ? 'default' : 'muted'}>
+					<Bubble.Root variant={mine ? 'default' : 'secondary'}>
 						<Bubble.Content>{text}</Bubble.Content>
 					</Bubble.Root>
 				</Message.Content>
