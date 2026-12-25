@@ -30,6 +30,7 @@
 				data={chartData}
 				x="date"
 				axis="x"
+				xPadding={[16, 16]}
 				props={{
 					spline: { strokeWidth: 4 },
 					xAxis: { format: (date: Date) => date.toLocaleDateString('en-US', { month: 'short' }) }

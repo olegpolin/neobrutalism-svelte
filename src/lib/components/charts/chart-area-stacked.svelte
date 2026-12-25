@@ -30,6 +30,7 @@
 				data={chartData}
 				x="date"
 				axis="x"
+				xPadding={[16, 16]}
 				seriesLayout="stack"
 				props={{
 					area: { fillOpacity: 1, line: false },

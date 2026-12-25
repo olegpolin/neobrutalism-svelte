@@ -26,8 +26,8 @@
 
 <Seo title="Charts" {description} />
 
-<header class="border-b-4 paper px-4 py-12 md:py-16">
-	<div class="mx-auto flex max-w-7xl flex-col gap-2 md:px-6">
+<header class="border-b-4 paper py-12 md:py-16">
+	<div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 md:px-6">
 		<h1 class="text-4xl font-bold tracking-tight md:text-5xl">Charts</h1>
 		<p class="max-w-xl text-lg">{description}</p>
 	</div>

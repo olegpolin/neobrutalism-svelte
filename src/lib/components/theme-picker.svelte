@@ -9,7 +9,7 @@
 	<Popover.Trigger class={buttonVariants({ size: 'icon' })} aria-label="Change color">
 		<PaletteIcon />
 	</Popover.Trigger>
-	<Popover.Content align="end" class="w-auto">
+	<Popover.Content align="end" sideOffset={16} class="w-auto">
 		<Popover.Header>
 			<Popover.Title>Color</Popover.Title>
 		</Popover.Header>

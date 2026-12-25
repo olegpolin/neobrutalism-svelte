@@ -132,6 +132,7 @@
 				data={chartData.slice(-Number(days))}
 				x="date"
 				axis="x"
+				xPadding={[16, 16]}
 				seriesLayout="stack"
 				legend
 				props={{

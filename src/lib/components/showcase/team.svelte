@@ -32,7 +32,7 @@
 				</Item.Media>
 				<Item.Content class="min-w-0">
 					<Item.Title>{member.name}</Item.Title>
-					<Item.Description>{member.email}</Item.Description>
+					<Item.Description class="block truncate">{member.email}</Item.Description>
 				</Item.Content>
 				<Item.Actions>
 					<Select.Root type="single" bind:value={member.role}>

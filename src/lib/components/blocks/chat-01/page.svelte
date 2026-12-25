@@ -12,7 +12,7 @@
 
 <Sidebar.Provider class="h-svh">
 	<ChatSidebar {conversations} bind:activeId />
-	<Sidebar.Inset class="min-w-0">
+	<Sidebar.Inset class="min-w-0 md:border-l">
 		{#key activeId}
 			<ChatThread conversation={active} />
 		{/key}

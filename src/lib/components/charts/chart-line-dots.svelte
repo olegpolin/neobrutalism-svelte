@@ -29,6 +29,7 @@
 				data={chartData}
 				x="date"
 				axis="x"
+				xPadding={[16, 16]}
 				points={{ r: 6 }}
 				props={{
 					spline: { strokeWidth: 4 },

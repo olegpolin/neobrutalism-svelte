@@ -17,10 +17,10 @@
 </script>
 
 <div class="@container">
-	<div class="grid items-start gap-6 @3xl:grid-cols-2 @5xl:grid-cols-3">
+	<div class="grid items-start gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
 		{#each columns as cards, i (i)}
 			<div
-				class="flex flex-col gap-6 @3xl:last:col-span-2 @3xl:last:grid @3xl:last:grid-cols-2 @3xl:last:items-start @3xl:last:*:first:row-span-2 @5xl:last:col-span-1 @5xl:last:flex @5xl:last:items-stretch"
+				class="flex min-w-0 flex-col gap-6 @2xl:last:col-span-2 @2xl:last:grid @2xl:last:grid-cols-2 @2xl:last:items-start @2xl:last:*:first:row-span-2 @5xl:last:col-span-1 @5xl:last:flex @5xl:last:items-stretch"
 			>
 				{#each cards as Card (Card)}
 					<Card />

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import favicon from '#lib/assets/favicon.svg';
 	import CommandMenu from '#lib/components/command-menu.svelte';
 	import MobileNav from '#lib/components/mobile-nav.svelte';
 	import ModeSwitcher from '#lib/components/mode-switcher.svelte';
@@ -8,12 +7,21 @@
 	import { siteConfig } from '#lib/config.js';
 	import { mainNav } from '#lib/navigation.js';
 	import { Button } from '#lib/components/ui/button/index.js';
+
+	// The deepest link that contains the page, so docs pages highlight a link too.
+	const current = $derived(
+		mainNav.findLast(({ href }) => `${page.url.pathname}/`.startsWith(`${href}/`))?.href
+	);
 </script>
 
 <header class="sticky top-0 z-50 flex h-16 items-center gap-2 border-b-4 bg-card px-4 lg:px-6">
 	<MobileNav />
-	<a href="/" class="mr-2 hidden items-center gap-2 font-bold lg:flex">
-		<img src={favicon} alt="" class="size-8" />
+	<a href="/" class="mr-2 hidden shrink-0 items-center gap-2 font-bold whitespace-nowrap lg:flex">
+		<svg viewBox="0 0 32 32" stroke="var(--border)" stroke-linecap="round" class="size-8">
+			<rect x="5" y="5" width="26" height="26" rx="4" stroke="none" class="fill-border" />
+			<rect x="2" y="2" width="25" height="25" rx="4" stroke-width="2.5" class="fill-primary" />
+			<path d="m21 14-7.5 7.5M20 8 8 20" stroke-width="3" />
+		</svg>
 		{siteConfig.name}
 	</a>
 	<nav aria-label="Main" class="hidden lg:flex">
@@ -22,7 +30,7 @@
 				variant="ghost"
 				size="sm"
 				{href}
-				aria-current={href === page.url.pathname ? 'page' : undefined}
+				aria-current={href === current ? 'page' : undefined}
 				class="aria-[current]:border-border aria-[current]:bg-primary aria-[current]:text-primary-foreground"
 			>
 				{title}

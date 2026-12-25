@@ -1,6 +1,7 @@
 <script lang="ts">
 	import EqualIcon from '@lucide/svelte/icons/equal';
 	import XIcon from '@lucide/svelte/icons/x';
+	import { page } from '$app/state';
 	import { docsNav, mainNav } from '#lib/navigation.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
@@ -26,11 +27,16 @@
 		aria-label="Menu"
 		class="no-scrollbar h-(--bits-popover-content-available-height) w-(--bits-popover-content-available-width) gap-8 overflow-y-auto rounded-none border-0 bg-background p-6 shadow-none"
 	>
-		{#each [{ title: 'Menu', items: mainNav }, ...docsNav] as group (group.title)}
+		{#each [{ title: 'Pages', items: mainNav }, ...docsNav] as group (group.title)}
 			<div class="flex flex-col gap-3">
 				<p class="text-sm font-medium text-muted-foreground">{group.title}</p>
 				{#each group.items as item (item.href)}
-					<a href={item.href} class="text-2xl font-bold" onclick={() => (open = false)}>
+					<a
+						href={item.href}
+						aria-current={item.href === page.url.pathname ? 'page' : undefined}
+						class="w-fit text-2xl font-bold aria-[current]:-mx-2 aria-[current]:rounded-lg aria-[current]:border aria-[current]:bg-primary aria-[current]:px-2 aria-[current]:text-primary-foreground"
+						onclick={() => (open = false)}
+					>
 						{item.title}
 					</a>
 				{/each}
