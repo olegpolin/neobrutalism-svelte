@@ -3,9 +3,9 @@
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import CopyIcon from '@lucide/svelte/icons/copy';
 	import { setTheme, theme } from 'mode-watcher';
+	import Cards from '#lib/components/cards/cards.svelte';
 	import InstallCommand from '#lib/components/install-command.svelte';
 	import Seo from '#lib/components/seo.svelte';
-	import Showcase from '#lib/components/showcase/showcase.svelte';
 	import ThemeSwatches from '#lib/components/theme-swatches.svelte';
 	import { themeCode } from '#lib/theme-code.js';
 	import { radii, themes } from '#lib/themes.js';
@@ -93,5 +93,5 @@
 			<InstallCommand name="theme-{name}" />
 		</div>
 	</div>
-	<Showcase />
+	<div class="min-w-0 max-md:-mx-4"><Cards /></div>
 </div>
