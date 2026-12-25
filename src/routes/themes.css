@@ -173,11 +173,11 @@
 	--card: oklch(0.285 0.016 183);
 }
 [data-theme='teal-duotone'] {
-	--background: oklch(0.86 0.09 60);
+	--background: oklch(0.87 0.075 355);
 }
 .dark[data-theme='teal-duotone'] {
-	--background: oklch(0.39 0.06 57);
-	--card: oklch(0.285 0.016 57);
+	--background: oklch(0.39 0.07 355);
+	--card: oklch(0.285 0.016 355);
 }
 
 [data-theme^='green'] {
@@ -193,11 +193,11 @@
 	--card: oklch(0.285 0.016 152);
 }
 [data-theme='green-duotone'] {
-	--background: oklch(0.86 0.09 60);
+	--background: oklch(0.85 0.08 310);
 }
 .dark[data-theme='green-duotone'] {
-	--background: oklch(0.39 0.06 57);
-	--card: oklch(0.285 0.016 57);
+	--background: oklch(0.39 0.07 310);
+	--card: oklch(0.285 0.016 310);
 }
 
 [data-theme^='lime'] {
