@@ -80,7 +80,7 @@ Use the `side` and `align` props on `HoverCard.Content` to control placement.
 			<HoverCard.Trigger class={buttonVariants({ variant: 'outline', class: 'capitalize' })}>
 				{side}
 			</HoverCard.Trigger>
-			<HoverCard.Content {side}>
+			<HoverCard.Content {side} class="w-48">
 				<div class="flex flex-col gap-1">
 					<h4 class="font-bold">Hover Card</h4>
 					<p>This hover card appears on the {side} side of the trigger.</p>

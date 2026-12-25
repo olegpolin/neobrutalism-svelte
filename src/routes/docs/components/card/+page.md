@@ -20,7 +20,7 @@ description: Displays a card with header, content, and footer.
 		<Card.Title>Login to your account</Card.Title>
 		<Card.Description>Enter your email below to login to your account</Card.Description>
 		<Card.Action>
-			<Button variant="link">Sign Up</Button>
+			<Button variant="link" class="px-0">Sign Up</Button>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>
@@ -33,7 +33,7 @@ description: Displays a card with header, content, and footer.
 				<div class="grid gap-2">
 					<div class="flex items-center">
 						<Label for="password">Password</Label>
-						<a href="/" class="ml-auto text-sm underline underline-offset-4">
+						<a href="/" class="ml-auto text-sm underline decoration-2 underline-offset-4">
 							Forgot your password?
 						</a>
 					</div>
@@ -167,7 +167,7 @@ In addition to the `size` prop, you can use the `--card-spacing` CSS variable to
 			<Card.Title>Login to your account</Card.Title>
 			<Card.Description>Enter your email below to login to your account</Card.Description>
 			<Card.Action>
-				<Button variant="link">Sign Up</Button>
+				<Button variant="link" class="px-0">Sign Up</Button>
 			</Card.Action>
 		</Card.Header>
 		<Card.Content>
@@ -180,7 +180,7 @@ In addition to the `size` prop, you can use the `--card-spacing` CSS variable to
 					<div class="grid gap-2">
 						<div class="flex items-center">
 							<Label for="password-spacing">Password</Label>
-							<a href="/" class="ml-auto text-sm underline underline-offset-4">
+							<a href="/" class="ml-auto text-sm underline decoration-2 underline-offset-4">
 								Forgot your password?
 							</a>
 						</div>

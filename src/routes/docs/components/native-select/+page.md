@@ -116,14 +116,20 @@ Use `aria-invalid` to show validation errors and add the `data-invalid` attribut
 
 The main select component that wraps the native HTML select element. All other props are passed through to the underlying `<select>` element.
 
+<div class="typeset-scroll">
+
 | Prop    | Type                | Default     |
 | ------- | ------------------- | ----------- |
 | `size`  | `'sm' \| 'default'` | `'default'` |
 | `class` | `string`            |             |
 
+</div>
+
 ### NativeSelect.Option
 
 Represents an individual option within the select. All other props are passed through to the underlying `<option>` element.
+
+<div class="typeset-scroll">
 
 | Prop       | Type      | Default |
 | ---------- | --------- | ------- |
@@ -131,12 +137,18 @@ Represents an individual option within the select. All other props are passed th
 | `disabled` | `boolean` | `false` |
 | `class`    | `string`  |         |
 
+</div>
+
 ### NativeSelect.OptGroup
 
 Groups related options together for better organization. All other props are passed through to the underlying `<optgroup>` element.
+
+<div class="typeset-scroll">
 
 | Prop       | Type      | Default |
 | ---------- | --------- | ------- |
 | `label`    | `string`  |         |
 | `disabled` | `boolean` | `false` |
 | `class`    | `string`  |         |
+
+</div>

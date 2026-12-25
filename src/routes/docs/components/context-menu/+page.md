@@ -25,7 +25,7 @@ api: https://bits-ui.com/docs/components/context-menu#api-reference
 		<span class="hidden pointer-fine:inline-block">Right click here</span>
 		<span class="hidden pointer-coarse:inline-block">Long press here</span>
 	</ContextMenu.Trigger>
-	<ContextMenu.Content class="w-52">
+	<ContextMenu.Content class="w-44">
 		<ContextMenu.Group>
 			<ContextMenu.Item>
 				Back
@@ -41,7 +41,7 @@ api: https://bits-ui.com/docs/components/context-menu#api-reference
 			</ContextMenu.Item>
 			<ContextMenu.Sub>
 				<ContextMenu.SubTrigger>More Tools</ContextMenu.SubTrigger>
-				<ContextMenu.SubContent class="w-48">
+				<ContextMenu.SubContent class="w-40">
 					<ContextMenu.Group>
 						<ContextMenu.Item>Save Page...</ContextMenu.Item>
 						<ContextMenu.Item>Create Shortcut...</ContextMenu.Item>

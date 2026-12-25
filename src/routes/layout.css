@@ -133,18 +133,34 @@
 		:not(pre) > code {
 			@apply rounded-sm border bg-card box-decoration-clone px-1 py-0.5;
 		}
+
+		.typeset-scroll {
+			@apply rounded-lg border bg-card;
+		}
+
+		.typeset-scroll table {
+			@apply w-full border-0;
+		}
+
+		.typeset-scroll th {
+			@apply border-b bg-primary font-bold text-primary-foreground;
+		}
+
+		.typeset-scroll :is(th, td) {
+			@apply px-3;
+		}
 	}
 
 	/* Highlighted code blocks. */
 	.twinkleplop {
-		@apply no-scrollbar max-h-96 overflow-auto px-4 py-3.5 font-mono text-sm leading-6.5;
+		@apply no-scrollbar max-h-96 overflow-auto py-3.5 pr-14 pl-4 font-mono text-sm leading-6.5;
 		tab-size: 2;
 	}
 }
 
 /* Grid paper behind component previews and page sections. */
 @utility paper {
-	--line: color-mix(in oklab, var(--border) 12%, transparent);
+	--line: color-mix(in oklab, var(--border) 8%, transparent);
 	background-image:
 		linear-gradient(var(--line) 1px, transparent 1px),
 		linear-gradient(90deg, var(--line) 1px, transparent 1px);

@@ -271,7 +271,7 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<Field.Field>
+		<Field.Field class="gap-4">
 			<div class="flex items-center justify-between">
 				<Field.Label for="otp-verification">Verification code</Field.Label>
 				<Button variant="outline" size="xs">
@@ -282,15 +282,15 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 			<InputOTP.Root maxlength={6} inputId="otp-verification" required>
 				{#snippet children({ cells })}
 					<InputOTP.Group
-						class="*:data-[slot=input-otp-slot]:h-12 *:data-[slot=input-otp-slot]:w-11 *:data-[slot=input-otp-slot]:text-xl"
+						class="*:data-[slot=input-otp-slot]:h-12 *:data-[slot=input-otp-slot]:w-9 *:data-[slot=input-otp-slot]:text-xl sm:*:data-[slot=input-otp-slot]:w-11"
 					>
 						{#each cells.slice(0, 3) as cell (cell)}
 							<InputOTP.Slot {cell} />
 						{/each}
 					</InputOTP.Group>
-					<InputOTP.Separator class="mx-2" />
+					<InputOTP.Separator class="sm:mx-2" />
 					<InputOTP.Group
-						class="*:data-[slot=input-otp-slot]:h-12 *:data-[slot=input-otp-slot]:w-11 *:data-[slot=input-otp-slot]:text-xl"
+						class="*:data-[slot=input-otp-slot]:h-12 *:data-[slot=input-otp-slot]:w-9 *:data-[slot=input-otp-slot]:text-xl sm:*:data-[slot=input-otp-slot]:w-11"
 					>
 						{#each cells.slice(3, 6) as cell (cell)}
 							<InputOTP.Slot {cell} />
@@ -308,7 +308,7 @@ Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
 			<Button type="submit" class="w-full">Verify</Button>
 			<div class="text-sm text-muted-foreground">
 				Having trouble signing in?
-				<a href="#top" class="underline underline-offset-4"> Contact support </a>
+				<a href="#top" class="underline decoration-2 underline-offset-4"> Contact support </a>
 			</div>
 		</Field.Field>
 	</Card.Footer>

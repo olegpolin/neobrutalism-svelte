@@ -7,7 +7,7 @@
 			variant: {
 				default: 'border-transparent',
 				outline: 'bg-card text-card-foreground',
-				muted: 'border-transparent bg-muted'
+				muted: 'bg-muted'
 			},
 			size: {
 				default: 'gap-3 px-4 py-3',
