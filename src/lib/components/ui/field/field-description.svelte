@@ -16,7 +16,7 @@
 	class={cn(
 		'text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5',
 		'last:mt-0 nth-last-2:-mt-1',
-		'[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',
+		'[&>a]:underline [&>a]:decoration-2 [&>a]:underline-offset-4 [&>a]:hover:bg-primary [&>a]:hover:text-primary-foreground',
 		className
 	)}
 	{...restProps}

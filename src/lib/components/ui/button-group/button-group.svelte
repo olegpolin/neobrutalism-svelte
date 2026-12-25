@@ -2,13 +2,13 @@
 	import { tv, type VariantProps } from 'tailwind-variants';
 
 	export const buttonGroupVariants = tv({
-		base: "has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg group/button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+		base: 'group/button-group flex w-fit items-stretch rounded-lg shadow-md has-[>[data-slot=button-group]]:gap-4 has-[>[data-slot=button-group]]:shadow-none *:focus-visible:z-10 *:has-focus-visible:z-10 *:aria-invalid:z-10 *:data-[slot=button-group]:m-0! *:data-[slot=button-group]:rounded-lg! [&>:is(a,button)]:relative [&>:is(a,button)]:translate-none! [&>:is(a,button)]:shadow-none! [&>:is(a,button)]:hover:before:absolute [&>:is(a,button)]:hover:before:inset-0 [&>:is(a,button)]:hover:before:bg-current/10 [&>:is(a,button)]:active:before:bg-current/20 [&>input]:flex-1',
 		variants: {
 			orientation: {
 				horizontal:
-					'[&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-lg! [&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:not(:last-child)]:rounded-r-none',
+					'[&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-lg! [&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:-ml-0.5 [&>*:not(:last-child)]:rounded-r-none',
 				vertical:
-					'[&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg! flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none'
+					'[&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg! flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:-mt-0.5 [&>*:not(:last-child)]:rounded-b-none'
 			}
 		},
 		defaultVariants: {

@@ -15,8 +15,7 @@
 	bind:ref
 	data-slot="questionnaire-choice"
 	class={cn(
-		'group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-transparent px-3 py-2.5 text-start text-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted',
-		'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
+		'group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-card px-3 py-2.5 text-start text-sm select-none not-data-checked:hover:bg-muted has-[>input:focus-visible]:outline-3 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:border-destructive data-checked:bg-secondary data-disabled:pointer-events-none data-disabled:opacity-50',
 		className
 	)}
 	{...restProps}
@@ -28,7 +27,7 @@
 	<span
 		aria-hidden="true"
 		data-slot="questionnaire-choice-indicator"
-		class="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground dark:bg-input/30 dark:group-data-checked/questionnaire-choice:bg-primary"
+		class="pointer-events-none flex size-5 shrink-0 items-center justify-center rounded-sm border border-foreground bg-card group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-border group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground"
 	>
 		<span
 			data-slot="questionnaire-choice-indicator-dot"
@@ -36,7 +35,7 @@
 		></span>
 		<CheckIcon
 			data-slot="questionnaire-choice-indicator-check"
-			class="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+			class="hidden size-4 stroke-3 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
 		/>
 	</span>
 	<QuestionnairePrimitive.ChoiceLabel
@@ -47,6 +46,6 @@
 	</QuestionnairePrimitive.ChoiceLabel>
 	<QuestionnairePrimitive.ChoiceShortcut
 		data-slot="questionnaire-choice-shortcut"
-		class="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+		class="pointer-events-none ms-auto hidden size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-card font-mono text-xs leading-none text-card-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
 	/>
 </QuestionnairePrimitive.Choice>

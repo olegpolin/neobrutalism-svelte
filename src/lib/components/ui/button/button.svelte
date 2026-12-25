@@ -3,20 +3,19 @@
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
+	const raised =
+		'border-border shadow-md hover:translate-0.5 hover:shadow-sm active:translate-1 active:shadow-none hover:before:absolute hover:before:-top-1.5 hover:before:right-0 hover:before:bottom-0 hover:before:-left-1.5';
+
 	export const buttonVariants = tv({
-		base: "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-sm font-medium whitespace-nowrap transition-[translate,box-shadow,background-color] duration-100 select-none hover:before:absolute hover:before:-top-1.5 hover:before:right-0 hover:before:bottom-0 hover:before:-left-1.5 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		base: "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-sm font-medium whitespace-nowrap transition-[translate,box-shadow,background-color] duration-100 select-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		variants: {
 			variant: {
-				default:
-					'border-border bg-primary text-primary-foreground shadow-md hover:translate-0.5 hover:shadow-sm active:translate-1 active:shadow-none',
-				outline:
-					'border-border bg-card text-card-foreground shadow-md hover:translate-0.5 hover:shadow-sm active:translate-1 active:shadow-none',
-				secondary:
-					'border-border bg-secondary text-secondary-foreground shadow-md hover:translate-0.5 hover:shadow-sm active:translate-1 active:shadow-none',
+				default: `${raised} bg-primary text-primary-foreground`,
+				outline: `${raised} bg-card text-card-foreground aria-expanded:bg-muted`,
+				secondary: `${raised} bg-secondary text-secondary-foreground`,
 				ghost:
 					'hover:border-border hover:bg-muted active:bg-secondary aria-expanded:border-border aria-expanded:bg-muted',
-				destructive:
-					'border-border bg-destructive text-background shadow-md hover:translate-0.5 hover:shadow-sm active:translate-1 active:shadow-none',
+				destructive: `${raised} bg-destructive text-card`,
 				link: 'underline decoration-2 underline-offset-4 hover:bg-primary hover:text-primary-foreground'
 			},
 			size: {

@@ -13,7 +13,10 @@
 <span
 	bind:this={ref}
 	data-slot="questionnaire-choice-description"
-	class={cn('text-muted-foreground', className)}
+	class={cn(
+		'text-muted-foreground group-data-checked/questionnaire-choice:text-secondary-foreground',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}
