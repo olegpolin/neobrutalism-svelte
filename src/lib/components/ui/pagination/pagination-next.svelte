@@ -14,7 +14,7 @@
 <PaginationPrimitive.NextButton
 	bind:ref
 	aria-label="Go to next page"
-	class={cn(buttonVariants({ variant: 'ghost', size: 'default' }), 'pr-1.5!', className)}
+	class={cn(buttonVariants({ variant: 'outline' }), 'max-sm:px-2!', className)}
 	{...restProps}
 >
 	<span class="hidden sm:block">Next</span>

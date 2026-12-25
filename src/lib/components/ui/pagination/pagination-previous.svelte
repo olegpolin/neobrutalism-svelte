@@ -14,7 +14,7 @@
 <PaginationPrimitive.PrevButton
 	bind:ref
 	aria-label="Go to previous page"
-	class={cn(buttonVariants({ variant: 'ghost', size: 'default' }), 'pl-1.5!', className)}
+	class={cn(buttonVariants({ variant: 'outline' }), 'max-sm:px-2!', className)}
 	{...restProps}
 >
 	<ChevronLeftIcon data-icon="inline-start" class="cn-rtl-flip" />

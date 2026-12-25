@@ -1,7 +1,8 @@
 <script lang="ts">
 	import emblaCarouselSvelte from 'embla-carousel-svelte';
+	import { fromAction } from 'svelte/attachments';
 	import { cn, type WithElementRef } from '#lib/utils.js';
-	import { getEmblaContext } from './context.js';
+	import { type CarouselOptions, getEmblaContext } from './context.js';
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	let {
@@ -12,21 +13,20 @@
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
 
 	const emblaCtx = getEmblaContext('<Carousel.Content/>');
+
+	const options = $derived<CarouselOptions>({
+		container: '[data-embla-container]',
+		slides: '[data-embla-slide]',
+		...emblaCtx.options,
+		axis: emblaCtx.orientation === 'horizontal' ? 'x' : 'y'
+	});
 </script>
 
 <div
 	data-slot="carousel-content"
-	class="overflow-hidden"
-	use:emblaCarouselSvelte={{
-		options: {
-			container: '[data-embla-container]',
-			slides: '[data-embla-slide]',
-			...emblaCtx.options,
-			axis: emblaCtx.orientation === 'horizontal' ? 'x' : 'y'
-		},
-		plugins: emblaCtx.plugins
-	}}
-	onemblaInit={emblaCtx.onInit}
+	class="-m-1.5 overflow-hidden p-1.5"
+	{@attach fromAction(emblaCarouselSvelte, () => ({ options, plugins: emblaCtx.plugins }))}
+	{...{ onemblaInit: emblaCtx.onInit }}
 >
 	<div
 		bind:this={ref}

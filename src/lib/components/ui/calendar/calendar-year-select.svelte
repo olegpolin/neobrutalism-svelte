@@ -13,13 +13,13 @@
 
 <span
 	class={cn(
-		'relative flex rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50',
+		'relative flex h-8 items-center rounded-lg border border-input bg-card outline-offset-2 outline-ring has-focus-visible:outline-3 has-disabled:opacity-50',
 		className
 	)}
 >
 	<CalendarPrimitive.YearSelect
 		bind:ref
-		class="absolute inset-0 opacity-0 dark:bg-popover dark:text-popover-foreground"
+		class="absolute inset-0 bg-popover text-popover-foreground opacity-0"
 		{...restProps}
 	>
 		{#snippet child({ props, yearItems, selectedYearItem })}
@@ -36,7 +36,7 @@
 				{/each}
 			</select>
 			<span
-				class="flex h-(--cell-size) items-center gap-1 rounded-md ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
+				class="flex items-center gap-1 ps-2 pe-1.5 text-sm font-medium select-none"
 				aria-hidden="true"
 			>
 				{yearItems.find((item) => item.value === value)?.label || selectedYearItem?.label || value}

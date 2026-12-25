@@ -27,7 +27,12 @@
 	data-slot="pagination-link"
 	data-active={isActive}
 	data-size={size}
-	class={cn(buttonVariants({ size, variant: isActive ? 'outline' : 'ghost' }), '', className)}
+	class={cn(
+		buttonVariants({ size, variant: 'ghost' }),
+		isActive &&
+			'border-border bg-primary text-primary-foreground hover:bg-primary active:bg-primary',
+		className
+	)}
 	{...restProps}
 >
 	{#if children}

@@ -12,23 +12,15 @@
 <RangeCalendarPrimitive.Day
 	bind:ref
 	class={cn(
-		'flex size-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) p-0 leading-none font-normal whitespace-nowrap select-none',
-		'not-data-selected:hover:bg-accent/50 not-data-selected:hover:text-accent-foreground',
-		'data-[range-middle]:rounded-none [&[data-today]:not([data-selected])]:bg-accent [&[data-today]:not([data-selected])]:text-accent-foreground [&[data-today][data-disabled]]:text-muted-foreground',
-		// range Start
-		'data-[range-start]:bg-primary data-[range-start]:text-primary-foreground data-[range-start]:hover:text-foreground',
-		// range End
-		'data-[range-end]:bg-primary data-[range-end]:text-primary-foreground data-[range-end]:hover:text-foreground',
-		// Outside months
-		'[&[data-outside-month]:not([data-selected])]:text-muted-foreground [&[data-outside-month]:not([data-selected])]:hover:text-accent-foreground',
-		// Disabled
-		'data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground data-[disabled]:opacity-50',
-		// Unavailable
-		'data-[unavailable]:line-through',
-		'dark:data-[range-middle]:hover:bg-accent/0',
-		// focus
-		'focus:relative focus:border-ring focus:ring-ring/50',
-		// inner spans
+		'flex size-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) border border-transparent p-0 leading-none font-medium whitespace-nowrap select-none',
+		'not-data-selected:hover:bg-muted not-data-selected:data-highlighted:bg-muted not-data-selected:data-today:border-foreground',
+		// The range is one bar: filled ends and a tinted middle with lines above and below
+		'data-range-middle:rounded-none data-range-middle:border-x-0 data-range-middle:bg-secondary data-range-middle:text-secondary-foreground data-selected:border-border',
+		'data-range-start:bg-primary data-range-start:text-primary-foreground not-data-range-end:data-range-start:rounded-e-none',
+		'data-range-end:bg-primary data-range-end:text-primary-foreground not-data-range-start:data-range-end:rounded-s-none',
+		// Outside months, disabled and unavailable
+		'not-data-selected:data-outside-month:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50',
+		// Inner spans
 		'[&>span]:text-xs [&>span]:opacity-70',
 		className
 	)}

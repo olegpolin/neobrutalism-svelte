@@ -10,7 +10,7 @@
 	}: WithElementRef<HTMLTableAttributes> = $props();
 </script>
 
-<div data-slot="table-container" class="relative w-full overflow-x-auto">
+<div data-slot="table-container" class="relative w-full overflow-x-auto rounded-lg border bg-card">
 	<table
 		bind:this={ref}
 		data-slot="table"

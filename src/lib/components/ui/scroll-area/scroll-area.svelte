@@ -23,13 +23,17 @@
 <ScrollAreaPrimitive.Root
 	bind:ref
 	data-slot="scroll-area"
-	class={cn('relative', className)}
+	type="auto"
+	class={cn(
+		'relative overflow-hidden has-[>:focus-visible]:outline-3 has-[>:focus-visible]:outline-offset-2 has-[>:focus-visible]:outline-ring',
+		className
+	)}
 	{...restProps}
 >
 	<ScrollAreaPrimitive.Viewport
 		bind:ref={viewportRef}
 		data-slot="scroll-area-viewport"
-		class="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+		class="size-full rounded-[inherit] outline-none"
 	>
 		{@render children?.()}
 	</ScrollAreaPrimitive.Viewport>

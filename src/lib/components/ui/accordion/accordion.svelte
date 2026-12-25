@@ -14,6 +14,9 @@
 	bind:ref
 	bind:value={value as never}
 	data-slot="accordion"
-	class={cn('flex w-full flex-col', className)}
+	class={cn(
+		'flex w-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-md',
+		className
+	)}
 	{...restProps}
 />

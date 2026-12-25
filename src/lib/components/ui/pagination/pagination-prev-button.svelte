@@ -20,7 +20,7 @@
 <PaginationPrimitive.PrevButton
 	bind:ref
 	aria-label="Go to previous page"
-	class={cn(buttonVariants({ variant: 'ghost' }), 'pl-1.5!', className)}
+	class={cn(buttonVariants({ variant: 'outline' }), 'pl-3', className)}
 	{...restProps}
 >
 	{#if children}

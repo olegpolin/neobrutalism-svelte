@@ -93,7 +93,7 @@
 
 {#snippet TooltipLabel()}
 	{#if formattedLabel}
-		<div class={cn('font-medium', labelClassName)}>
+		<div class={cn('font-bold', labelClassName)}>
 			{#if typeof formattedLabel === 'function'}
 				{@render formattedLabel()}
 			{:else}
@@ -107,7 +107,7 @@
 	<div
 		bind:this={ref}
 		class={cn(
-			'grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl',
+			'grid min-w-32 items-start gap-1.5 rounded-lg border bg-popover px-2.5 py-2 text-xs text-popover-foreground shadow-md',
 			className
 		)}
 		{...restProps}
@@ -117,17 +117,13 @@
 		{/if}
 		<div class="grid gap-1.5">
 			{#each visibleSeries as item, i (item.key + i)}
-				{@const key = `${nameKey || item.key || item.label || 'value'}`}
-				{@const itemConfig = getPayloadConfigFromPayload(
-					chart.config,
-					item,
-					key,
-					chartCtx.tooltip.data
+				{const key = $derived(`${nameKey || item.key || item.label || 'value'}`)}
+				{const itemConfig = $derived(
+					getPayloadConfigFromPayload(chart.config, item, key, chartCtx.tooltip.data)
 				)}
-				{@const indicatorColor = color || item.config?.color || item.color}
 				<div
 					class={cn(
-						'flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground',
+						'flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-3.5',
 						indicator === 'dot' && 'items-center'
 					)}
 				>
@@ -144,18 +140,18 @@
 							<itemConfig.icon />
 						{:else if !hideIndicator}
 							<div
-								style="--color-bg: {indicatorColor}; --color-border: {indicatorColor};"
-								class={cn('shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)', {
-									'h-2.5 w-2.5': indicator === 'dot',
-									'h-full w-1': indicator === 'line',
-									'w-0 border-[1.5px] border-dashed bg-transparent': indicator === 'dashed',
-									'my-0.5': nestLabel && indicator === 'dashed'
+								style:color={color || itemConfig?.color || item.config?.color || item.color}
+								class={cn('shrink-0', {
+									'rounded-sm border border-border bg-current': indicator !== 'dashed',
+									'size-3.5': indicator === 'dot',
+									'w-2': indicator === 'line',
+									'border-s border-dashed border-current': indicator === 'dashed'
 								})}
 							></div>
 						{/if}
 						<div
 							class={cn(
-								'flex flex-1 shrink-0 justify-between leading-none',
+								'flex flex-1 shrink-0 justify-between gap-4 leading-none',
 								nestLabel ? 'items-end' : 'items-center'
 							)}
 						>
@@ -168,7 +164,7 @@
 								</span>
 							</div>
 							{#if item.value !== undefined}
-								<span class="font-mono font-medium text-foreground tabular-nums">
+								<span class="font-mono font-medium tabular-nums">
 									{item.value.toLocaleString()}
 								</span>
 							{/if}

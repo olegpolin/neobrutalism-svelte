@@ -23,10 +23,10 @@
 	aria-disabled={!emblaCtx.canScrollNext}
 	disabled={!emblaCtx.canScrollNext}
 	class={cn(
-		'absolute touch-manipulation rounded-full',
+		'absolute touch-manipulation',
 		emblaCtx.orientation === 'horizontal'
 			? 'inset-y-0 -end-12 my-auto'
-			: 'start-1/2 -bottom-12 -translate-x-1/2 rotate-90',
+			: 'inset-x-0 -bottom-12 mx-auto [&_svg]:rotate-90',
 		className
 	)}
 	onclick={emblaCtx.scrollNext}
