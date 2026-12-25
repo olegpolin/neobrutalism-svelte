@@ -17,12 +17,16 @@
 
 <ModeWatcher defaultMode="light" defaultTheme="yellow" />
 
-<div class="flex min-h-svh flex-col">
-	<SiteHeader />
-	<main class="flex flex-1 flex-col">
-		{@render children()}
-	</main>
-	{#if !page.url.pathname.startsWith('/docs')}
-		<SiteFooter />
-	{/if}
-</div>
+{#if page.route.id?.startsWith('/view')}
+	{@render children()}
+{:else}
+	<div class="flex min-h-svh flex-col">
+		<SiteHeader />
+		<main class="flex flex-1 flex-col">
+			{@render children()}
+		</main>
+		{#if !page.route.id?.startsWith('/docs')}
+			<SiteFooter />
+		{/if}
+	</div>
+{/if}

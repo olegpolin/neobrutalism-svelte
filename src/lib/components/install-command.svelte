@@ -23,7 +23,7 @@
 	</Tabs.List>
 	{#each Object.entries(runners) as [manager, runner] (manager)}
 		<Tabs.Content value={manager} class="relative">
-			<pre class="no-scrollbar mr-14 ml-4 overflow-x-auto py-3.5 font-mono">{runner} {args}</pre>
+			<pre class="mr-14 ml-4 no-scrollbar overflow-x-auto py-3.5 font-mono">{runner} {args}</pre>
 			<CopyButton text="{runner} {args}" />
 		</Tabs.Content>
 	{/each}
