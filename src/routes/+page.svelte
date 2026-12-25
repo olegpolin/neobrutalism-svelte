@@ -1,28 +1,37 @@
 <script lang="ts">
-  import Seo from '#lib/components/seo.svelte';
-  import HeroSection from '#lib/components/hero-section.svelte';
-  import RootComponents from '#lib/components/root-components.svelte';
+	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import Cards from '#lib/components/cards/cards.svelte';
+	import Seo from '#lib/components/seo.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 
-  const title = 'Neobrutalism Design System';
-  const description =
-    'A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code.';
+	const title = 'Neobrutalism Design System';
+	const description =
+		'A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code.';
 </script>
 
 <Seo {title} {description} />
 
-<HeroSection
-  {title}
-  {description}
-  primaryCta={{
-    text: 'Get Started',
-    href: '/docs/installation'
-  }}
-  secondaryCta={{
-    text: 'View Components',
-    href: '/docs/components'
-  }}
-/>
+<section
+	class="flex animate-in flex-col items-center gap-3 px-6 py-10 text-center duration-300 fade-in slide-in-from-bottom-4 md:pt-16 md:pb-8 lg:pt-20 lg:pb-12 xl:gap-4"
+>
+	<Badge variant="outline" href="https://www.shadcn-svelte.com" target="_blank" rel="noreferrer">
+		<span class="size-2.5 rounded-full border bg-[#ff3e00]"></span>
+		Based on shadcn-svelte
+		<ArrowRightIcon data-icon="inline-end" />
+	</Badge>
+	<h1
+		class="max-w-4xl text-4xl leading-[1.1] font-extrabold tracking-tight text-balance md:text-5xl xl:text-6xl"
+	>
+		{title}
+	</h1>
+	<p class="max-w-3xl text-base text-balance sm:text-lg">{description}</p>
+	<div class="flex flex-wrap justify-center gap-3 pt-2">
+		<Button href="/docs/installation">Get Started</Button>
+		<Button variant="outline" href="/docs/components">View Components</Button>
+	</div>
+</section>
 
-<div class="3xl:max-w-screen-2xl mx-auto max-w-350 px-4 pb-6 lg:px-8">
-  <RootComponents />
+<div class="mx-auto w-full max-w-480 md:px-6">
+	<Cards />
 </div>

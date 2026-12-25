@@ -1,51 +1,33 @@
 <script lang="ts">
-  import type { LayoutProps } from './$types';
-  import { page } from '$app/state';
-  import * as Sidebar from '#lib/registry/ui/sidebar/index.js';
+	import { page } from '$app/state';
+	import { docsNav } from '#lib/navigation.js';
+	import { Toaster } from '#lib/components/ui/sonner/index.js';
+	import type { LayoutProps } from './$types';
 
-  let { children, data }: LayoutProps = $props();
-  let sidebarNavLinks = $derived(data.sidebarNavLinks);
+	let { children }: LayoutProps = $props();
 </script>
 
-<Sidebar.Provider class="px-2">
-  <Sidebar.Root
-    class="sticky top-14.25 z-30 h-[calc(100svh-7.5rem)] shrink-0 overscroll-none bg-transparent max-md:hidden xl:h-[calc(100svh-10rem)]"
-    collapsible="none"
-  >
-    <Sidebar.Content class="no-scrollbar overflow-x-hidden px-2">
-      <div
-        class="sticky -top-1 z-10 h-8 shrink-0 bg-linear-to-b from-background via-background/80 to-background/50 blur-xs"
-      ></div>
-      {#each sidebarNavLinks as group (group.title)}
-        <Sidebar.Group>
-          <Sidebar.GroupLabel class="font-medium text-muted-foreground">
-            {group.title}
-          </Sidebar.GroupLabel>
-          <Sidebar.GroupContent>
-            <Sidebar.Menu>
-              {#each group.links as link}
-                <Sidebar.MenuItem>
-                  <Sidebar.MenuButton
-                    class="h-7.5 w-fit text-[0.8rem] font-medium data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:border"
-                    isActive={page.url.pathname === link.href}
-                  >
-                    {#snippet child({ props })}
-                      <a {...props} href={link.href}>
-                        <span class="absolute inset-0 flex w-full bg-transparent"></span>
-                        {link.title}
-                      </a>
-                    {/snippet}
-                  </Sidebar.MenuButton>
-                </Sidebar.MenuItem>
-              {/each}
-            </Sidebar.Menu>
-          </Sidebar.GroupContent>
-        </Sidebar.Group>
-      {/each}
-      <div
-        class="sticky -bottom-1 z-10 h-16 shrink-0 bg-linear-to-t from-background via-background/80 to-background/50 blur-xs"
-      ></div>
-    </Sidebar.Content>
-  </Sidebar.Root>
-  {@render children()}
-</Sidebar.Provider>
+<Toaster />
+
+<div class="flex flex-1 items-start">
+	<nav
+		aria-label="Docs"
+		class="sticky top-16 hidden h-[calc(100svh-4rem)] w-64 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r bg-card p-4 text-sm lg:block"
+	>
+		{#each docsNav as group (group.title)}
+			<p class="px-3 pt-4 pb-2 font-bold first:pt-0">{group.title}</p>
+			{#each group.items as { title, href } (href)}
+				{const current = $derived(href === page.url.pathname)}
+				<a
+					{href}
+					aria-current={current ? 'page' : undefined}
+					{@attach current && ((link) => link.scrollIntoView({ block: 'nearest' }))}
+					class="flex h-8 scroll-my-20 items-center rounded-lg border border-transparent px-3 hover:bg-muted aria-[current]:border-border aria-[current]:bg-primary aria-[current]:text-primary-foreground"
+				>
+					{title}
+				</a>
+			{/each}
+		{/each}
+	</nav>
+	<div class="min-w-0 flex-1">{@render children()}</div>
+</div>
