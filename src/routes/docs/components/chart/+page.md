@@ -128,12 +128,12 @@ The following data represents the number of desktop and mobile users for each mo
 
 ```ts
 const chartData = [
-	{ month: 'January', desktop: 186, mobile: 80 },
-	{ month: 'February', desktop: 305, mobile: 200 },
-	{ month: 'March', desktop: 237, mobile: 120 },
-	{ month: 'April', desktop: 73, mobile: 190 },
-	{ month: 'May', desktop: 209, mobile: 130 },
-	{ month: 'June', desktop: 214, mobile: 140 }
+	{ month: 'March', desktop: 186, mobile: 80 },
+	{ month: 'April', desktop: 305, mobile: 200 },
+	{ month: 'May', desktop: 237, mobile: 120 },
+	{ month: 'June', desktop: 73, mobile: 190 },
+	{ month: 'July', desktop: 209, mobile: 130 },
+	{ month: 'August', desktop: 214, mobile: 140 }
 ];
 ```
 
@@ -158,12 +158,12 @@ We're using the `BarChart` component, which is one of LayerChart's simplified ch
 	import * as Chart from '#lib/components/ui/chart/index.js';
 
 	const chartData = [
-		{ month: 'January', desktop: 186, mobile: 80 },
-		{ month: 'February', desktop: 305, mobile: 200 },
-		{ month: 'March', desktop: 237, mobile: 120 },
-		{ month: 'April', desktop: 73, mobile: 190 },
-		{ month: 'May', desktop: 209, mobile: 130 },
-		{ month: 'June', desktop: 214, mobile: 140 }
+		{ month: 'March', desktop: 186, mobile: 80 },
+		{ month: 'April', desktop: 305, mobile: 200 },
+		{ month: 'May', desktop: 237, mobile: 120 },
+		{ month: 'June', desktop: 73, mobile: 190 },
+		{ month: 'July', desktop: 209, mobile: 130 },
+		{ month: 'August', desktop: 214, mobile: 140 }
 	];
 
 	const chartConfig = {
@@ -224,12 +224,12 @@ Remove `tooltipContext={false}` and render `Chart.Tooltip` in the `tooltip` snip
 	import * as Chart from '#lib/components/ui/chart/index.js';
 
 	const chartData = [
-		{ month: 'January', desktop: 186, mobile: 80 },
-		{ month: 'February', desktop: 305, mobile: 200 },
-		{ month: 'March', desktop: 237, mobile: 120 },
-		{ month: 'April', desktop: 73, mobile: 190 },
-		{ month: 'May', desktop: 209, mobile: 130 },
-		{ month: 'June', desktop: 214, mobile: 140 }
+		{ month: 'March', desktop: 186, mobile: 80 },
+		{ month: 'April', desktop: 305, mobile: 200 },
+		{ month: 'May', desktop: 237, mobile: 120 },
+		{ month: 'June', desktop: 73, mobile: 190 },
+		{ month: 'July', desktop: 209, mobile: 130 },
+		{ month: 'August', desktop: 214, mobile: 140 }
 	];
 
 	const chartConfig = {

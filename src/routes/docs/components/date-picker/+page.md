@@ -71,7 +71,7 @@ See installation instructions for the [Popover](/docs/components/popover#install
 
 A date picker is built from `Popover` and `Calendar` (there is no `DatePicker` root component):
 
-```text
+```
 Popover.Root
 ├── Popover.Trigger
 └── Popover.Content
@@ -125,9 +125,12 @@ A date picker component for selecting a range of dates.
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+	import { IsMobile } from '#lib/hooks/is-mobile.svelte.js';
 
 	const df = new DateFormatter('en-US', { dateStyle: 'medium' });
 	const start = new CalendarDate(today(getLocalTimeZone()).year, 1, 20);
+
+	const isMobile = new IsMobile();
 
 	let value = $state<DateRange | undefined>({ start, end: start.add({ days: 20 }) });
 </script>
@@ -153,7 +156,7 @@ A date picker component for selecting a range of dates.
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content class="w-auto p-0" align="start" sideOffset={8}>
-			<RangeCalendar bind:value numberOfMonths={2} />
+			<RangeCalendar bind:value numberOfMonths={isMobile.current ? 1 : 2} />
 		</Popover.Content>
 	</Popover.Root>
 </Field.Field>
