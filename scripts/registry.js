@@ -4,9 +4,10 @@ import { blocks } from '../src/lib/blocks.ts';
 import { siteConfig } from '../src/lib/config.ts';
 
 const read = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
+const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
-const layoutCss = read('src/routes/layout.css');
-const themesCss = read('src/routes/themes.css');
+const layoutCss = withoutComments(read('src/routes/layout.css'));
+const themesCss = withoutComments(read('src/routes/themes.css'));
 
 /** Turns the CSS block after `selector` into a nested object. */
 function parseBlock(css, selector) {
