@@ -35,7 +35,7 @@ npm run dev
 | `src/routes/docs/components` | A page for each component. Blocks marked `run` are live |
 | `scripts/registry.js`        | Writes `registry.json` from the files above             |
 
-`npm run build` generates the registry in `static/r` and builds the site. Run `npm run check` and `npm run lint` before you open a pull request.
+`npm run build` generates the registry in `static/r` and builds the site. Run `npm run check` and `npm run format:check` before you open a pull request.
 
 ## Credits
 
