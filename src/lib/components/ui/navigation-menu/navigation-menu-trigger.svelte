@@ -3,7 +3,7 @@
   import { cn } from '#lib/utils.js';
 
   export const navigationMenuTriggerStyle = tv({
-    base: 'group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center gap-1 rounded-lg border border-transparent px-3 text-sm font-medium hover:bg-muted disabled:pointer-events-none disabled:opacity-50 data-open:border-border data-open:bg-primary data-open:hover:bg-primary data-open:text-primary-foreground',
+    base: 'group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center gap-1 rounded-lg border border-transparent px-3 text-sm font-medium hover:bg-muted disabled:pointer-events-none disabled:opacity-50 data-open:border-border data-open:bg-primary data-open:text-primary-foreground data-open:hover:bg-primary',
   });
 </script>
 

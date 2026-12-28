@@ -2,7 +2,7 @@
   import { tv, type VariantProps } from 'tailwind-variants';
 
   const inputGroupButtonVariants = tv({
-    base: 'translate-none! text-sm shadow-none! focus-visible:outline-offset-0 hover:before:absolute hover:before:inset-0 hover:before:bg-current/10 active:before:bg-current/20',
+    base: 'translate-none! text-sm shadow-none! hover:before:absolute hover:before:inset-0 hover:before:bg-current/10 focus-visible:outline-offset-0 active:before:bg-current/20',
     variants: {
       size: {
         xs: "h-6 gap-1 rounded-sm px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
