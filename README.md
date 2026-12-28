@@ -39,4 +39,4 @@ npm run dev
 
 ## Credits
 
-Built on [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) and inspired by [neobrutalism.dev](https://www.neobrutalism.dev). Their licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Built on [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) and inspired by [neobrutalism.dev](https://www.neobrutalism.dev).
