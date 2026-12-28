@@ -9,155 +9,155 @@ description: A composable, themeable and customizable sidebar component.
 
 ```svelte run
 <script lang="ts">
-	import BookOpenIcon from '@lucide/svelte/icons/book-open';
-	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
-	import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
-	import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
-	import FrameIcon from '@lucide/svelte/icons/frame';
-	import GalleryVerticalEndIcon from '@lucide/svelte/icons/gallery-vertical-end';
-	import MapIcon from '@lucide/svelte/icons/map';
-	import Settings2Icon from '@lucide/svelte/icons/settings-2';
-	import SquareTerminalIcon from '@lucide/svelte/icons/square-terminal';
-	import * as Avatar from '#lib/components/ui/avatar/index.js';
-	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
-	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import BookOpenIcon from '@lucide/svelte/icons/book-open';
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+  import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
+  import FrameIcon from '@lucide/svelte/icons/frame';
+  import GalleryVerticalEndIcon from '@lucide/svelte/icons/gallery-vertical-end';
+  import MapIcon from '@lucide/svelte/icons/map';
+  import Settings2Icon from '@lucide/svelte/icons/settings-2';
+  import SquareTerminalIcon from '@lucide/svelte/icons/square-terminal';
+  import * as Avatar from '#lib/components/ui/avatar/index.js';
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const sections = [
-		{ title: 'Playground', icon: SquareTerminalIcon, items: ['History', 'Starred', 'Settings'] },
-		{ title: 'Documentation', icon: BookOpenIcon, items: ['Introduction', 'Get Started'] },
-		{ title: 'Settings', icon: Settings2Icon, items: ['General', 'Team', 'Billing'] }
-	];
+  const sections = [
+    { title: 'Playground', icon: SquareTerminalIcon, items: ['History', 'Starred', 'Settings'] },
+    { title: 'Documentation', icon: BookOpenIcon, items: ['Introduction', 'Get Started'] },
+    { title: 'Settings', icon: Settings2Icon, items: ['General', 'Team', 'Billing'] },
+  ];
 
-	const projects = [
-		{ name: 'Design Engineering', icon: FrameIcon },
-		{ name: 'Travel', icon: MapIcon }
-	];
+  const projects = [
+    { name: 'Design Engineering', icon: FrameIcon },
+    { name: 'Travel', icon: MapIcon },
+  ];
 </script>
 
 <Sidebar.Provider class="h-140 min-h-0 overflow-hidden rounded-lg border contain-layout">
-	<Sidebar.Root collapsible="icon" class="h-full">
-		<Sidebar.Header>
-			<Sidebar.Menu>
-				<Sidebar.MenuItem>
-					<Sidebar.MenuButton size="lg">
-						<div
-							class="flex size-8 shrink-0 items-center justify-center rounded-md border bg-primary text-primary-foreground"
-						>
-							<GalleryVerticalEndIcon />
-						</div>
-						<div class="grid flex-1 leading-tight">
-							<span class="truncate font-bold">Acme Inc</span>
-							<span class="truncate text-xs">Enterprise</span>
-						</div>
-					</Sidebar.MenuButton>
-				</Sidebar.MenuItem>
-			</Sidebar.Menu>
-		</Sidebar.Header>
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
-				<Sidebar.Menu>
-					{#each sections as section, index (section.title)}
-						<Collapsible.Root open={index === 0} class="group/collapsible">
-							{#snippet child({ props })}
-								<Sidebar.MenuItem {...props}>
-									<Collapsible.Trigger>
-										{#snippet child({ props })}
-											<Sidebar.MenuButton {...props} tooltipContent={section.title}>
-												<section.icon />
-												<span>{section.title}</span>
-												<ChevronRightIcon
-													class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90"
-												/>
-											</Sidebar.MenuButton>
-										{/snippet}
-									</Collapsible.Trigger>
-									<Collapsible.Content>
-										<Sidebar.MenuSub>
-											{#each section.items as item (item)}
-												<Sidebar.MenuSubItem>
-													<Sidebar.MenuSubButton href="#top" isActive={item === 'Starred'}>
-														<span>{item}</span>
-													</Sidebar.MenuSubButton>
-												</Sidebar.MenuSubItem>
-											{/each}
-										</Sidebar.MenuSub>
-									</Collapsible.Content>
-								</Sidebar.MenuItem>
-							{/snippet}
-						</Collapsible.Root>
-					{/each}
-				</Sidebar.Menu>
-			</Sidebar.Group>
-			<Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
-				<Sidebar.Menu>
-					{#each projects as project (project.name)}
-						<Sidebar.MenuItem>
-							<Sidebar.MenuButton>
-								{#snippet child({ props })}
-									<a href="#top" {...props}>
-										<project.icon />
-										<span>{project.name}</span>
-									</a>
-								{/snippet}
-							</Sidebar.MenuButton>
-							<DropdownMenu.Root>
-								<DropdownMenu.Trigger>
-									{#snippet child({ props })}
-										<Sidebar.MenuAction showOnHover {...props}>
-											<EllipsisIcon />
-											<span class="sr-only">More</span>
-										</Sidebar.MenuAction>
-									{/snippet}
-								</DropdownMenu.Trigger>
-								<DropdownMenu.Content class="w-40" align="start">
-									<DropdownMenu.Item>View Project</DropdownMenu.Item>
-									<DropdownMenu.Item>Share Project</DropdownMenu.Item>
-									<DropdownMenu.Separator />
-									<DropdownMenu.Item variant="destructive">Delete Project</DropdownMenu.Item>
-								</DropdownMenu.Content>
-							</DropdownMenu.Root>
-						</Sidebar.MenuItem>
-					{/each}
-				</Sidebar.Menu>
-			</Sidebar.Group>
-		</Sidebar.Content>
-		<Sidebar.Footer>
-			<Sidebar.Menu>
-				<Sidebar.MenuItem>
-					<DropdownMenu.Root>
-						<DropdownMenu.Trigger>
-							{#snippet child({ props })}
-								<Sidebar.MenuButton size="lg" {...props}>
-									<Avatar.Root class="size-8">
-										<Avatar.Image src="https://github.com/shadcn.png" alt="" />
-										<Avatar.Fallback>CN</Avatar.Fallback>
-									</Avatar.Root>
-									<div class="grid flex-1 leading-tight">
-										<span class="truncate font-bold">shadcn</span>
-										<span class="truncate text-xs">m@example.com</span>
-									</div>
-									<ChevronsUpDownIcon class="ml-auto" />
-								</Sidebar.MenuButton>
-							{/snippet}
-						</DropdownMenu.Trigger>
-						<DropdownMenu.Content side="top" class="min-w-56">
-							<DropdownMenu.Item>Account</DropdownMenu.Item>
-							<DropdownMenu.Item>Billing</DropdownMenu.Item>
-							<DropdownMenu.Separator />
-							<DropdownMenu.Item>Log out</DropdownMenu.Item>
-						</DropdownMenu.Content>
-					</DropdownMenu.Root>
-				</Sidebar.MenuItem>
-			</Sidebar.Menu>
-		</Sidebar.Footer>
-		<Sidebar.Rail />
-	</Sidebar.Root>
-	<div class="min-w-0 flex-1 p-2">
-		<Sidebar.Trigger />
-	</div>
+  <Sidebar.Root collapsible="icon" class="h-full">
+    <Sidebar.Header>
+      <Sidebar.Menu>
+        <Sidebar.MenuItem>
+          <Sidebar.MenuButton size="lg">
+            <div
+              class="flex size-8 shrink-0 items-center justify-center rounded-md border bg-primary text-primary-foreground"
+            >
+              <GalleryVerticalEndIcon />
+            </div>
+            <div class="grid flex-1 leading-tight">
+              <span class="truncate font-bold">Acme Inc</span>
+              <span class="truncate text-xs">Enterprise</span>
+            </div>
+          </Sidebar.MenuButton>
+        </Sidebar.MenuItem>
+      </Sidebar.Menu>
+    </Sidebar.Header>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          {#each sections as section, index (section.title)}
+            <Collapsible.Root open={index === 0} class="group/collapsible">
+              {#snippet child({ props })}
+                <Sidebar.MenuItem {...props}>
+                  <Collapsible.Trigger>
+                    {#snippet child({ props })}
+                      <Sidebar.MenuButton {...props} tooltipContent={section.title}>
+                        <section.icon />
+                        <span>{section.title}</span>
+                        <ChevronRightIcon
+                          class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90"
+                        />
+                      </Sidebar.MenuButton>
+                    {/snippet}
+                  </Collapsible.Trigger>
+                  <Collapsible.Content>
+                    <Sidebar.MenuSub>
+                      {#each section.items as item (item)}
+                        <Sidebar.MenuSubItem>
+                          <Sidebar.MenuSubButton href="#top" isActive={item === 'Starred'}>
+                            <span>{item}</span>
+                          </Sidebar.MenuSubButton>
+                        </Sidebar.MenuSubItem>
+                      {/each}
+                    </Sidebar.MenuSub>
+                  </Collapsible.Content>
+                </Sidebar.MenuItem>
+              {/snippet}
+            </Collapsible.Root>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+      <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          {#each projects as project (project.name)}
+            <Sidebar.MenuItem>
+              <Sidebar.MenuButton>
+                {#snippet child({ props })}
+                  <a href="#top" {...props}>
+                    <project.icon />
+                    <span>{project.name}</span>
+                  </a>
+                {/snippet}
+              </Sidebar.MenuButton>
+              <DropdownMenu.Root>
+                <DropdownMenu.Trigger>
+                  {#snippet child({ props })}
+                    <Sidebar.MenuAction showOnHover {...props}>
+                      <EllipsisIcon />
+                      <span class="sr-only">More</span>
+                    </Sidebar.MenuAction>
+                  {/snippet}
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Content class="w-40" align="start">
+                  <DropdownMenu.Item>View Project</DropdownMenu.Item>
+                  <DropdownMenu.Item>Share Project</DropdownMenu.Item>
+                  <DropdownMenu.Separator />
+                  <DropdownMenu.Item variant="destructive">Delete Project</DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Root>
+            </Sidebar.MenuItem>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+    <Sidebar.Footer>
+      <Sidebar.Menu>
+        <Sidebar.MenuItem>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger>
+              {#snippet child({ props })}
+                <Sidebar.MenuButton size="lg" {...props}>
+                  <Avatar.Root class="size-8">
+                    <Avatar.Image src="https://github.com/shadcn.png" alt="" />
+                    <Avatar.Fallback>CN</Avatar.Fallback>
+                  </Avatar.Root>
+                  <div class="grid flex-1 leading-tight">
+                    <span class="truncate font-bold">shadcn</span>
+                    <span class="truncate text-xs">m@example.com</span>
+                  </div>
+                  <ChevronsUpDownIcon class="ml-auto" />
+                </Sidebar.MenuButton>
+              {/snippet}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side="top" class="min-w-56">
+              <DropdownMenu.Item>Account</DropdownMenu.Item>
+              <DropdownMenu.Item>Billing</DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item>Log out</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Root>
+        </Sidebar.MenuItem>
+      </Sidebar.Menu>
+    </Sidebar.Footer>
+    <Sidebar.Rail />
+  </Sidebar.Root>
+  <div class="min-w-0 flex-1 p-2">
+    <Sidebar.Trigger />
+  </div>
 </Sidebar.Provider>
 ```
 
@@ -169,81 +169,81 @@ description: A composable, themeable and customizable sidebar component.
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
-	import AppSidebar from '#lib/components/app-sidebar.svelte';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import AppSidebar from '#lib/components/app-sidebar.svelte';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <Sidebar.Provider>
-	<AppSidebar />
-	<main>
-		<Sidebar.Trigger />
-		{@render children?.()}
-	</main>
+  <AppSidebar />
+  <main>
+    <Sidebar.Trigger />
+    {@render children?.()}
+  </main>
 </Sidebar.Provider>
 ```
 
 ```svelte title="src/lib/components/app-sidebar.svelte"
 <script lang="ts">
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 </script>
 
 <Sidebar.Root>
-	<Sidebar.Header />
-	<Sidebar.Content>
-		<Sidebar.Group />
-		<Sidebar.Group />
-	</Sidebar.Content>
-	<Sidebar.Footer />
+  <Sidebar.Header />
+  <Sidebar.Content>
+    <Sidebar.Group />
+    <Sidebar.Group />
+  </Sidebar.Content>
+  <Sidebar.Footer />
 </Sidebar.Root>
 ```
 
 ```svelte run
 <script lang="ts">
-	import CalendarIcon from '@lucide/svelte/icons/calendar';
-	import HouseIcon from '@lucide/svelte/icons/house';
-	import InboxIcon from '@lucide/svelte/icons/inbox';
-	import SearchIcon from '@lucide/svelte/icons/search';
-	import SettingsIcon from '@lucide/svelte/icons/settings';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import CalendarIcon from '@lucide/svelte/icons/calendar';
+  import HouseIcon from '@lucide/svelte/icons/house';
+  import InboxIcon from '@lucide/svelte/icons/inbox';
+  import SearchIcon from '@lucide/svelte/icons/search';
+  import SettingsIcon from '@lucide/svelte/icons/settings';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const items = [
-		{ title: 'Home', icon: HouseIcon },
-		{ title: 'Inbox', icon: InboxIcon },
-		{ title: 'Calendar', icon: CalendarIcon },
-		{ title: 'Search', icon: SearchIcon },
-		{ title: 'Settings', icon: SettingsIcon }
-	];
+  const items = [
+    { title: 'Home', icon: HouseIcon },
+    { title: 'Inbox', icon: InboxIcon },
+    { title: 'Calendar', icon: CalendarIcon },
+    { title: 'Search', icon: SearchIcon },
+    { title: 'Settings', icon: SettingsIcon },
+  ];
 </script>
 
 <Sidebar.Provider class="h-96 min-h-0 overflow-hidden rounded-lg border contain-layout">
-	<Sidebar.Root class="h-full">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Application</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each items as item (item.title)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton isActive={item.title === 'Inbox'}>
-									{#snippet child({ props })}
-										<a href="#top" {...props}>
-											<item.icon />
-											<span>{item.title}</span>
-										</a>
-									{/snippet}
-								</Sidebar.MenuButton>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
-	<div class="flex-1 p-2">
-		<Sidebar.Trigger />
-	</div>
+  <Sidebar.Root class="h-full">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Application</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            {#each items as item (item.title)}
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton isActive={item.title === 'Inbox'}>
+                  {#snippet child({ props })}
+                    <a href="#top" {...props}>
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </a>
+                  {/snippet}
+                </Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            {/each}
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
+  <div class="flex-1 p-2">
+    <Sidebar.Trigger />
+  </div>
 </Sidebar.Provider>
 ```
 
@@ -288,7 +288,7 @@ For multiple sidebars in your application, you can use the `--sidebar-width` CSS
 
 ```svelte
 <Sidebar.Provider style="--sidebar-width: 20rem;">
-	<Sidebar.Root />
+  <Sidebar.Root />
 </Sidebar.Provider>
 ```
 
@@ -330,12 +330,12 @@ The main `Sidebar.Root` component used to render a collapsible sidebar.
 
 ```svelte
 <Sidebar.Provider>
-	<Sidebar.Root variant="inset" />
-	<Sidebar.Inset>
-		<main>
-			{@render children?.()}
-		</main>
-	</Sidebar.Inset>
+  <Sidebar.Root variant="inset" />
+  <Sidebar.Inset>
+    <main>
+      {@render children?.()}
+    </main>
+  </Sidebar.Inset>
 </Sidebar.Provider>
 ```
 
@@ -345,60 +345,60 @@ Use `variant` to choose between a sidebar with a line towards the content, a flo
 
 ```svelte run
 <script lang="ts">
-	import CalendarIcon from '@lucide/svelte/icons/calendar';
-	import HouseIcon from '@lucide/svelte/icons/house';
-	import InboxIcon from '@lucide/svelte/icons/inbox';
-	import SearchIcon from '@lucide/svelte/icons/search';
-	import SettingsIcon from '@lucide/svelte/icons/settings';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
-	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+  import CalendarIcon from '@lucide/svelte/icons/calendar';
+  import HouseIcon from '@lucide/svelte/icons/house';
+  import InboxIcon from '@lucide/svelte/icons/inbox';
+  import SearchIcon from '@lucide/svelte/icons/search';
+  import SettingsIcon from '@lucide/svelte/icons/settings';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 
-	const items = [
-		{ title: 'Home', icon: HouseIcon },
-		{ title: 'Inbox', icon: InboxIcon },
-		{ title: 'Calendar', icon: CalendarIcon },
-		{ title: 'Search', icon: SearchIcon },
-		{ title: 'Settings', icon: SettingsIcon }
-	];
+  const items = [
+    { title: 'Home', icon: HouseIcon },
+    { title: 'Inbox', icon: InboxIcon },
+    { title: 'Calendar', icon: CalendarIcon },
+    { title: 'Search', icon: SearchIcon },
+    { title: 'Settings', icon: SettingsIcon },
+  ];
 
-	let variant = $state<'sidebar' | 'floating' | 'inset'>('floating');
+  let variant = $state<'sidebar' | 'floating' | 'inset'>('floating');
 </script>
 
 <Sidebar.Provider class="h-96 min-h-0 overflow-hidden rounded-lg border contain-layout">
-	<Sidebar.Root class="h-full" {variant} collapsible="icon">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.Menu>
-					{#each items as item (item.title)}
-						<Sidebar.MenuItem>
-							<Sidebar.MenuButton isActive={item.title === 'Inbox'}>
-								{#snippet child({ props })}
-									<a href="#top" {...props}>
-										<item.icon />
-										<span>{item.title}</span>
-									</a>
-								{/snippet}
-							</Sidebar.MenuButton>
-						</Sidebar.MenuItem>
-					{/each}
-				</Sidebar.Menu>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
-	<Sidebar.Inset>
-		<div class="flex flex-wrap items-center gap-2 p-2">
-			<Sidebar.Trigger />
-			<ToggleGroup.Root
-				type="single"
-				aria-label="Variant"
-				bind:value={() => variant, (value) => (variant = value || variant)}
-			>
-				<ToggleGroup.Item value="sidebar">sidebar</ToggleGroup.Item>
-				<ToggleGroup.Item value="floating">floating</ToggleGroup.Item>
-				<ToggleGroup.Item value="inset">inset</ToggleGroup.Item>
-			</ToggleGroup.Root>
-		</div>
-	</Sidebar.Inset>
+  <Sidebar.Root class="h-full" {variant} collapsible="icon">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.Menu>
+          {#each items as item (item.title)}
+            <Sidebar.MenuItem>
+              <Sidebar.MenuButton isActive={item.title === 'Inbox'}>
+                {#snippet child({ props })}
+                  <a href="#top" {...props}>
+                    <item.icon />
+                    <span>{item.title}</span>
+                  </a>
+                {/snippet}
+              </Sidebar.MenuButton>
+            </Sidebar.MenuItem>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
+  <Sidebar.Inset>
+    <div class="flex flex-wrap items-center gap-2 p-2">
+      <Sidebar.Trigger />
+      <ToggleGroup.Root
+        type="single"
+        aria-label="Variant"
+        bind:value={() => variant, (value) => (variant = value || variant)}
+      >
+        <ToggleGroup.Item value="sidebar">sidebar</ToggleGroup.Item>
+        <ToggleGroup.Item value="floating">floating</ToggleGroup.Item>
+        <ToggleGroup.Item value="inset">inset</ToggleGroup.Item>
+      </ToggleGroup.Root>
+    </div>
+  </Sidebar.Inset>
 </Sidebar.Provider>
 ```
 
@@ -408,17 +408,17 @@ The `useSidebar` function is used to control the sidebar. It returns a reactive 
 
 ```svelte
 <script lang="ts">
-	import { useSidebar } from '#lib/components/ui/sidebar/index.js';
+  import { useSidebar } from '#lib/components/ui/sidebar/index.js';
 
-	const sidebar = useSidebar();
+  const sidebar = useSidebar();
 
-	sidebar.state;
-	sidebar.open;
-	sidebar.setOpen(true);
-	sidebar.openMobile;
-	sidebar.setOpenMobile(true);
-	sidebar.isMobile;
-	sidebar.toggle();
+  sidebar.state;
+  sidebar.open;
+  sidebar.setOpen(true);
+  sidebar.openMobile;
+  sidebar.setOpenMobile(true);
+  sidebar.isMobile;
+  sidebar.toggle();
 </script>
 ```
 
@@ -442,37 +442,37 @@ Use the `Sidebar.Header` component to add a sticky header to the sidebar.
 
 ```svelte run
 <script lang="ts">
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 </script>
 
 <Sidebar.Provider class="h-96 min-h-0 overflow-hidden rounded-lg border contain-layout">
-	<Sidebar.Root class="h-full">
-		<Sidebar.Header>
-			<Sidebar.Menu>
-				<Sidebar.MenuItem>
-					<DropdownMenu.Root>
-						<DropdownMenu.Trigger>
-							{#snippet child({ props })}
-								<Sidebar.MenuButton {...props}>
-									Select Workspace
-									<ChevronDownIcon class="ml-auto" />
-								</Sidebar.MenuButton>
-							{/snippet}
-						</DropdownMenu.Trigger>
-						<DropdownMenu.Content class="w-(--bits-dropdown-menu-anchor-width)">
-							<DropdownMenu.Item>Acme Inc</DropdownMenu.Item>
-							<DropdownMenu.Item>Acme Corp.</DropdownMenu.Item>
-						</DropdownMenu.Content>
-					</DropdownMenu.Root>
-				</Sidebar.MenuItem>
-			</Sidebar.Menu>
-		</Sidebar.Header>
-	</Sidebar.Root>
-	<div class="flex-1 p-2">
-		<Sidebar.Trigger />
-	</div>
+  <Sidebar.Root class="h-full">
+    <Sidebar.Header>
+      <Sidebar.Menu>
+        <Sidebar.MenuItem>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger>
+              {#snippet child({ props })}
+                <Sidebar.MenuButton {...props}>
+                  Select Workspace
+                  <ChevronDownIcon class="ml-auto" />
+                </Sidebar.MenuButton>
+              {/snippet}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content class="w-(--bits-dropdown-menu-anchor-width)">
+              <DropdownMenu.Item>Acme Inc</DropdownMenu.Item>
+              <DropdownMenu.Item>Acme Corp.</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Root>
+        </Sidebar.MenuItem>
+      </Sidebar.Menu>
+    </Sidebar.Header>
+  </Sidebar.Root>
+  <div class="flex-1 p-2">
+    <Sidebar.Trigger />
+  </div>
 </Sidebar.Provider>
 ```
 
@@ -482,39 +482,39 @@ Use the `Sidebar.Footer` component to add a sticky footer to the sidebar.
 
 ```svelte run
 <script lang="ts">
-	import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
-	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 </script>
 
 <Sidebar.Provider class="h-96 min-h-0 overflow-hidden rounded-lg border contain-layout">
-	<Sidebar.Root class="h-full">
-		<Sidebar.Content />
-		<Sidebar.Footer>
-			<Sidebar.Menu>
-				<Sidebar.MenuItem>
-					<DropdownMenu.Root>
-						<DropdownMenu.Trigger>
-							{#snippet child({ props })}
-								<Sidebar.MenuButton {...props}>
-									Username
-									<ChevronUpIcon class="ml-auto" />
-								</Sidebar.MenuButton>
-							{/snippet}
-						</DropdownMenu.Trigger>
-						<DropdownMenu.Content side="top" class="w-(--bits-dropdown-menu-anchor-width)">
-							<DropdownMenu.Item>Account</DropdownMenu.Item>
-							<DropdownMenu.Item>Billing</DropdownMenu.Item>
-							<DropdownMenu.Item>Sign out</DropdownMenu.Item>
-						</DropdownMenu.Content>
-					</DropdownMenu.Root>
-				</Sidebar.MenuItem>
-			</Sidebar.Menu>
-		</Sidebar.Footer>
-	</Sidebar.Root>
-	<div class="flex-1 p-2">
-		<Sidebar.Trigger />
-	</div>
+  <Sidebar.Root class="h-full">
+    <Sidebar.Content />
+    <Sidebar.Footer>
+      <Sidebar.Menu>
+        <Sidebar.MenuItem>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger>
+              {#snippet child({ props })}
+                <Sidebar.MenuButton {...props}>
+                  Username
+                  <ChevronUpIcon class="ml-auto" />
+                </Sidebar.MenuButton>
+              {/snippet}
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side="top" class="w-(--bits-dropdown-menu-anchor-width)">
+              <DropdownMenu.Item>Account</DropdownMenu.Item>
+              <DropdownMenu.Item>Billing</DropdownMenu.Item>
+              <DropdownMenu.Item>Sign out</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Root>
+        </Sidebar.MenuItem>
+      </Sidebar.Menu>
+    </Sidebar.Footer>
+  </Sidebar.Root>
+  <div class="flex-1 p-2">
+    <Sidebar.Trigger />
+  </div>
 </Sidebar.Provider>
 ```
 
@@ -524,10 +524,10 @@ The `Sidebar.Content` component is used to wrap the content of the sidebar. This
 
 ```svelte
 <Sidebar.Root>
-	<Sidebar.Content>
-		<Sidebar.Group />
-		<Sidebar.Group />
-	</Sidebar.Content>
+  <Sidebar.Content>
+    <Sidebar.Group />
+    <Sidebar.Group />
+  </Sidebar.Content>
 </Sidebar.Root>
 ```
 
@@ -539,35 +539,35 @@ A `Sidebar.Group` has a `Sidebar.GroupLabel`, a `Sidebar.GroupContent` and an op
 
 ```svelte run
 <script lang="ts">
-	import LifeBuoyIcon from '@lucide/svelte/icons/life-buoy';
-	import SendIcon from '@lucide/svelte/icons/send';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import LifeBuoyIcon from '@lucide/svelte/icons/life-buoy';
+  import SendIcon from '@lucide/svelte/icons/send';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Help</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						<Sidebar.MenuItem>
-							<Sidebar.MenuButton>
-								<LifeBuoyIcon />
-								<span>Support</span>
-							</Sidebar.MenuButton>
-						</Sidebar.MenuItem>
-						<Sidebar.MenuItem>
-							<Sidebar.MenuButton>
-								<SendIcon />
-								<span>Feedback</span>
-							</Sidebar.MenuButton>
-						</Sidebar.MenuItem>
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Help</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            <Sidebar.MenuItem>
+              <Sidebar.MenuButton>
+                <LifeBuoyIcon />
+                <span>Support</span>
+              </Sidebar.MenuButton>
+            </Sidebar.MenuItem>
+            <Sidebar.MenuItem>
+              <Sidebar.MenuButton>
+                <SendIcon />
+                <span>Feedback</span>
+              </Sidebar.MenuButton>
+            </Sidebar.MenuItem>
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -575,51 +575,51 @@ Use `Sidebar.GroupAction` to add a button to the group.
 
 ```svelte run
 <script lang="ts">
-	import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
-	import FrameIcon from '@lucide/svelte/icons/frame';
-	import MapIcon from '@lucide/svelte/icons/map';
-	import PlusIcon from '@lucide/svelte/icons/plus';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
-	import { toast } from 'svelte-sonner';
+  import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
+  import FrameIcon from '@lucide/svelte/icons/frame';
+  import MapIcon from '@lucide/svelte/icons/map';
+  import PlusIcon from '@lucide/svelte/icons/plus';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import { toast } from 'svelte-sonner';
 
-	const projects = [
-		{ name: 'Design Engineering', icon: FrameIcon },
-		{ name: 'Sales & Marketing', icon: ChartPieIcon },
-		{ name: 'Travel', icon: MapIcon }
-	];
+  const projects = [
+    { name: 'Design Engineering', icon: FrameIcon },
+    { name: 'Sales & Marketing', icon: ChartPieIcon },
+    { name: 'Travel', icon: MapIcon },
+  ];
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
-				<Sidebar.GroupAction
-					title="Add project"
-					onclick={() => toast('You clicked the group action')}
-				>
-					<PlusIcon />
-					<span class="sr-only">Add project</span>
-				</Sidebar.GroupAction>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each projects as project (project.name)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton>
-									{#snippet child({ props })}
-										<a href="#top" {...props}>
-											<project.icon />
-											<span>{project.name}</span>
-										</a>
-									{/snippet}
-								</Sidebar.MenuButton>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.GroupAction
+          title="Add project"
+          onclick={() => toast('You clicked the group action')}
+        >
+          <PlusIcon />
+          <span class="sr-only">Add project</span>
+        </Sidebar.GroupAction>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            {#each projects as project (project.name)}
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton>
+                  {#snippet child({ props })}
+                    <a href="#top" {...props}>
+                      <project.icon />
+                      <span>{project.name}</span>
+                    </a>
+                  {/snippet}
+                </Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            {/each}
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -627,50 +627,50 @@ To make a `Sidebar.Group` collapsible, wrap it in a `Collapsible`.
 
 ```svelte run
 <script lang="ts">
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import LifeBuoyIcon from '@lucide/svelte/icons/life-buoy';
-	import SendIcon from '@lucide/svelte/icons/send';
-	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+  import LifeBuoyIcon from '@lucide/svelte/icons/life-buoy';
+  import SendIcon from '@lucide/svelte/icons/send';
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Collapsible.Root open class="group/collapsible">
-				<Sidebar.Group>
-					<Sidebar.GroupLabel class="hover:bg-sidebar-accent">
-						{#snippet child({ props })}
-							<Collapsible.Trigger {...props}>
-								Help
-								<ChevronDownIcon
-									class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180"
-								/>
-							</Collapsible.Trigger>
-						{/snippet}
-					</Sidebar.GroupLabel>
-					<Collapsible.Content>
-						<Sidebar.GroupContent>
-							<Sidebar.Menu>
-								<Sidebar.MenuItem>
-									<Sidebar.MenuButton>
-										<LifeBuoyIcon />
-										<span>Support</span>
-									</Sidebar.MenuButton>
-								</Sidebar.MenuItem>
-								<Sidebar.MenuItem>
-									<Sidebar.MenuButton>
-										<SendIcon />
-										<span>Feedback</span>
-									</Sidebar.MenuButton>
-								</Sidebar.MenuItem>
-							</Sidebar.Menu>
-						</Sidebar.GroupContent>
-					</Collapsible.Content>
-				</Sidebar.Group>
-			</Collapsible.Root>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Collapsible.Root open class="group/collapsible">
+        <Sidebar.Group>
+          <Sidebar.GroupLabel class="hover:bg-sidebar-accent">
+            {#snippet child({ props })}
+              <Collapsible.Trigger {...props}>
+                Help
+                <ChevronDownIcon
+                  class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180"
+                />
+              </Collapsible.Trigger>
+            {/snippet}
+          </Sidebar.GroupLabel>
+          <Collapsible.Content>
+            <Sidebar.GroupContent>
+              <Sidebar.Menu>
+                <Sidebar.MenuItem>
+                  <Sidebar.MenuButton>
+                    <LifeBuoyIcon />
+                    <span>Support</span>
+                  </Sidebar.MenuButton>
+                </Sidebar.MenuItem>
+                <Sidebar.MenuItem>
+                  <Sidebar.MenuButton>
+                    <SendIcon />
+                    <span>Feedback</span>
+                  </Sidebar.MenuButton>
+                </Sidebar.MenuItem>
+              </Sidebar.Menu>
+            </Sidebar.GroupContent>
+          </Collapsible.Content>
+        </Sidebar.Group>
+      </Collapsible.Root>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -680,42 +680,42 @@ The `Sidebar.Menu` component is used for building a menu within a `Sidebar.Group
 
 ```svelte run
 <script lang="ts">
-	import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
-	import FrameIcon from '@lucide/svelte/icons/frame';
-	import MapIcon from '@lucide/svelte/icons/map';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
+  import FrameIcon from '@lucide/svelte/icons/frame';
+  import MapIcon from '@lucide/svelte/icons/map';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const projects = [
-		{ name: 'Design Engineering', icon: FrameIcon },
-		{ name: 'Sales & Marketing', icon: ChartPieIcon },
-		{ name: 'Travel', icon: MapIcon }
-	];
+  const projects = [
+    { name: 'Design Engineering', icon: FrameIcon },
+    { name: 'Sales & Marketing', icon: ChartPieIcon },
+    { name: 'Travel', icon: MapIcon },
+  ];
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each projects as project, index (project.name)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton isActive={index === 0}>
-									{#snippet child({ props })}
-										<a href="#top" {...props}>
-											<project.icon />
-											<span>{project.name}</span>
-										</a>
-									{/snippet}
-								</Sidebar.MenuButton>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            {#each projects as project, index (project.name)}
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton isActive={index === 0}>
+                  {#snippet child({ props })}
+                    <a href="#top" {...props}>
+                      <project.icon />
+                      <span>{project.name}</span>
+                    </a>
+                  {/snippet}
+                </Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            {/each}
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -729,9 +729,9 @@ Use the `isActive` prop to mark a menu item as active.
 
 ```svelte
 <Sidebar.MenuButton isActive>
-	{#snippet child({ props })}
-		<a href="#top" {...props}>Home</a>
-	{/snippet}
+  {#snippet child({ props })}
+    <a href="#top" {...props}>Home</a>
+  {/snippet}
 </Sidebar.MenuButton>
 ```
 
@@ -741,58 +741,58 @@ The `Sidebar.MenuAction` component is used to render a menu action within a `Sid
 
 ```svelte run
 <script lang="ts">
-	import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
-	import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
-	import FrameIcon from '@lucide/svelte/icons/frame';
-	import MapIcon from '@lucide/svelte/icons/map';
-	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
+  import FrameIcon from '@lucide/svelte/icons/frame';
+  import MapIcon from '@lucide/svelte/icons/map';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const projects = [
-		{ name: 'Design Engineering', icon: FrameIcon },
-		{ name: 'Sales & Marketing', icon: ChartPieIcon },
-		{ name: 'Travel', icon: MapIcon }
-	];
+  const projects = [
+    { name: 'Design Engineering', icon: FrameIcon },
+    { name: 'Sales & Marketing', icon: ChartPieIcon },
+    { name: 'Travel', icon: MapIcon },
+  ];
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each projects as project, index (project.name)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton isActive={index === 0}>
-									{#snippet child({ props })}
-										<a href="#top" {...props}>
-											<project.icon />
-											<span>{project.name}</span>
-										</a>
-									{/snippet}
-								</Sidebar.MenuButton>
-								<DropdownMenu.Root>
-									<DropdownMenu.Trigger>
-										{#snippet child({ props })}
-											<Sidebar.MenuAction {...props}>
-												<EllipsisIcon />
-												<span class="sr-only">More</span>
-											</Sidebar.MenuAction>
-										{/snippet}
-									</DropdownMenu.Trigger>
-									<DropdownMenu.Content class="w-40" align="start">
-										<DropdownMenu.Item>Edit Project</DropdownMenu.Item>
-										<DropdownMenu.Item>Delete Project</DropdownMenu.Item>
-									</DropdownMenu.Content>
-								</DropdownMenu.Root>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            {#each projects as project, index (project.name)}
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton isActive={index === 0}>
+                  {#snippet child({ props })}
+                    <a href="#top" {...props}>
+                      <project.icon />
+                      <span>{project.name}</span>
+                    </a>
+                  {/snippet}
+                </Sidebar.MenuButton>
+                <DropdownMenu.Root>
+                  <DropdownMenu.Trigger>
+                    {#snippet child({ props })}
+                      <Sidebar.MenuAction {...props}>
+                        <EllipsisIcon />
+                        <span class="sr-only">More</span>
+                      </Sidebar.MenuAction>
+                    {/snippet}
+                  </DropdownMenu.Trigger>
+                  <DropdownMenu.Content class="w-40" align="start">
+                    <DropdownMenu.Item>Edit Project</DropdownMenu.Item>
+                    <DropdownMenu.Item>Delete Project</DropdownMenu.Item>
+                  </DropdownMenu.Content>
+                </DropdownMenu.Root>
+              </Sidebar.MenuItem>
+            {/each}
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -802,42 +802,42 @@ The `Sidebar.MenuSub` component is used to render a submenu within a `Sidebar.Me
 
 ```svelte run
 <script lang="ts">
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const sections = [
-		{ title: 'Getting Started', items: ['Installation', 'Project Structure'] },
-		{ title: 'Build Your Application', items: ['Routing', 'Data Fetching', 'Rendering'] },
-		{ title: 'Architecture', items: ['Accessibility', 'Supported Browsers'] }
-	];
+  const sections = [
+    { title: 'Getting Started', items: ['Installation', 'Project Structure'] },
+    { title: 'Build Your Application', items: ['Routing', 'Data Fetching', 'Rendering'] },
+    { title: 'Architecture', items: ['Accessibility', 'Supported Browsers'] },
+  ];
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.Menu>
-					{#each sections as section (section.title)}
-						<Sidebar.MenuItem>
-							<Sidebar.MenuButton>
-								{#snippet child({ props })}
-									<a href="#top" {...props}>{section.title}</a>
-								{/snippet}
-							</Sidebar.MenuButton>
-							<Sidebar.MenuSub>
-								{#each section.items as item (item)}
-									<Sidebar.MenuSubItem>
-										<Sidebar.MenuSubButton href="#top" isActive={item === 'Data Fetching'}>
-											<span>{item}</span>
-										</Sidebar.MenuSubButton>
-									</Sidebar.MenuSubItem>
-								{/each}
-							</Sidebar.MenuSub>
-						</Sidebar.MenuItem>
-					{/each}
-				</Sidebar.Menu>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.Menu>
+          {#each sections as section (section.title)}
+            <Sidebar.MenuItem>
+              <Sidebar.MenuButton>
+                {#snippet child({ props })}
+                  <a href="#top" {...props}>{section.title}</a>
+                {/snippet}
+              </Sidebar.MenuButton>
+              <Sidebar.MenuSub>
+                {#each section.items as item (item)}
+                  <Sidebar.MenuSubItem>
+                    <Sidebar.MenuSubButton href="#top" isActive={item === 'Data Fetching'}>
+                      <span>{item}</span>
+                    </Sidebar.MenuSubButton>
+                  </Sidebar.MenuSubItem>
+                {/each}
+              </Sidebar.MenuSub>
+            </Sidebar.MenuItem>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -845,55 +845,55 @@ To make it collapsible, wrap the `Sidebar.MenuItem` in a `Collapsible`.
 
 ```svelte run
 <script lang="ts">
-	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
-	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const sections = [
-		{ title: 'Getting Started', items: ['Installation', 'Project Structure'] },
-		{ title: 'Build Your Application', items: ['Routing', 'Data Fetching', 'Rendering'] },
-		{ title: 'Architecture', items: ['Accessibility', 'Supported Browsers'] }
-	];
+  const sections = [
+    { title: 'Getting Started', items: ['Installation', 'Project Structure'] },
+    { title: 'Build Your Application', items: ['Routing', 'Data Fetching', 'Rendering'] },
+    { title: 'Architecture', items: ['Accessibility', 'Supported Browsers'] },
+  ];
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.Menu>
-					{#each sections as section, index (section.title)}
-						<Collapsible.Root open={index === 1} class="group/collapsible">
-							{#snippet child({ props })}
-								<Sidebar.MenuItem {...props}>
-									<Collapsible.Trigger>
-										{#snippet child({ props })}
-											<Sidebar.MenuButton {...props}>
-												<span>{section.title}</span>
-												<ChevronRightIcon
-													class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90"
-												/>
-											</Sidebar.MenuButton>
-										{/snippet}
-									</Collapsible.Trigger>
-									<Collapsible.Content>
-										<Sidebar.MenuSub>
-											{#each section.items as item (item)}
-												<Sidebar.MenuSubItem>
-													<Sidebar.MenuSubButton href="#top" isActive={item === 'Data Fetching'}>
-														<span>{item}</span>
-													</Sidebar.MenuSubButton>
-												</Sidebar.MenuSubItem>
-											{/each}
-										</Sidebar.MenuSub>
-									</Collapsible.Content>
-								</Sidebar.MenuItem>
-							{/snippet}
-						</Collapsible.Root>
-					{/each}
-				</Sidebar.Menu>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.Menu>
+          {#each sections as section, index (section.title)}
+            <Collapsible.Root open={index === 1} class="group/collapsible">
+              {#snippet child({ props })}
+                <Sidebar.MenuItem {...props}>
+                  <Collapsible.Trigger>
+                    {#snippet child({ props })}
+                      <Sidebar.MenuButton {...props}>
+                        <span>{section.title}</span>
+                        <ChevronRightIcon
+                          class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90"
+                        />
+                      </Sidebar.MenuButton>
+                    {/snippet}
+                  </Collapsible.Trigger>
+                  <Collapsible.Content>
+                    <Sidebar.MenuSub>
+                      {#each section.items as item (item)}
+                        <Sidebar.MenuSubItem>
+                          <Sidebar.MenuSubButton href="#top" isActive={item === 'Data Fetching'}>
+                            <span>{item}</span>
+                          </Sidebar.MenuSubButton>
+                        </Sidebar.MenuSubItem>
+                      {/each}
+                    </Sidebar.MenuSub>
+                  </Collapsible.Content>
+                </Sidebar.MenuItem>
+              {/snippet}
+            </Collapsible.Root>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -903,43 +903,43 @@ The `Sidebar.MenuBadge` component is used to render a badge within a `Sidebar.Me
 
 ```svelte run
 <script lang="ts">
-	import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
-	import FrameIcon from '@lucide/svelte/icons/frame';
-	import MapIcon from '@lucide/svelte/icons/map';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
+  import FrameIcon from '@lucide/svelte/icons/frame';
+  import MapIcon from '@lucide/svelte/icons/map';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
-	const projects = [
-		{ name: 'Design Engineering', icon: FrameIcon, badge: 24 },
-		{ name: 'Sales & Marketing', icon: ChartPieIcon, badge: 12 },
-		{ name: 'Travel', icon: MapIcon, badge: 3 }
-	];
+  const projects = [
+    { name: 'Design Engineering', icon: FrameIcon, badge: 24 },
+    { name: 'Sales & Marketing', icon: ChartPieIcon, badge: 12 },
+    { name: 'Travel', icon: MapIcon, badge: 3 },
+  ];
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each projects as project, index (project.name)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton isActive={index === 0}>
-									{#snippet child({ props })}
-										<a href="#top" {...props}>
-											<project.icon />
-											<span>{project.name}</span>
-										</a>
-									{/snippet}
-								</Sidebar.MenuButton>
-								<Sidebar.MenuBadge>{project.badge}</Sidebar.MenuBadge>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            {#each projects as project, index (project.name)}
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton isActive={index === 0}>
+                  {#snippet child({ props })}
+                    <a href="#top" {...props}>
+                      <project.icon />
+                      <span>{project.name}</span>
+                    </a>
+                  {/snippet}
+                </Sidebar.MenuButton>
+                <Sidebar.MenuBadge>{project.badge}</Sidebar.MenuBadge>
+              </Sidebar.MenuItem>
+            {/each}
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -949,23 +949,23 @@ The `Sidebar.MenuSkeleton` component is used to render a skeleton for a `Sidebar
 
 ```svelte run
 <script lang="ts">
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 </script>
 
 <Sidebar.Provider class="min-h-0 justify-center">
-	<Sidebar.Root collapsible="none" class="rounded-lg border">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.Menu>
-					{#each { length: 5 }, index (index)}
-						<Sidebar.MenuItem>
-							<Sidebar.MenuSkeleton showIcon />
-						</Sidebar.MenuItem>
-					{/each}
-				</Sidebar.Menu>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
+  <Sidebar.Root collapsible="none" class="rounded-lg border">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.Menu>
+          {#each { length: 5 }, index (index)}
+            <Sidebar.MenuItem>
+              <Sidebar.MenuSkeleton showIcon />
+            </Sidebar.MenuItem>
+          {/each}
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
 </Sidebar.Provider>
 ```
 
@@ -975,9 +975,9 @@ Use the `Sidebar.Trigger` component to render a button that toggles the sidebar.
 
 ```svelte
 <script lang="ts">
-	import { useSidebar } from '#lib/components/ui/sidebar/index.js';
+  import { useSidebar } from '#lib/components/ui/sidebar/index.js';
 
-	const sidebar = useSidebar();
+  const sidebar = useSidebar();
 </script>
 
 <button onclick={() => sidebar.toggle()}>Toggle Sidebar</button>
@@ -989,12 +989,12 @@ The `Sidebar.Rail` component is used to render a rail within a `Sidebar.Root`. T
 
 ```svelte
 <Sidebar.Root>
-	<Sidebar.Header />
-	<Sidebar.Content>
-		<Sidebar.Group />
-	</Sidebar.Content>
-	<Sidebar.Footer />
-	<Sidebar.Rail />
+  <Sidebar.Header />
+  <Sidebar.Content>
+    <Sidebar.Group />
+  </Sidebar.Content>
+  <Sidebar.Footer />
+  <Sidebar.Rail />
 </Sidebar.Root>
 ```
 
@@ -1004,57 +1004,57 @@ Use `bind:open` to control the sidebar.
 
 ```svelte run
 <script lang="ts">
-	import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
-	import FrameIcon from '@lucide/svelte/icons/frame';
-	import MapIcon from '@lucide/svelte/icons/map';
-	import PanelLeftCloseIcon from '@lucide/svelte/icons/panel-left-close';
-	import PanelLeftOpenIcon from '@lucide/svelte/icons/panel-left-open';
-	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import ChartPieIcon from '@lucide/svelte/icons/chart-pie';
+  import FrameIcon from '@lucide/svelte/icons/frame';
+  import MapIcon from '@lucide/svelte/icons/map';
+  import PanelLeftCloseIcon from '@lucide/svelte/icons/panel-left-close';
+  import PanelLeftOpenIcon from '@lucide/svelte/icons/panel-left-open';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
 
-	const projects = [
-		{ name: 'Design Engineering', icon: FrameIcon },
-		{ name: 'Sales & Marketing', icon: ChartPieIcon },
-		{ name: 'Travel', icon: MapIcon }
-	];
+  const projects = [
+    { name: 'Design Engineering', icon: FrameIcon },
+    { name: 'Sales & Marketing', icon: ChartPieIcon },
+    { name: 'Travel', icon: MapIcon },
+  ];
 
-	let open = $state(true);
+  let open = $state(true);
 </script>
 
 <Sidebar.Provider bind:open class="h-96 min-h-0 overflow-hidden rounded-lg border contain-layout">
-	<Sidebar.Root class="h-full">
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each projects as project (project.name)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton>
-									{#snippet child({ props })}
-										<a href="#top" {...props}>
-											<project.icon />
-											<span>{project.name}</span>
-										</a>
-									{/snippet}
-								</Sidebar.MenuButton>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-	</Sidebar.Root>
-	<div class="flex-1 p-4">
-		<Button size="sm" variant="outline" onclick={() => (open = !open)}>
-			{#if open}
-				<PanelLeftCloseIcon />
-			{:else}
-				<PanelLeftOpenIcon />
-			{/if}
-			{open ? 'Close' : 'Open'} sidebar
-		</Button>
-	</div>
+  <Sidebar.Root class="h-full">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+          <Sidebar.Menu>
+            {#each projects as project (project.name)}
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton>
+                  {#snippet child({ props })}
+                    <a href="#top" {...props}>
+                      <project.icon />
+                      <span>{project.name}</span>
+                    </a>
+                  {/snippet}
+                </Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            {/each}
+          </Sidebar.Menu>
+        </Sidebar.GroupContent>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar.Root>
+  <div class="flex-1 p-4">
+    <Button size="sm" variant="outline" onclick={() => (open = !open)}>
+      {#if open}
+        <PanelLeftCloseIcon />
+      {:else}
+        <PanelLeftOpenIcon />
+      {/if}
+      {open ? 'Close' : 'Open'} sidebar
+    </Button>
+  </div>
 </Sidebar.Provider>
 ```
 
@@ -1064,14 +1064,14 @@ The sidebar has its own CSS variables. They point to the main tokens, so it foll
 
 ```css
 :root {
-	--sidebar: var(--card);
-	--sidebar-foreground: var(--foreground);
-	--sidebar-primary: var(--primary);
-	--sidebar-primary-foreground: var(--primary-foreground);
-	--sidebar-accent: var(--muted);
-	--sidebar-accent-foreground: var(--foreground);
-	--sidebar-border: var(--border);
-	--sidebar-ring: var(--ring);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 ```
 
@@ -1081,15 +1081,15 @@ Here are some tips for styling the sidebar based on different states.
 
 ```svelte
 <Sidebar.Root collapsible="icon">
-	<Sidebar.Content>
-		<Sidebar.Group class="group-data-[collapsible=icon]:hidden" />
-	</Sidebar.Content>
+  <Sidebar.Content>
+    <Sidebar.Group class="group-data-[collapsible=icon]:hidden" />
+  </Sidebar.Content>
 </Sidebar.Root>
 ```
 
 ```svelte
 <Sidebar.MenuItem>
-	<Sidebar.MenuButton />
-	<Sidebar.MenuAction class="peer-data-[active=true]/menu-button:opacity-100" />
+  <Sidebar.MenuButton />
+  <Sidebar.MenuAction class="peer-data-[active=true]/menu-button:opacity-100" />
 </Sidebar.MenuItem>
 ```

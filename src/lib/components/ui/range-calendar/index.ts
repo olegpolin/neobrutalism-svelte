@@ -18,23 +18,23 @@ import YearSelect from './range-calendar-year-select.svelte';
 import Root from './range-calendar.svelte';
 
 export {
-	Day,
-	Cell,
-	Grid,
-	Header,
-	Months,
-	GridRow,
-	Heading,
-	GridBody,
-	GridHead,
-	HeadCell,
-	NextButton,
-	PrevButton,
-	MonthSelect,
-	YearSelect,
-	Caption,
-	Nav,
-	Month,
-	//
-	Root as RangeCalendar
+  Day,
+  Cell,
+  Grid,
+  Header,
+  Months,
+  GridRow,
+  Heading,
+  GridBody,
+  GridHead,
+  HeadCell,
+  NextButton,
+  PrevButton,
+  MonthSelect,
+  YearSelect,
+  Caption,
+  Nav,
+  Month,
+  //
+  Root as RangeCalendar,
 };

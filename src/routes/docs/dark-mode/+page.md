@@ -15,10 +15,10 @@ Add it to your root layout. It follows the system setting until the user picks a
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
-	import './layout.css';
-	import { ModeWatcher } from 'mode-watcher';
+  import './layout.css';
+  import { ModeWatcher } from 'mode-watcher';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <ModeWatcher />
@@ -29,8 +29,8 @@ Add it to your root layout. It follows the system setting until the user picks a
 
 ```svelte
 <script lang="ts">
-	import { toggleMode } from 'mode-watcher';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { toggleMode } from 'mode-watcher';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Button onclick={toggleMode} variant="outline">Toggle mode</Button>

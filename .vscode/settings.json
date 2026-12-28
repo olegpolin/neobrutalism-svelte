@@ -1,1 +1,5 @@
-{"files.associations":{"*.css":"tailwindcss"},"editor.defaultFormatter":"oxc.oxc-vscode","editor.formatOnSave":true}
+{
+  "files.associations": { "*.css": "tailwindcss" },
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true
+}

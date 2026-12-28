@@ -11,17 +11,17 @@ api: https://bits-ui.com/docs/components/tooltip#api-reference
 
 ```svelte run
 <script lang="ts">
-	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
 </script>
 
 <Tooltip.Provider>
-	<Tooltip.Root>
-		<Tooltip.Trigger class={buttonVariants({ variant: 'outline' })}>Hover</Tooltip.Trigger>
-		<Tooltip.Content>
-			<p>Add to library</p>
-		</Tooltip.Content>
-	</Tooltip.Root>
+  <Tooltip.Root>
+    <Tooltip.Trigger class={buttonVariants({ variant: 'outline' })}>Hover</Tooltip.Trigger>
+    <Tooltip.Content>
+      <p>Add to library</p>
+    </Tooltip.Content>
+  </Tooltip.Root>
 </Tooltip.Provider>
 ```
 
@@ -35,13 +35,13 @@ The `Tooltip.Provider` component should be placed once in your root layout, wrap
 
 ```svelte
 <script lang="ts">
-	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <Tooltip.Provider>
-	{@render children()}
+  {@render children()}
 </Tooltip.Provider>
 ```
 
@@ -49,14 +49,14 @@ Then use tooltips anywhere in your app:
 
 ```svelte
 <script lang="ts">
-	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 </script>
 
 <Tooltip.Root>
-	<Tooltip.Trigger>Hover</Tooltip.Trigger>
-	<Tooltip.Content>
-		<p>Add to library</p>
-	</Tooltip.Content>
+  <Tooltip.Trigger>Hover</Tooltip.Trigger>
+  <Tooltip.Content>
+    <p>Add to library</p>
+  </Tooltip.Content>
 </Tooltip.Root>
 ```
 
@@ -66,7 +66,7 @@ You can nest providers to create groups with different settings. Tooltips use th
 
 ```svelte
 <Tooltip.Provider delayDuration={0}>
-	<!-- Tooltips here will open instantly -->
+  <!-- Tooltips here will open instantly -->
 </Tooltip.Provider>
 ```
 
@@ -76,25 +76,25 @@ Use the `side` prop to change the position of the tooltip.
 
 ```svelte run
 <script lang="ts">
-	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
 
-	const sides = ['left', 'top', 'bottom', 'right'] as const;
+  const sides = ['left', 'top', 'bottom', 'right'] as const;
 </script>
 
 <Tooltip.Provider>
-	<div class="flex flex-wrap justify-center gap-4">
-		{#each sides as side (side)}
-			<Tooltip.Root>
-				<Tooltip.Trigger class={buttonVariants({ variant: 'outline', class: 'capitalize' })}>
-					{side}
-				</Tooltip.Trigger>
-				<Tooltip.Content {side}>
-					<p>Add to library</p>
-				</Tooltip.Content>
-			</Tooltip.Root>
-		{/each}
-	</div>
+  <div class="flex flex-wrap justify-center gap-4">
+    {#each sides as side (side)}
+      <Tooltip.Root>
+        <Tooltip.Trigger class={buttonVariants({ variant: 'outline', class: 'capitalize' })}>
+          {side}
+        </Tooltip.Trigger>
+        <Tooltip.Content {side}>
+          <p>Add to library</p>
+        </Tooltip.Content>
+      </Tooltip.Root>
+    {/each}
+  </div>
 </Tooltip.Provider>
 ```
 
@@ -102,24 +102,22 @@ Use the `side` prop to change the position of the tooltip.
 
 ```svelte run
 <script lang="ts">
-	import SaveIcon from '@lucide/svelte/icons/save';
-	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-	import { buttonVariants } from '#lib/components/ui/button/index.js';
-	import { Kbd } from '#lib/components/ui/kbd/index.js';
+  import SaveIcon from '@lucide/svelte/icons/save';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import { Kbd } from '#lib/components/ui/kbd/index.js';
 </script>
 
 <Tooltip.Provider>
-	<Tooltip.Root>
-		<Tooltip.Trigger
-			aria-label="Save"
-			class={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
-		>
-			<SaveIcon />
-		</Tooltip.Trigger>
-		<Tooltip.Content>
-			Save Changes <Kbd>S</Kbd>
-		</Tooltip.Content>
-	</Tooltip.Root>
+  <Tooltip.Root>
+    <Tooltip.Trigger
+      aria-label="Save"
+      class={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
+    >
+      <SaveIcon />
+    </Tooltip.Trigger>
+    <Tooltip.Content>Save Changes <Kbd>S</Kbd></Tooltip.Content>
+  </Tooltip.Root>
 </Tooltip.Provider>
 ```
 
@@ -129,22 +127,22 @@ Show a tooltip on a disabled button by wrapping it with a span.
 
 ```svelte run
 <script lang="ts">
-	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Tooltip.Provider>
-	<Tooltip.Root>
-		<Tooltip.Trigger>
-			{#snippet child({ props })}
-				<span {...props} class="inline-block w-fit">
-					<Button variant="outline" disabled>Disabled</Button>
-				</span>
-			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Content>
-			<p>This feature is currently unavailable</p>
-		</Tooltip.Content>
-	</Tooltip.Root>
+  <Tooltip.Root>
+    <Tooltip.Trigger>
+      {#snippet child({ props })}
+        <span {...props} class="inline-block w-fit">
+          <Button variant="outline" disabled>Disabled</Button>
+        </span>
+      {/snippet}
+    </Tooltip.Trigger>
+    <Tooltip.Content>
+      <p>This feature is currently unavailable</p>
+    </Tooltip.Content>
+  </Tooltip.Root>
 </Tooltip.Provider>
 ```

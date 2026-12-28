@@ -10,76 +10,76 @@ doc: https://layerchart.com
 
 ```svelte run
 <script lang="ts">
-	import { BarChart } from 'layerchart';
-	import * as Card from '#lib/components/ui/card/index.js';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { BarChart } from 'layerchart';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ date: 'Apr 1', desktop: 222, mobile: 150 },
-		{ date: 'Apr 2', desktop: 97, mobile: 180 },
-		{ date: 'Apr 3', desktop: 167, mobile: 120 },
-		{ date: 'Apr 4', desktop: 242, mobile: 260 },
-		{ date: 'Apr 5', desktop: 373, mobile: 290 },
-		{ date: 'Apr 6', desktop: 301, mobile: 340 },
-		{ date: 'Apr 7', desktop: 245, mobile: 180 },
-		{ date: 'Apr 8', desktop: 409, mobile: 320 },
-		{ date: 'Apr 9', desktop: 59, mobile: 110 },
-		{ date: 'Apr 10', desktop: 261, mobile: 190 },
-		{ date: 'Apr 11', desktop: 327, mobile: 350 },
-		{ date: 'Apr 12', desktop: 292, mobile: 210 },
-		{ date: 'Apr 13', desktop: 342, mobile: 380 },
-		{ date: 'Apr 14', desktop: 137, mobile: 220 }
-	];
+  const chartData = [
+    { date: 'Apr 1', desktop: 222, mobile: 150 },
+    { date: 'Apr 2', desktop: 97, mobile: 180 },
+    { date: 'Apr 3', desktop: 167, mobile: 120 },
+    { date: 'Apr 4', desktop: 242, mobile: 260 },
+    { date: 'Apr 5', desktop: 373, mobile: 290 },
+    { date: 'Apr 6', desktop: 301, mobile: 340 },
+    { date: 'Apr 7', desktop: 245, mobile: 180 },
+    { date: 'Apr 8', desktop: 409, mobile: 320 },
+    { date: 'Apr 9', desktop: 59, mobile: 110 },
+    { date: 'Apr 10', desktop: 261, mobile: 190 },
+    { date: 'Apr 11', desktop: 327, mobile: 350 },
+    { date: 'Apr 12', desktop: 292, mobile: 210 },
+    { date: 'Apr 13', desktop: 342, mobile: 380 },
+    { date: 'Apr 14', desktop: 137, mobile: 220 },
+  ];
 
-	const chartConfig = {
-		desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-		mobile: { label: 'Mobile', color: 'var(--chart-2)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+    mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+  } satisfies Chart.ChartConfig;
 
-	const charts = ['desktop', 'mobile'] as const;
+  const charts = ['desktop', 'mobile'] as const;
 
-	let activeChart = $state<(typeof charts)[number]>('desktop');
+  let activeChart = $state<(typeof charts)[number]>('desktop');
 </script>
 
 <Card.Root class="w-full gap-0 py-0">
-	<Card.Header class="flex flex-col items-stretch gap-0 border-b p-0! sm:flex-row">
-		<div class="flex flex-1 flex-col justify-center gap-1 px-5 py-4">
-			<Card.Title>Bar Chart - Interactive</Card.Title>
-			<Card.Description>Showing total visitors for the last 2 weeks</Card.Description>
-		</div>
-		<div class="flex">
-			{#each charts as key (key)}
-				<button
-					aria-pressed={activeChart === key}
-					class="flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-start even:border-s hover:bg-muted focus-visible:-outline-offset-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:border-s sm:border-t-0"
-					onclick={() => (activeChart = key)}
-				>
-					<span class="text-xs">{chartConfig[key].label}</span>
-					<span class="text-2xl leading-none font-bold">
-						{chartData.reduce((total, day) => total + day[key], 0).toLocaleString()}
-					</span>
-				</button>
-			{/each}
-		</div>
-	</Card.Header>
-	<Card.Content class="p-5">
-		<Chart.Container config={chartConfig} class="aspect-auto h-60 w-full">
-			<BarChart
-				data={chartData}
-				x="date"
-				axis="x"
-				series={[{ key: activeChart, ...chartConfig[activeChart] }]}
-				props={{
-					bars: { motion: { type: 'tween', duration: 200 } },
-					xAxis: { tickSpacing: 60 }
-				}}
-			>
-				{#snippet tooltip()}
-					<Chart.Tooltip />
-				{/snippet}
-			</BarChart>
-		</Chart.Container>
-	</Card.Content>
+  <Card.Header class="flex flex-col items-stretch gap-0 border-b p-0! sm:flex-row">
+    <div class="flex flex-1 flex-col justify-center gap-1 px-5 py-4">
+      <Card.Title>Bar Chart - Interactive</Card.Title>
+      <Card.Description>Showing total visitors for the last 2 weeks</Card.Description>
+    </div>
+    <div class="flex">
+      {#each charts as key (key)}
+        <button
+          aria-pressed={activeChart === key}
+          class="flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-start even:border-s hover:bg-muted focus-visible:-outline-offset-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:border-s sm:border-t-0"
+          onclick={() => (activeChart = key)}
+        >
+          <span class="text-xs">{chartConfig[key].label}</span>
+          <span class="text-2xl leading-none font-bold">
+            {chartData.reduce((total, day) => total + day[key], 0).toLocaleString()}
+          </span>
+        </button>
+      {/each}
+    </div>
+  </Card.Header>
+  <Card.Content class="p-5">
+    <Chart.Container config={chartConfig} class="aspect-auto h-60 w-full">
+      <BarChart
+        data={chartData}
+        x="date"
+        axis="x"
+        series={[{ key: activeChart, ...chartConfig[activeChart] }]}
+        props={{
+          bars: { motion: { type: 'tween', duration: 200 } },
+          xAxis: { tickSpacing: 60 },
+        }}
+      >
+        {#snippet tooltip()}
+          <Chart.Tooltip />
+        {/snippet}
+      </BarChart>
+    </Chart.Container>
+  </Card.Content>
 </Card.Root>
 ```
 
@@ -89,24 +89,24 @@ We use [LayerChart](https://layerchart.com) under the hood. You build your chart
 
 ```svelte
 <script lang="ts">
-	import { BarChart } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { BarChart } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		// ...
-	];
+  const chartData = [
+    // ...
+  ];
 
-	const chartConfig = {
-		// ...
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    // ...
+  } satisfies Chart.ChartConfig;
 </script>
 
 <Chart.Container config={chartConfig}>
-	<BarChart data={chartData} x="date" y="value">
-		{#snippet tooltip()}
-			<Chart.Tooltip />
-		{/snippet}
-	</BarChart>
+  <BarChart data={chartData} x="date" y="value">
+    {#snippet tooltip()}
+      <Chart.Tooltip />
+    {/snippet}
+  </BarChart>
 </Chart.Container>
 ```
 
@@ -128,12 +128,12 @@ The following data represents the number of desktop and mobile users for each mo
 
 ```ts
 const chartData = [
-	{ month: 'March', desktop: 186, mobile: 80 },
-	{ month: 'April', desktop: 305, mobile: 200 },
-	{ month: 'May', desktop: 237, mobile: 120 },
-	{ month: 'June', desktop: 73, mobile: 190 },
-	{ month: 'July', desktop: 209, mobile: 130 },
-	{ month: 'August', desktop: 214, mobile: 140 }
+  { month: 'March', desktop: 186, mobile: 80 },
+  { month: 'April', desktop: 305, mobile: 200 },
+  { month: 'May', desktop: 237, mobile: 120 },
+  { month: 'June', desktop: 73, mobile: 190 },
+  { month: 'July', desktop: 209, mobile: 130 },
+  { month: 'August', desktop: 214, mobile: 140 },
 ];
 ```
 
@@ -143,8 +143,8 @@ The chart config holds configuration for the chart. This is where you place huma
 
 ```ts
 const chartConfig = {
-	desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-	mobile: { label: 'Mobile', color: 'var(--chart-2)' }
+  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+  mobile: { label: 'Mobile', color: 'var(--chart-2)' },
 } satisfies Chart.ChartConfig;
 ```
 
@@ -154,39 +154,39 @@ We're using the `BarChart` component, which is one of LayerChart's simplified ch
 
 ```svelte run
 <script lang="ts">
-	import { BarChart } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { BarChart } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ month: 'March', desktop: 186, mobile: 80 },
-		{ month: 'April', desktop: 305, mobile: 200 },
-		{ month: 'May', desktop: 237, mobile: 120 },
-		{ month: 'June', desktop: 73, mobile: 190 },
-		{ month: 'July', desktop: 209, mobile: 130 },
-		{ month: 'August', desktop: 214, mobile: 140 }
-	];
+  const chartData = [
+    { month: 'March', desktop: 186, mobile: 80 },
+    { month: 'April', desktop: 305, mobile: 200 },
+    { month: 'May', desktop: 237, mobile: 120 },
+    { month: 'June', desktop: 73, mobile: 190 },
+    { month: 'July', desktop: 209, mobile: 130 },
+    { month: 'August', desktop: 214, mobile: 140 },
+  ];
 
-	const chartConfig = {
-		desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-		mobile: { label: 'Mobile', color: 'var(--chart-2)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+    mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <div class="w-full max-w-xl rounded-lg border bg-card p-4">
-	<Chart.Container config={chartConfig} class="min-h-50 w-full">
-		<BarChart
-			data={chartData}
-			x="month"
-			axis="x"
-			seriesLayout="group"
-			bandPadding={0.25}
-			tooltipContext={false}
-			series={[
-				{ key: 'desktop', ...chartConfig.desktop },
-				{ key: 'mobile', ...chartConfig.mobile }
-			]}
-		/>
-	</Chart.Container>
+  <Chart.Container config={chartConfig} class="min-h-50 w-full">
+    <BarChart
+      data={chartData}
+      x="month"
+      axis="x"
+      seriesLayout="group"
+      bandPadding={0.25}
+      tooltipContext={false}
+      series={[
+        { key: 'desktop', ...chartConfig.desktop },
+        { key: 'mobile', ...chartConfig.mobile },
+      ]}
+    />
+  </Chart.Container>
 </div>
 ```
 
@@ -220,46 +220,46 @@ Remove `tooltipContext={false}` and render `Chart.Tooltip` in the `tooltip` snip
 
 ```svelte run
 <script lang="ts">
-	import { BarChart } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { BarChart } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ month: 'March', desktop: 186, mobile: 80 },
-		{ month: 'April', desktop: 305, mobile: 200 },
-		{ month: 'May', desktop: 237, mobile: 120 },
-		{ month: 'June', desktop: 73, mobile: 190 },
-		{ month: 'July', desktop: 209, mobile: 130 },
-		{ month: 'August', desktop: 214, mobile: 140 }
-	];
+  const chartData = [
+    { month: 'March', desktop: 186, mobile: 80 },
+    { month: 'April', desktop: 305, mobile: 200 },
+    { month: 'May', desktop: 237, mobile: 120 },
+    { month: 'June', desktop: 73, mobile: 190 },
+    { month: 'July', desktop: 209, mobile: 130 },
+    { month: 'August', desktop: 214, mobile: 140 },
+  ];
 
-	const chartConfig = {
-		desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-		mobile: { label: 'Mobile', color: 'var(--chart-2)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+    mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <div class="w-full max-w-xl rounded-lg border bg-card p-4">
-	<Chart.Container config={chartConfig} class="min-h-50 w-full">
-		<BarChart
-			data={chartData}
-			x="month"
-			axis="x"
-			seriesLayout="group"
-			bandPadding={0.25}
-			legend
-			props={{
-				xAxis: { format: (month) => month.slice(0, 3) }
-			}}
-			series={[
-				{ key: 'desktop', ...chartConfig.desktop },
-				{ key: 'mobile', ...chartConfig.mobile }
-			]}
-		>
-			{#snippet tooltip()}
-				<Chart.Tooltip />
-			{/snippet}
-		</BarChart>
-	</Chart.Container>
+  <Chart.Container config={chartConfig} class="min-h-50 w-full">
+    <BarChart
+      data={chartData}
+      x="month"
+      axis="x"
+      seriesLayout="group"
+      bandPadding={0.25}
+      legend
+      props={{
+        xAxis: { format: (month) => month.slice(0, 3) },
+      }}
+      series={[
+        { key: 'desktop', ...chartConfig.desktop },
+        { key: 'mobile', ...chartConfig.mobile },
+      ]}
+    >
+      {#snippet tooltip()}
+        <Chart.Tooltip />
+      {/snippet}
+    </BarChart>
+  </Chart.Container>
 </div>
 ```
 
@@ -269,47 +269,47 @@ Set `fillOpacity` to `1` for a solid area. Use `seriesLayout="stack"` when there
 
 ```svelte run
 <script lang="ts">
-	import { AreaChart } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { AreaChart } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ date: new Date(2024, 0), desktop: 186, mobile: 80 },
-		{ date: new Date(2024, 1), desktop: 305, mobile: 200 },
-		{ date: new Date(2024, 2), desktop: 237, mobile: 120 },
-		{ date: new Date(2024, 3), desktop: 73, mobile: 190 },
-		{ date: new Date(2024, 4), desktop: 209, mobile: 130 },
-		{ date: new Date(2024, 5), desktop: 214, mobile: 140 }
-	];
+  const chartData = [
+    { date: new Date(2024, 0), desktop: 186, mobile: 80 },
+    { date: new Date(2024, 1), desktop: 305, mobile: 200 },
+    { date: new Date(2024, 2), desktop: 237, mobile: 120 },
+    { date: new Date(2024, 3), desktop: 73, mobile: 190 },
+    { date: new Date(2024, 4), desktop: 209, mobile: 130 },
+    { date: new Date(2024, 5), desktop: 214, mobile: 140 },
+  ];
 
-	const chartConfig = {
-		mobile: { label: 'Mobile', color: 'var(--chart-2)' },
-		desktop: { label: 'Desktop', color: 'var(--chart-1)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <div class="w-full max-w-xl rounded-lg border bg-card p-4">
-	<Chart.Container config={chartConfig}>
-		<AreaChart
-			data={chartData}
-			x="date"
-			axis="x"
-			seriesLayout="stack"
-			props={{
-				area: { fillOpacity: 1, line: false },
-				xAxis: { format: (date: Date) => date.toLocaleDateString('en-US', { month: 'short' }) }
-			}}
-			series={[
-				{ key: 'mobile', ...chartConfig.mobile },
-				{ key: 'desktop', ...chartConfig.desktop }
-			]}
-		>
-			{#snippet tooltip()}
-				<Chart.Tooltip
-					labelFormatter={(date: Date) => date.toLocaleDateString('en-US', { month: 'long' })}
-				/>
-			{/snippet}
-		</AreaChart>
-	</Chart.Container>
+  <Chart.Container config={chartConfig}>
+    <AreaChart
+      data={chartData}
+      x="date"
+      axis="x"
+      seriesLayout="stack"
+      props={{
+        area: { fillOpacity: 1, line: false },
+        xAxis: { format: (date: Date) => date.toLocaleDateString('en-US', { month: 'short' }) },
+      }}
+      series={[
+        { key: 'mobile', ...chartConfig.mobile },
+        { key: 'desktop', ...chartConfig.desktop },
+      ]}
+    >
+      {#snippet tooltip()}
+        <Chart.Tooltip
+          labelFormatter={(date: Date) => date.toLocaleDateString('en-US', { month: 'long' })}
+        />
+      {/snippet}
+    </AreaChart>
+  </Chart.Container>
 </div>
 ```
 
@@ -319,52 +319,52 @@ A line has no outline of its own. Draw a wider `Spline` in the border color belo
 
 ```svelte run
 <script lang="ts">
-	import { LineChart, Spline } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { LineChart, Spline } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ date: new Date(2024, 0), desktop: 186, mobile: 80 },
-		{ date: new Date(2024, 1), desktop: 305, mobile: 200 },
-		{ date: new Date(2024, 2), desktop: 237, mobile: 120 },
-		{ date: new Date(2024, 3), desktop: 73, mobile: 190 },
-		{ date: new Date(2024, 4), desktop: 209, mobile: 130 },
-		{ date: new Date(2024, 5), desktop: 214, mobile: 140 }
-	];
+  const chartData = [
+    { date: new Date(2024, 0), desktop: 186, mobile: 80 },
+    { date: new Date(2024, 1), desktop: 305, mobile: 200 },
+    { date: new Date(2024, 2), desktop: 237, mobile: 120 },
+    { date: new Date(2024, 3), desktop: 73, mobile: 190 },
+    { date: new Date(2024, 4), desktop: 209, mobile: 130 },
+    { date: new Date(2024, 5), desktop: 214, mobile: 140 },
+  ];
 
-	const chartConfig = {
-		desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-		mobile: { label: 'Mobile', color: 'var(--chart-4)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+    mobile: { label: 'Mobile', color: 'var(--chart-4)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <div class="w-full max-w-xl rounded-lg border bg-card p-4">
-	<Chart.Container config={chartConfig}>
-		<LineChart
-			data={chartData}
-			x="date"
-			axis="x"
-			points
-			props={{
-				spline: { strokeWidth: 4 },
-				xAxis: { format: (date: Date) => date.toLocaleDateString('en-US', { month: 'short' }) }
-			}}
-			series={[
-				{ key: 'desktop', ...chartConfig.desktop },
-				{ key: 'mobile', ...chartConfig.mobile }
-			]}
-		>
-			{#snippet belowMarks()}
-				<Spline seriesKey="desktop" stroke="var(--border)" strokeWidth={8} />
-				<Spline seriesKey="mobile" stroke="var(--border)" strokeWidth={8} />
-			{/snippet}
-			{#snippet tooltip()}
-				<Chart.Tooltip
-					indicator="dashed"
-					labelFormatter={(date: Date) => date.toLocaleDateString('en-US', { month: 'long' })}
-				/>
-			{/snippet}
-		</LineChart>
-	</Chart.Container>
+  <Chart.Container config={chartConfig}>
+    <LineChart
+      data={chartData}
+      x="date"
+      axis="x"
+      points
+      props={{
+        spline: { strokeWidth: 4 },
+        xAxis: { format: (date: Date) => date.toLocaleDateString('en-US', { month: 'short' }) },
+      }}
+      series={[
+        { key: 'desktop', ...chartConfig.desktop },
+        { key: 'mobile', ...chartConfig.mobile },
+      ]}
+    >
+      {#snippet belowMarks()}
+        <Spline seriesKey="desktop" stroke="var(--border)" strokeWidth={8} />
+        <Spline seriesKey="mobile" stroke="var(--border)" strokeWidth={8} />
+      {/snippet}
+      {#snippet tooltip()}
+        <Chart.Tooltip
+          indicator="dashed"
+          labelFormatter={(date: Date) => date.toLocaleDateString('en-US', { month: 'long' })}
+        />
+      {/snippet}
+    </LineChart>
+  </Chart.Container>
 </div>
 ```
 
@@ -374,34 +374,34 @@ Set `innerRadius` to turn the pie into a donut.
 
 ```svelte run
 <script lang="ts">
-	import { PieChart } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { PieChart } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ browser: 'chrome', visitors: 275, color: 'var(--color-chrome)' },
-		{ browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
-		{ browser: 'firefox', visitors: 187, color: 'var(--color-firefox)' },
-		{ browser: 'edge', visitors: 173, color: 'var(--color-edge)' },
-		{ browser: 'other', visitors: 90, color: 'var(--color-other)' }
-	];
+  const chartData = [
+    { browser: 'chrome', visitors: 275, color: 'var(--color-chrome)' },
+    { browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
+    { browser: 'firefox', visitors: 187, color: 'var(--color-firefox)' },
+    { browser: 'edge', visitors: 173, color: 'var(--color-edge)' },
+    { browser: 'other', visitors: 90, color: 'var(--color-other)' },
+  ];
 
-	const chartConfig = {
-		chrome: { label: 'Chrome', color: 'var(--chart-1)' },
-		safari: { label: 'Safari', color: 'var(--chart-2)' },
-		firefox: { label: 'Firefox', color: 'var(--chart-3)' },
-		edge: { label: 'Edge', color: 'var(--chart-4)' },
-		other: { label: 'Other', color: 'var(--chart-5)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    chrome: { label: 'Chrome', color: 'var(--chart-1)' },
+    safari: { label: 'Safari', color: 'var(--chart-2)' },
+    firefox: { label: 'Firefox', color: 'var(--chart-3)' },
+    edge: { label: 'Edge', color: 'var(--chart-4)' },
+    other: { label: 'Other', color: 'var(--chart-5)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <div class="w-full max-w-xl rounded-lg border bg-card p-4">
-	<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-64">
-		<PieChart data={chartData} key="browser" value="visitors" c="color" padding={4}>
-			{#snippet tooltip()}
-				<Chart.Tooltip hideLabel nameKey="browser" />
-			{/snippet}
-		</PieChart>
-	</Chart.Container>
+  <Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-64">
+    <PieChart data={chartData} key="browser" value="visitors" c="color" padding={4}>
+      {#snippet tooltip()}
+        <Chart.Tooltip hideLabel nameKey="browser" />
+      {/snippet}
+    </PieChart>
+  </Chart.Container>
 </div>
 ```
 
@@ -411,51 +411,51 @@ A radar chart is a `radial` line chart with a closed, filled spline.
 
 ```svelte run
 <script lang="ts">
-	import { curveLinearClosed } from 'd3-shape';
-	import { LineChart } from 'layerchart';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import { curveLinearClosed } from 'd3-shape';
+  import { LineChart } from 'layerchart';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartData = [
-		{ month: 'January', desktop: 186 },
-		{ month: 'February', desktop: 305 },
-		{ month: 'March', desktop: 237 },
-		{ month: 'April', desktop: 273 },
-		{ month: 'May', desktop: 209 },
-		{ month: 'June', desktop: 214 }
-	];
+  const chartData = [
+    { month: 'January', desktop: 186 },
+    { month: 'February', desktop: 305 },
+    { month: 'March', desktop: 237 },
+    { month: 'April', desktop: 273 },
+    { month: 'May', desktop: 209 },
+    { month: 'June', desktop: 214 },
+  ];
 
-	const chartConfig = {
-		desktop: { label: 'Desktop', color: 'var(--chart-1)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <div class="w-full max-w-xl rounded-lg border bg-card p-4">
-	<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-72">
-		<LineChart
-			data={chartData}
-			x="month"
-			radial
-			points
-			padding={24}
-			tooltipContext={{ mode: 'quadtree' }}
-			props={{
-				grid: { radialY: 'linear' },
-				spline: {
-					curve: curveLinearClosed,
-					fill: 'var(--color-desktop)',
-					stroke: 'var(--border)',
-					strokeWidth: 2
-				},
-				xAxis: { tickLength: 0 },
-				yAxis: { format: () => '' }
-			}}
-			series={[{ key: 'desktop', ...chartConfig.desktop }]}
-		>
-			{#snippet tooltip()}
-				<Chart.Tooltip indicator="line" />
-			{/snippet}
-		</LineChart>
-	</Chart.Container>
+  <Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-72">
+    <LineChart
+      data={chartData}
+      x="month"
+      radial
+      points
+      padding={24}
+      tooltipContext={{ mode: 'quadtree' }}
+      props={{
+        grid: { radialY: 'linear' },
+        spline: {
+          curve: curveLinearClosed,
+          fill: 'var(--color-desktop)',
+          stroke: 'var(--border)',
+          strokeWidth: 2,
+        },
+        xAxis: { tickLength: 0 },
+        yAxis: { format: () => '' },
+      }}
+      series={[{ key: 'desktop', ...chartConfig.desktop }]}
+    >
+      {#snippet tooltip()}
+        <Chart.Tooltip indicator="line" />
+      {/snippet}
+    </LineChart>
+  </Chart.Container>
 </div>
 ```
 
@@ -465,24 +465,24 @@ The chart config is where you define the labels, icons and colors for a chart. I
 
 ```svelte
 <script lang="ts">
-	import MonitorIcon from '@lucide/svelte/icons/monitor';
-	import * as Chart from '#lib/components/ui/chart/index.js';
+  import MonitorIcon from '@lucide/svelte/icons/monitor';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
-	const chartConfig = {
-		desktop: {
-			label: 'Desktop',
-			icon: MonitorIcon,
-			color: 'var(--chart-1)'
-		},
-		mobile: {
-			label: 'Mobile',
-			// Instead of `color`, a theme object with 'light' and 'dark' keys
-			theme: {
-				light: '#2563eb',
-				dark: '#dc2626'
-			}
-		}
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    desktop: {
+      label: 'Desktop',
+      icon: MonitorIcon,
+      color: 'var(--chart-1)',
+    },
+    mobile: {
+      label: 'Mobile',
+      // Instead of `color`, a theme object with 'light' and 'dark' keys
+      theme: {
+        light: '#2563eb',
+        dark: '#dc2626',
+      },
+    },
+  } satisfies Chart.ChartConfig;
 </script>
 ```
 
@@ -498,8 +498,8 @@ To use a color from the config in your chart, reference it with the format `var(
 
 ```ts
 const chartData = [
-	{ browser: 'chrome', visitors: 275, color: 'var(--color-chrome)' },
-	{ browser: 'safari', visitors: 200, color: 'var(--color-safari)' }
+  { browser: 'chrome', visitors: 275, color: 'var(--color-chrome)' },
+  { browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
 ];
 ```
 
@@ -534,16 +534,16 @@ To use a custom key for tooltip label and names, use the `labelKey` and `nameKey
 
 ```svelte
 <script lang="ts">
-	const chartData = [
-		{ browser: 'chrome', visitors: 187, color: 'var(--color-chrome)' },
-		{ browser: 'safari', visitors: 200, color: 'var(--color-safari)' }
-	];
+  const chartData = [
+    { browser: 'chrome', visitors: 187, color: 'var(--color-chrome)' },
+    { browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
+  ];
 
-	const chartConfig = {
-		visitors: { label: 'Total Visitors' },
-		chrome: { label: 'Chrome', color: 'var(--chart-1)' },
-		safari: { label: 'Safari', color: 'var(--chart-2)' }
-	} satisfies Chart.ChartConfig;
+  const chartConfig = {
+    visitors: { label: 'Total Visitors' },
+    chrome: { label: 'Chrome', color: 'var(--chart-1)' },
+    safari: { label: 'Safari', color: 'var(--chart-2)' },
+  } satisfies Chart.ChartConfig;
 </script>
 
 <Chart.Tooltip labelKey="visitors" nameKey="browser" />

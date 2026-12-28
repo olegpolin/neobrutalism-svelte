@@ -11,12 +11,12 @@ api: https://bits-ui.com/docs/components/range-calendar#api-reference
 
 ```svelte run
 <script lang="ts">
-	import { getLocalTimeZone, today } from '@internationalized/date';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import { getLocalTimeZone, today } from '@internationalized/date';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone());
+  const start = today(getLocalTimeZone());
 
-	let value = $state({ start, end: start.add({ days: 7 }) });
+  let value = $state({ start, end: start.add({ days: 7 }) });
 </script>
 
 <RangeCalendar bind:value class="rounded-lg border shadow-md" />
@@ -30,12 +30,12 @@ api: https://bits-ui.com/docs/components/range-calendar#api-reference
 
 ```svelte
 <script lang="ts">
-	import { getLocalTimeZone, today } from '@internationalized/date';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import { getLocalTimeZone, today } from '@internationalized/date';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone());
+  const start = today(getLocalTimeZone());
 
-	let value = $state({ start, end: start.add({ days: 7 }) });
+  let value = $state({ start, end: start.add({ days: 7 }) });
 </script>
 
 <RangeCalendar bind:value class="rounded-lg border shadow-md" />
@@ -51,12 +51,12 @@ Use `numberOfMonths` to show more than one month.
 
 ```svelte run
 <script lang="ts">
-	import { getLocalTimeZone, today } from '@internationalized/date';
-	import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
+  import { getLocalTimeZone, today } from '@internationalized/date';
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
 
-	const start = today(getLocalTimeZone()).set({ day: 20 });
+  const start = today(getLocalTimeZone()).set({ day: 20 });
 
-	let value = $state({ start, end: start.add({ days: 20 }) });
+  let value = $state({ start, end: start.add({ days: 20 }) });
 </script>
 
 <RangeCalendar bind:value numberOfMonths={2} class="rounded-lg border" />

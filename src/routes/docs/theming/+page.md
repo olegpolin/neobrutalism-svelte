@@ -26,14 +26,14 @@ Values in `:root` are for light mode and values in `.dark` are for dark mode. Th
 
 ```css title="src/routes/layout.css"
 :root {
-	--background: oklch(0.935 0.033 295);
-	--primary: oklch(0.73 0.15 295);
+  --background: oklch(0.935 0.033 295);
+  --primary: oklch(0.73 0.15 295);
 }
 
 .dark {
-	--background: oklch(0.39 0.045 295);
-	--primary: oklch(0.73 0.15 295);
-	--card: oklch(0.285 0.016 295);
+  --background: oklch(0.39 0.045 295);
+  --primary: oklch(0.73 0.15 295);
+  --card: oklch(0.285 0.016 295);
 }
 ```
 
@@ -60,7 +60,7 @@ Text on `--primary` is always dark, so choose a main color that is bright enough
 
 ```css title="src/routes/layout.css"
 :root {
-	--radius: 0px;
+  --radius: 0px;
 }
 ```
 
@@ -70,9 +70,9 @@ Both are part of the Tailwind theme and use `--border` as their color. Change th
 
 ```css title="src/routes/layout.css"
 @theme inline {
-	--default-border-width: 2px;
-	--shadow-sm: 2px 2px 0 0 var(--border);
-	--shadow-md: 4px 4px 0 0 var(--border);
+  --default-border-width: 2px;
+  --shadow-sm: 2px 2px 0 0 var(--border);
+  --shadow-md: 4px 4px 0 0 var(--border);
 }
 ```
 
