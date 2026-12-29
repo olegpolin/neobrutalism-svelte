@@ -20,15 +20,15 @@
     "format:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
     "@internationalized/date": "^3.12.4",
     "@lucide/svelte": "^1.96.0",
     "@mdsvex/plugin-anchors": "^0.1.1",
     "@mdsvex/plugin-external-links": "^0.1.1",
     "@mdsvex/plugin-toc": "^0.2.0",
     "@shadcn-svelte/primitives": "^0.0.1",
-    "@sveltejs/adapter-auto": "^8.0.1",
+    "@sveltejs/adapter-auto": "^10.0.0",
     "@sveltejs/kit": "^3.2.0",
     "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
