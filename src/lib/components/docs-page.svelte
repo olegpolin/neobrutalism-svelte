@@ -78,7 +78,7 @@
         </div>
       {/if}
     </header>
-    <div class="typeset">
+    <div class="typeset *:first:mt-0">
       {@render children()}
     </div>
     <footer class="flex flex-wrap justify-between gap-4 py-6">
