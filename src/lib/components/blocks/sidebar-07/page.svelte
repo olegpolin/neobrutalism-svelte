@@ -23,7 +23,7 @@
       <Separator orientation="vertical" class="me-2 data-vertical:h-5 data-vertical:self-auto" />
       <Breadcrumb.Root>
         <Breadcrumb.List>
-          <Breadcrumb.Item class="hidden md:block">
+          <Breadcrumb.Item class="hidden md:inline-flex">
             <Breadcrumb.Link href="#top">Build Your Application</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator class="hidden md:block" />
