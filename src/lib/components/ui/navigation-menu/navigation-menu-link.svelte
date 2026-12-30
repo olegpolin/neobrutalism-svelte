@@ -13,7 +13,7 @@
   bind:ref
   data-slot="navigation-menu-link"
   class={cn(
-    "flex items-center gap-2 rounded-sm border border-transparent p-2 text-sm hover:bg-muted focus-visible:-outline-offset-3 data-active:border-border data-active:bg-primary data-active:text-primary-foreground data-active:[--muted-foreground:currentColor] data-active:hover:bg-primary [&_svg:not([class*='size-'])]:size-4",
+    "flex items-center gap-2 rounded-sm border border-transparent p-2 text-sm hover:bg-muted focus-visible:-outline-offset-3 data-active:border-border data-active:bg-primary data-active:text-primary-foreground data-active:outline-current data-active:[--muted-foreground:currentColor] data-active:hover:bg-primary [&_svg:not([class*='size-'])]:size-4",
     className,
   )}
   {...restProps}

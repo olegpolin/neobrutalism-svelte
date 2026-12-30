@@ -16,7 +16,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Sidebar.MenuButton {...props} size="lg">
+          <Sidebar.MenuButton {...props} size="lg" class="data-open:bg-sidebar-accent">
             <Avatar.Root class="size-8">
               <Avatar.Fallback>MT</Avatar.Fallback>
             </Avatar.Root>

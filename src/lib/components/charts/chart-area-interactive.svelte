@@ -103,9 +103,15 @@
     desktop: { label: 'Desktop', color: 'var(--chart-1)' },
   } satisfies Chart.ChartConfig;
 
-  const ranges = { '91': 'Last 3 months', '30': 'Last 30 days', '7': 'Last 7 days' };
+  const ranges = [
+    { value: '91', label: 'Last 3 months' },
+    { value: '30', label: 'Last 30 days' },
+    { value: '7', label: 'Last 7 days' },
+  ];
 
-  let days = $state<keyof typeof ranges>('91');
+  let days = $state('91');
+
+  const rangeLabel = $derived(ranges.find(({ value }) => value === days)?.label);
 
   const formatDate = (date: Date) =>
     date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -117,9 +123,9 @@
     <Card.Description>Total visitors by device</Card.Description>
     <Card.Action>
       <Select.Root type="single" bind:value={days}>
-        <Select.Trigger class="w-40" aria-label="Time range">{ranges[days]}</Select.Trigger>
+        <Select.Trigger class="w-40" aria-label="Time range">{rangeLabel}</Select.Trigger>
         <Select.Content>
-          {#each Object.entries(ranges) as [value, label] (value)}
+          {#each ranges as { value, label } (value)}
             <Select.Item {value} {label} />
           {/each}
         </Select.Content>
@@ -137,7 +143,7 @@
         legend
         props={{
           area: { fillOpacity: 1, line: false },
-          xAxis: { format: formatDate, tickSpacing: 80 },
+          xAxis: { format: formatDate, tickSpacing: 80, ticks: days === '7' ? 7 : undefined },
         }}
         series={[
           { key: 'mobile', ...chartConfig.mobile },

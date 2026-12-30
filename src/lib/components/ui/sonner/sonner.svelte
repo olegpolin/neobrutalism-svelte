@@ -9,7 +9,7 @@
   import XIcon from '@lucide/svelte/icons/x';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 
-  let { ...restProps }: SonnerProps = $props();
+  let { toastOptions, ...restProps }: SonnerProps = $props();
 </script>
 
 <Sonner
@@ -19,6 +19,7 @@
   closeButton
   toastOptions={{
     unstyled: true,
+    ...toastOptions,
     classes: {
       toast:
         'flex w-(--width) items-center gap-3 rounded-lg border bg-popover p-4 font-sans text-sm text-popover-foreground shadow-md duration-200! focus-visible:shadow-md! focus-visible:outline-3! focus-visible:outline-ring! data-[expanded=false]:data-[front=false]:*:opacity-0',
@@ -29,6 +30,7 @@
       actionButton: buttonVariants({ size: 'xs' }),
       cancelButton: buttonVariants({ variant: 'outline', size: 'xs' }),
       closeButton: buttonVariants({ variant: 'ghost', size: 'icon-xs', class: 'order-last -mr-1' }),
+      ...toastOptions?.classes,
     },
   }}
   {...restProps}

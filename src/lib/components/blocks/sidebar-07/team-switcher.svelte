@@ -23,7 +23,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Sidebar.MenuButton {...props} size="lg">
+          <Sidebar.MenuButton {...props} size="lg" class="data-open:bg-sidebar-accent">
             <div
               class="flex size-8 shrink-0 items-center justify-center rounded-md border bg-primary text-primary-foreground"
             >
