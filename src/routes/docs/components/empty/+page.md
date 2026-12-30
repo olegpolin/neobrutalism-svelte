@@ -29,7 +29,7 @@ description: Use the Empty component to display an empty state.
     <Button>Create Project</Button>
     <Button variant="outline">Import Project</Button>
   </Empty.Content>
-  <Button variant="link" href="/" size="sm">
+  <Button variant="link" href="#top" size="sm">
     Learn More <ArrowUpRightIcon data-icon="inline-end" />
   </Button>
 </Empty.Root>
@@ -221,7 +221,7 @@ You can add an `InputGroup` component to the `Empty.Content` component.
         <Kbd.Root>/</Kbd.Root>
       </InputGroup.Addon>
     </InputGroup.Root>
-    <Empty.Description>Need help? <a href="/">Contact support</a></Empty.Description>
+    <Empty.Description>Need help? <a href="#top">Contact support</a></Empty.Description>
   </Empty.Content>
 </Empty.Root>
 ```

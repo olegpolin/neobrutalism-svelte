@@ -45,7 +45,7 @@ description: A container that groups related buttons together with consistent st
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="end" class="w-40">
+      <DropdownMenu.Content align="end" class="w-48">
         <DropdownMenu.Group>
           <DropdownMenu.Item>
             <MailCheck />

@@ -82,7 +82,7 @@ Set `aria-invalid` on the checkbox and `data-invalid` on the field wrapper to sh
   import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 </script>
 
-<Field.Group class="mx-auto w-56">
+<Field.Group class="mx-auto w-64">
   <Field.Field orientation="horizontal" data-invalid>
     <Checkbox id="terms-checkbox-invalid" name="terms-checkbox-invalid" aria-invalid="true" />
     <Field.Label for="terms-checkbox-invalid">Accept terms and conditions</Field.Label>
@@ -100,7 +100,7 @@ Pair the checkbox with `Field.Field` and `Field.Label` for proper layout and lab
   import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 </script>
 
-<Field.Group class="mx-auto w-56">
+<Field.Group class="mx-auto w-64">
   <Field.Field orientation="horizontal">
     <Checkbox id="terms-checkbox-basic" name="terms-checkbox-basic" />
     <Field.Label for="terms-checkbox-basic">Accept terms and conditions</Field.Label>
@@ -141,7 +141,7 @@ Use the `disabled` prop to prevent interaction and add the `data-disabled` attri
   import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 </script>
 
-<Field.Group class="mx-auto w-56">
+<Field.Group class="mx-auto w-64">
   <Field.Field orientation="horizontal" data-disabled>
     <Checkbox id="toggle-checkbox-disabled" name="toggle-checkbox-disabled" disabled />
     <Field.Label for="toggle-checkbox-disabled">Enable notifications</Field.Label>

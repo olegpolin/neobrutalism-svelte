@@ -33,7 +33,7 @@ description: Displays a card with header, content, and footer.
         <div class="grid gap-2">
           <div class="flex items-center">
             <Label for="password">Password</Label>
-            <a href="/" class="ml-auto text-sm underline decoration-2 underline-offset-4">
+            <a href="#top" class="ml-auto text-sm underline decoration-2 underline-offset-4">
               Forgot your password?
             </a>
           </div>
@@ -180,7 +180,7 @@ In addition to the `size` prop, you can use the `--card-spacing` CSS variable to
           <div class="grid gap-2">
             <div class="flex items-center">
               <Label for="password-spacing">Password</Label>
-              <a href="/" class="ml-auto text-sm underline decoration-2 underline-offset-4">
+              <a href="#top" class="ml-auto text-sm underline decoration-2 underline-offset-4">
                 Forgot your password?
               </a>
             </div>

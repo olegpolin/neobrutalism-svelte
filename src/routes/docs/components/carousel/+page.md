@@ -117,7 +117,7 @@ To set the spacing between the items, use a `ps-[VALUE]` utility on `Carousel.It
 </script>
 
 <div class="w-full max-w-md px-12">
-  <Carousel.Root>
+  <Carousel.Root opts={{ align: 'start' }}>
     <Carousel.Content class="-ms-8">
       {#each { length: 5 }, i (i)}
         <Carousel.Item class="basis-1/2 ps-8">

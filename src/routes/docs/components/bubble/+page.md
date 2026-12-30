@@ -393,7 +393,7 @@ I also recommend keeping the change in the style file instead of the primitive s
 
 ## Tooltip
 
-Wrap a bubble in a [`Tooltip`](/docs/components/tooltip) to reveal metadata on hover, such as when a message was read.
+Add a [`Tooltip`](/docs/components/tooltip) to a reaction to reveal metadata on hover, such as when a message was read.
 
 ```svelte run
 <script lang="ts">
@@ -419,7 +419,7 @@ Wrap a bubble in a [`Tooltip`](/docs/components/tooltip) to reveal metadata on h
               </Button>
             {/snippet}
           </Tooltip.Trigger>
-          <Tooltip.Content>Read on Jan 5, 2026 at 4:32 PM</Tooltip.Content>
+          <Tooltip.Content side="bottom">Read on Jan 5, 2026 at 4:32 PM</Tooltip.Content>
         </Tooltip.Root>
       </Tooltip.Provider>
     </Bubble.Reactions>

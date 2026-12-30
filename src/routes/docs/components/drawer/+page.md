@@ -71,7 +71,7 @@ doc: https://vaul-svelte.com
 </script>
 
 <Drawer.Root bind:open direction={isMobile.current ? 'bottom' : 'right'}>
-  <Drawer.Trigger class={buttonVariants({ variant: 'secondary' })}>Open Drawer</Drawer.Trigger>
+  <Drawer.Trigger class={buttonVariants({ variant: 'outline' })}>Open Drawer</Drawer.Trigger>
   <Drawer.Content>
     <Drawer.Header>
       <Drawer.Title>Pick a delivery time</Drawer.Title>
@@ -243,7 +243,7 @@ Open drawers from inside another drawer using `Drawer.NestedRoot`. Parent drawer
 {/snippet}
 
 <Drawer.Root {direction}>
-  <Drawer.Trigger class={buttonVariants({ variant: 'secondary' })}>Open Drawer</Drawer.Trigger>
+  <Drawer.Trigger class={buttonVariants({ variant: 'outline' })}>Open Drawer</Drawer.Trigger>
   <Drawer.Content>
     <Drawer.Header>
       <Drawer.Title>Drawer</Drawer.Title>
