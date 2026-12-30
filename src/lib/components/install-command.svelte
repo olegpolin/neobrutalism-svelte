@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  const runners = { pnpm: 'pnpm dlx', npm: 'npx', yarn: 'yarn dlx', bun: 'bun x' };
+  const runners = { pnpm: 'pnpm dlx', npm: 'npx', yarn: 'npx', bun: 'bun x' };
 
   // Shared, so the choice is kept while navigating.
   let packageManager = $state('npm');
@@ -25,7 +25,8 @@
   </Tabs.List>
   {#each Object.entries(runners) as [manager, runner] (manager)}
     <Tabs.Content value={manager} class="relative focus-visible:-outline-offset-3">
-      <pre class="mr-14 ml-4 py-3.5 font-mono break-all whitespace-pre-wrap">{runner} {args}</pre>
+      <pre class="mr-14 ml-4 py-3.5 font-mono wrap-anywhere whitespace-pre-wrap"
+        >{runner} {args}</pre>
       <CopyButton text="{runner} {args}" />
     </Tabs.Content>
   {/each}

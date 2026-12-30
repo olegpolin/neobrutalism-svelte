@@ -9,6 +9,9 @@
   let open = $state(false);
 </script>
 
+<!-- The menu is hidden on large screens, but would still block scrolling. -->
+<svelte:window onresize={() => innerWidth >= 1024 && (open = false)} />
+
 <Popover.Root bind:open>
   <Popover.Trigger
     class={[

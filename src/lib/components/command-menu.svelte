@@ -1,7 +1,7 @@
 <script lang="ts">
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import CornerDownLeftIcon from '@lucide/svelte/icons/corner-down-left';
-  import { docsNav } from '#lib/navigation.js';
+  import { docsNav, mainNav } from '#lib/navigation.js';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Command from '#lib/components/ui/command/index.js';
   import * as Dialog from '#lib/components/ui/dialog/index.js';
@@ -41,7 +41,7 @@
       <Command.Input placeholder="Search documentation..." />
       <Command.List class="min-h-80">
         <Command.Empty>No results found.</Command.Empty>
-        {#each docsNav as group (group.title)}
+        {#each [{ title: 'Pages', items: mainNav }, ...docsNav] as group (group.title)}
           <Command.Group heading={group.title}>
             {#each group.items as item (item.href)}
               <Command.LinkItem href={item.href} value={item.title} onSelect={() => (open = false)}>

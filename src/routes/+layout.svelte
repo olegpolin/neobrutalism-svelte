@@ -17,7 +17,7 @@
 
 <ModeWatcher defaultMode="light" defaultTheme="yellow" />
 
-{#if page.route.id?.startsWith('/view')}
+{#if page.route.id?.startsWith('/view') && !page.error}
   {@render children()}
 {:else}
   <div class="flex min-h-svh flex-col">

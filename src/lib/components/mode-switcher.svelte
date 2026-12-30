@@ -20,8 +20,8 @@
 <Button
   variant="ghost"
   size="icon"
-  title="Toggle theme (D)"
-  aria-label="Toggle theme"
+  title="Toggle dark mode (D)"
+  aria-label="Toggle dark mode"
   aria-keyshortcuts="d"
   onclick={toggleMode}
 >
