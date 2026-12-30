@@ -15,7 +15,7 @@ api: https://bits-ui.com/docs/components/command#api-reference
   import CalendarIcon from '@lucide/svelte/icons/calendar';
   import CreditCardIcon from '@lucide/svelte/icons/credit-card';
   import SettingsIcon from '@lucide/svelte/icons/settings';
-  import SmileIcon from '@lucide/svelte/icons/smile';
+  import FaceSlightlySmilingIcon from '@lucide/svelte/icons/face-slightly-smiling';
   import UserIcon from '@lucide/svelte/icons/user';
   import * as Command from '#lib/components/ui/command/index.js';
 </script>
@@ -30,7 +30,7 @@ api: https://bits-ui.com/docs/components/command#api-reference
         <span>Calendar</span>
       </Command.Item>
       <Command.Item>
-        <SmileIcon />
+        <FaceSlightlySmilingIcon />
         <span>Search Emoji</span>
       </Command.Item>
       <Command.Item disabled>
@@ -167,7 +167,7 @@ A command menu with groups, icons and separators.
   import CalendarIcon from '@lucide/svelte/icons/calendar';
   import CreditCardIcon from '@lucide/svelte/icons/credit-card';
   import SettingsIcon from '@lucide/svelte/icons/settings';
-  import SmileIcon from '@lucide/svelte/icons/smile';
+  import FaceSlightlySmilingIcon from '@lucide/svelte/icons/face-slightly-smiling';
   import UserIcon from '@lucide/svelte/icons/user';
   import * as Command from '#lib/components/ui/command/index.js';
   import { Button } from '#lib/components/ui/button/index.js';
@@ -186,7 +186,7 @@ A command menu with groups, icons and separators.
         <span>Calendar</span>
       </Command.Item>
       <Command.Item>
-        <SmileIcon />
+        <FaceSlightlySmilingIcon />
         <span>Search Emoji</span>
       </Command.Item>
       <Command.Item>

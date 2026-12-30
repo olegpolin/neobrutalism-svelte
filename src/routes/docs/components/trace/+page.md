@@ -10,7 +10,7 @@ description: The building block for reasoning, tool calls, sources and more.
 ```svelte run
 <script lang="ts">
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
-  import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
+  import CircleExclamationPointIcon from '@lucide/svelte/icons/circle-exclamation-point';
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
   import GlobeIcon from '@lucide/svelte/icons/globe';
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
@@ -68,7 +68,7 @@ description: The building block for reasoning, tool calls, sources and more.
             <Trace.Line status={failed ? 'error' : undefined}>
               <Trace.Icon>
                 {#if failed}
-                  <CircleAlertIcon />
+                  <CircleExclamationPointIcon />
                 {:else}
                   <CircleCheckIcon />
                 {/if}
@@ -222,7 +222,7 @@ Set `status` on `Trace.Line` when a step is running, has failed or hasn't starte
 ```svelte run
 <script lang="ts">
   import CircleIcon from '@lucide/svelte/icons/circle';
-  import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
+  import CircleExclamationPointIcon from '@lucide/svelte/icons/circle-exclamation-point';
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
   import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
   import * as Trace from '#lib/components/ui/trace/index.js';
@@ -237,7 +237,7 @@ Set `status` on `Trace.Line` when a step is running, has failed or hasn't starte
   </Trace.Line>
   <Trace.Line status="error">
     <Trace.Icon>
-      <CircleAlertIcon />
+      <CircleExclamationPointIcon />
     </Trace.Icon>
     <Trace.Title>Failed to run pnpm lint</Trace.Title>
   </Trace.Line>

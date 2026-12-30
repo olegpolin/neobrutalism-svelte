@@ -11,7 +11,7 @@ api: https://bits-ui.com/docs/components/navigation-menu#api-reference
 
 ```svelte run
 <script lang="ts">
-  import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
+  import CircleExclamationPointIcon from '@lucide/svelte/icons/circle-exclamation-point';
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
   import CircleDashedIcon from '@lucide/svelte/icons/circle-dashed';
   import * as NavigationMenu from '#lib/components/ui/navigation-menu/index.js';
@@ -99,7 +99,7 @@ api: https://bits-ui.com/docs/components/navigation-menu#api-reference
         <ul class="w-48">
           <li>
             <NavigationMenu.Link href="#top">
-              <CircleAlertIcon />
+              <CircleExclamationPointIcon />
               Backlog
             </NavigationMenu.Link>
           </li>

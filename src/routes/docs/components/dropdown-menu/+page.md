@@ -325,7 +325,7 @@ Show radio options with icons.
 
 ```svelte run
 <script lang="ts">
-  import Building2Icon from '@lucide/svelte/icons/building-2';
+  import BuildingComplexIcon from '@lucide/svelte/icons/building-complex';
   import CreditCardIcon from '@lucide/svelte/icons/credit-card';
   import WalletIcon from '@lucide/svelte/icons/wallet';
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
@@ -351,7 +351,7 @@ Show radio options with icons.
           PayPal
         </DropdownMenu.RadioItem>
         <DropdownMenu.RadioItem value="bank">
-          <Building2Icon />
+          <BuildingComplexIcon />
           Bank Transfer
         </DropdownMenu.RadioItem>
       </DropdownMenu.RadioGroup>

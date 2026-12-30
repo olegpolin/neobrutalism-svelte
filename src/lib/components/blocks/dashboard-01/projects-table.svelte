@@ -4,7 +4,7 @@
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
   import EyeIcon from '@lucide/svelte/icons/eye';
   import LoaderIcon from '@lucide/svelte/icons/loader';
-  import TrashIcon from '@lucide/svelte/icons/trash-2';
+  import TrashIcon from '@lucide/svelte/icons/trash';
   import { SvelteSet } from 'svelte/reactivity';
   import { Badge } from '#lib/components/ui/badge/index.js';
   import { Button } from '#lib/components/ui/button/index.js';

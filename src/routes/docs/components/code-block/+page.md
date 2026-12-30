@@ -16,8 +16,7 @@ description: Displays code, terminal output and diffs with an optional header, l
   import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
   import { Button } from '#lib/components/ui/button/index.js';
 
-  const code = `import { json } from "@sveltejs/kit"
-import type { RequestHandler } from "./$types"
+  const code = `import type { RequestHandler } from "./$types"
 
 export const POST: RequestHandler = async ({ request, locals }) => {
   const { text } = await request.json()
@@ -28,7 +27,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
     sentAt: new Date(),
   })
 
-  return json(message, { status: 201 })
+  return Response.json(message, { status: 201 })
 }`;
 
   function download(value: string, filename: string) {
@@ -78,7 +77,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
   </CodeBlock.Header>
   <CodeBlock.Content {wrap} lineNumbers>
     {#each lines.current as line, index (index)}
-      <CodeBlock.Line variant={index >= 6 && index <= 10 ? 'highlighted' : 'default'} code={line} />
+      <CodeBlock.Line variant={index >= 5 && index <= 9 ? 'highlighted' : 'default'} code={line} />
     {/each}
   </CodeBlock.Content>
 </CodeBlock.Root>

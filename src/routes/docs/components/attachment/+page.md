@@ -206,7 +206,7 @@ Set `state` to reflect the upload lifecycle. `uploading` and `processing` shimme
   import CheckIcon from '@lucide/svelte/icons/check';
   import ClockIcon from '@lucide/svelte/icons/clock';
   import FileTextIcon from '@lucide/svelte/icons/file-text';
-  import FileWarningIcon from '@lucide/svelte/icons/file-warning';
+  import FileExclamationPointIcon from '@lucide/svelte/icons/file-exclamation-point';
   import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
   import XIcon from '@lucide/svelte/icons/x';
   import * as Attachment from '#lib/components/ui/attachment/index.js';
@@ -258,7 +258,7 @@ Set `state` to reflect the upload lifecycle. `uploading` and `processing` shimme
   </Attachment.Root>
   <Attachment.Root state="error" class="w-full">
     <Attachment.Media>
-      <FileWarningIcon />
+      <FileExclamationPointIcon />
     </Attachment.Media>
     <Attachment.Content>
       <Attachment.Title>financial-model.xlsx</Attachment.Title>

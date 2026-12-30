@@ -1,11 +1,11 @@
 <script lang="ts">
   import { mode } from 'mode-watcher';
   import { Toaster as Sonner, type ToasterProps as SonnerProps } from 'svelte-sonner';
-  import Loader2Icon from '@lucide/svelte/icons/loader-2';
+  import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
   import CircleXIcon from '@lucide/svelte/icons/circle-x';
   import InfoIcon from '@lucide/svelte/icons/info';
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+  import TriangleExclamationPointIcon from '@lucide/svelte/icons/triangle-exclamation-point';
   import XIcon from '@lucide/svelte/icons/x';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 
@@ -36,7 +36,7 @@
   {...restProps}
 >
   {#snippet loadingIcon()}
-    <Loader2Icon class="size-5 animate-spin" />
+    <LoaderCircleIcon class="size-5 animate-spin" />
   {/snippet}
   {#snippet successIcon()}
     <CircleCheckIcon class="size-5 fill-green-400 text-black" />
@@ -48,7 +48,7 @@
     <InfoIcon class="size-5 fill-sky-400 text-black" />
   {/snippet}
   {#snippet warningIcon()}
-    <TriangleAlertIcon class="size-5 fill-amber-400 text-black" />
+    <TriangleExclamationPointIcon class="size-5 fill-amber-400 text-black" />
   {/snippet}
   {#snippet closeIcon()}
     <XIcon />

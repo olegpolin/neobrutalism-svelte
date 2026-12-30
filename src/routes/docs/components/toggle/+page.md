@@ -41,7 +41,7 @@ Use `variant="outline"` for an outline style.
 
 ```svelte run
 <script lang="ts">
-  import BoldIcon from '@lucide/svelte/icons/bold';
+  import LetterBIcon from '@lucide/svelte/icons/letter-b';
   import ItalicIcon from '@lucide/svelte/icons/italic';
   import { Toggle } from '#lib/components/ui/toggle/index.js';
 </script>
@@ -52,7 +52,7 @@ Use `variant="outline"` for an outline style.
     Italic
   </Toggle>
   <Toggle variant="outline" aria-label="Toggle bold">
-    <BoldIcon />
+    <LetterBIcon />
     Bold
   </Toggle>
 </div>

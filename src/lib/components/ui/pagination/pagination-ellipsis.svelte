@@ -1,5 +1,5 @@
 <script lang="ts">
-  import MoreHorizontalIcon from '@lucide/svelte/icons/more-horizontal';
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
   import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
   import type { HTMLAttributes } from 'svelte/elements';
 
@@ -20,6 +20,6 @@
   )}
   {...restProps}
 >
-  <MoreHorizontalIcon />
+  <EllipsisIcon />
   <span class="sr-only">More pages</span>
 </span>

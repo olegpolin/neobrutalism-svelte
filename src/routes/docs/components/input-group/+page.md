@@ -364,7 +364,7 @@ Use `align="block-end"` to position the addon below the input.
 ```svelte run
 <script lang="ts">
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-  import MoreHorizontalIcon from '@lucide/svelte/icons/more-horizontal';
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
   import * as InputGroup from '#lib/components/ui/input-group/index.js';
 </script>
@@ -377,7 +377,7 @@ Use `align="block-end"` to position the addon below the input.
         <DropdownMenu.Trigger>
           {#snippet child({ props })}
             <InputGroup.Button {...props} aria-label="More" size="icon-xs">
-              <MoreHorizontalIcon />
+              <EllipsisIcon />
             </InputGroup.Button>
           {/snippet}
         </DropdownMenu.Trigger>
@@ -419,7 +419,7 @@ Use `align="block-end"` to position the addon below the input.
 
 ```svelte run
 <script lang="ts">
-  import HelpCircleIcon from '@lucide/svelte/icons/help-circle';
+  import CircleQuestionMarkIcon from '@lucide/svelte/icons/circle-question-mark';
   import InfoIcon from '@lucide/svelte/icons/info';
   import * as InputGroup from '#lib/components/ui/input-group/index.js';
   import * as Tooltip from '#lib/components/ui/tooltip/index.js';
@@ -453,7 +453,7 @@ Use `align="block-end"` to position the addon below the input.
           <Tooltip.Trigger>
             {#snippet child({ props })}
               <InputGroup.Button {...props} variant="ghost" aria-label="Help" size="icon-xs">
-                <HelpCircleIcon />
+                <CircleQuestionMarkIcon />
               </InputGroup.Button>
             {/snippet}
           </Tooltip.Trigger>
@@ -472,7 +472,7 @@ Use `align="block-end"` to position the addon below the input.
           {#snippet child({ props })}
             <InputGroup.Addon>
               <InputGroup.Button {...props} variant="ghost" aria-label="Help" size="icon-xs">
-                <HelpCircleIcon />
+                <CircleQuestionMarkIcon />
               </InputGroup.Button>
             </InputGroup.Addon>
           {/snippet}

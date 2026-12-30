@@ -82,12 +82,12 @@ Use `variant="destructive"` to create a destructive alert.
 
 ```svelte run
 <script lang="ts">
-  import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
+  import CircleExclamationPointIcon from '@lucide/svelte/icons/circle-exclamation-point';
   import * as Alert from '#lib/components/ui/alert/index.js';
 </script>
 
 <Alert.Root variant="destructive" class="max-w-md">
-  <CircleAlertIcon />
+  <CircleExclamationPointIcon />
   <Alert.Title>Payment failed</Alert.Title>
   <Alert.Description>
     Your payment could not be processed. Please check your payment method and try again.
@@ -120,12 +120,12 @@ You can customize the alert colors by adding custom classes such as `bg-amber-30
 
 ```svelte run
 <script lang="ts">
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+  import TriangleExclamationPointIcon from '@lucide/svelte/icons/triangle-exclamation-point';
   import * as Alert from '#lib/components/ui/alert/index.js';
 </script>
 
 <Alert.Root class="max-w-md bg-amber-300 text-black">
-  <TriangleAlertIcon />
+  <TriangleExclamationPointIcon />
   <Alert.Title>Your subscription will expire in 3 days.</Alert.Title>
   <Alert.Description class="text-black">
     Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.

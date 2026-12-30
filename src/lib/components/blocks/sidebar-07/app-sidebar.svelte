@@ -10,7 +10,7 @@
   import MapIcon from '@lucide/svelte/icons/map';
   import PackageIcon from '@lucide/svelte/icons/package';
   import SettingsIcon from '@lucide/svelte/icons/settings-2';
-  import TrashIcon from '@lucide/svelte/icons/trash-2';
+  import TrashIcon from '@lucide/svelte/icons/trash';
   import * as Collapsible from '#lib/components/ui/collapsible/index.js';
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
   import * as Sidebar from '#lib/components/ui/sidebar/index.js';

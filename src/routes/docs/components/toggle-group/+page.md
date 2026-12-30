@@ -11,7 +11,7 @@ api: https://bits-ui.com/docs/components/toggle-group#api-reference
 
 ```svelte run
 <script lang="ts">
-  import BoldIcon from '@lucide/svelte/icons/bold';
+  import LetterBIcon from '@lucide/svelte/icons/letter-b';
   import ItalicIcon from '@lucide/svelte/icons/italic';
   import UnderlineIcon from '@lucide/svelte/icons/underline';
   import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
@@ -19,7 +19,7 @@ api: https://bits-ui.com/docs/components/toggle-group#api-reference
 
 <ToggleGroup.Root variant="outline" type="multiple">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
-    <BoldIcon />
+    <LetterBIcon />
   </ToggleGroup.Item>
   <ToggleGroup.Item value="italic" aria-label="Toggle italic">
     <ItalicIcon />
@@ -118,7 +118,7 @@ Use `orientation="vertical"` for vertical toggle groups.
 
 ```svelte run
 <script lang="ts">
-  import BoldIcon from '@lucide/svelte/icons/bold';
+  import LetterBIcon from '@lucide/svelte/icons/letter-b';
   import ItalicIcon from '@lucide/svelte/icons/italic';
   import UnderlineIcon from '@lucide/svelte/icons/underline';
   import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
@@ -126,7 +126,7 @@ Use `orientation="vertical"` for vertical toggle groups.
 
 <ToggleGroup.Root type="multiple" orientation="vertical" spacing={1} value={['bold', 'italic']}>
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
-    <BoldIcon />
+    <LetterBIcon />
   </ToggleGroup.Item>
   <ToggleGroup.Item value="italic" aria-label="Toggle italic">
     <ItalicIcon />
@@ -141,7 +141,7 @@ Use `orientation="vertical"` for vertical toggle groups.
 
 ```svelte run
 <script lang="ts">
-  import BoldIcon from '@lucide/svelte/icons/bold';
+  import LetterBIcon from '@lucide/svelte/icons/letter-b';
   import ItalicIcon from '@lucide/svelte/icons/italic';
   import UnderlineIcon from '@lucide/svelte/icons/underline';
   import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
@@ -149,7 +149,7 @@ Use `orientation="vertical"` for vertical toggle groups.
 
 <ToggleGroup.Root disabled type="single">
   <ToggleGroup.Item value="bold" aria-label="Toggle bold">
-    <BoldIcon />
+    <LetterBIcon />
   </ToggleGroup.Item>
   <ToggleGroup.Item value="italic" aria-label="Toggle italic">
     <ItalicIcon />

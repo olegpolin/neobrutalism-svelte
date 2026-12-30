@@ -1,6 +1,6 @@
 <script lang="ts">
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-  import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
+  import CircleExclamationPointIcon from '@lucide/svelte/icons/circle-exclamation-point';
   import LockKeyholeIcon from '@lucide/svelte/icons/lock-keyhole';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Card from '#lib/components/ui/card/index.js';
@@ -32,7 +32,9 @@
   <Card.Footer class="flex-col gap-4">
     <Button class="w-full"><LockKeyholeIcon data-icon="inline-start" /> Update Security</Button>
     <Item.Root variant="outline">
-      <Item.Media variant="icon"><CircleAlertIcon class="text-destructive" /></Item.Media>
+      <Item.Media variant="icon">
+        <CircleExclamationPointIcon class="text-destructive" />
+      </Item.Media>
       <Item.Content>
         <Item.Title>Danger Zone</Item.Title>
         <Item.Description class="line-clamp-1">Archive account and remove catalog</Item.Description>

@@ -162,7 +162,7 @@ Use `Item.Media` with `variant="icon"` to display an icon.
 
 ```svelte run
 <script lang="ts">
-  import ShieldAlertIcon from '@lucide/svelte/icons/shield-alert';
+  import ShieldExclamationPointIcon from '@lucide/svelte/icons/shield-exclamation-point';
   import * as Item from '#lib/components/ui/item/index.js';
   import { Button } from '#lib/components/ui/button/index.js';
 </script>
@@ -170,7 +170,7 @@ Use `Item.Media` with `variant="icon"` to display an icon.
 <div class="flex w-full max-w-lg flex-col gap-6">
   <Item.Root variant="outline">
     <Item.Media variant="icon">
-      <ShieldAlertIcon />
+      <ShieldExclamationPointIcon />
     </Item.Media>
     <Item.Content>
       <Item.Title>Security Alert</Item.Title>

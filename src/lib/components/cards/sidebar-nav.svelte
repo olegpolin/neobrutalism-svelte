@@ -3,7 +3,7 @@
   import ArrowLeftRightIcon from '@lucide/svelte/icons/arrow-left-right';
   import BellIcon from '@lucide/svelte/icons/bell';
   import BookOpenIcon from '@lucide/svelte/icons/book-open';
-  import Building2Icon from '@lucide/svelte/icons/building-2';
+  import BuildingComplexIcon from '@lucide/svelte/icons/building-complex';
   import CalendarIcon from '@lucide/svelte/icons/calendar';
   import ChartBarIcon from '@lucide/svelte/icons/chart-bar';
   import ChartLineIcon from '@lucide/svelte/icons/chart-line';
@@ -50,7 +50,7 @@
         { title: 'Analytics', icon: ChartLineIcon },
         { title: 'Transactions', icon: ArrowLeftRightIcon },
         { title: 'Investments', icon: TrendingUpIcon },
-        { title: 'Accounts', icon: Building2Icon },
+        { title: 'Accounts', icon: BuildingComplexIcon },
         { title: 'Spending', icon: ChartPieIcon },
       ],
     },

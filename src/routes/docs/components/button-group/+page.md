@@ -15,9 +15,9 @@ description: A container that groups related buttons together with consistent st
   import Clock from '@lucide/svelte/icons/clock';
   import ListFilter from '@lucide/svelte/icons/list-filter';
   import MailCheck from '@lucide/svelte/icons/mail-check';
-  import MoreHorizontal from '@lucide/svelte/icons/more-horizontal';
+  import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import Tag from '@lucide/svelte/icons/tag';
-  import Trash2 from '@lucide/svelte/icons/trash-2';
+  import Trash from '@lucide/svelte/icons/trash';
   import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
   import { Button } from '#lib/components/ui/button/index.js';
@@ -41,7 +41,7 @@ description: A container that groups related buttons together with consistent st
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
           <Button {...props} variant="outline" size="icon" aria-label="More Options">
-            <MoreHorizontal />
+            <Ellipsis />
           </Button>
         {/snippet}
       </DropdownMenu.Trigger>
@@ -87,7 +87,7 @@ description: A container that groups related buttons together with consistent st
         <DropdownMenu.Separator />
         <DropdownMenu.Group>
           <DropdownMenu.Item variant="destructive">
-            <Trash2 />
+            <Trash />
             Trash
           </DropdownMenu.Item>
         </DropdownMenu.Group>
@@ -297,7 +297,7 @@ Use `ButtonGroup.Text` to add a label or prefix to the group.
 
 ```svelte run
 <script lang="ts">
-  import Link2Icon from '@lucide/svelte/icons/link-2';
+  import LinkHorizontalIcon from '@lucide/svelte/icons/link-horizontal';
   import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
   import * as InputGroup from '#lib/components/ui/input-group/index.js';
   import { Label } from '#lib/components/ui/label/index.js';
@@ -310,7 +310,7 @@ Use `ButtonGroup.Text` to add a label or prefix to the group.
   <InputGroup.Root>
     <InputGroup.Input id="url" />
     <InputGroup.Addon align="inline-end">
-      <Link2Icon />
+      <LinkHorizontalIcon />
     </InputGroup.Addon>
   </InputGroup.Root>
   <ButtonGroup.Text>.com</ButtonGroup.Text>
@@ -377,7 +377,7 @@ Create a split button group with a `DropdownMenu` component.
 
 ```svelte run
 <script lang="ts">
-  import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
+  import TriangleExclamationPoint from '@lucide/svelte/icons/triangle-exclamation-point';
   import ChevronDown from '@lucide/svelte/icons/chevron-down';
   import Share from '@lucide/svelte/icons/share';
   import Trash from '@lucide/svelte/icons/trash';
@@ -411,7 +411,7 @@ Create a split button group with a `DropdownMenu` component.
           Mark as Read
         </DropdownMenu.Item>
         <DropdownMenu.Item>
-          <AlertTriangle />
+          <TriangleExclamationPoint />
           Report Conversation
         </DropdownMenu.Item>
         <DropdownMenu.Item>

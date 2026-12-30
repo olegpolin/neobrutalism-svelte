@@ -196,7 +196,7 @@ Use the `variant` prop of `AlertDialog.Action` to add a destructive action butto
 
 ```svelte run
 <script lang="ts">
-  import Trash2Icon from '@lucide/svelte/icons/trash-2';
+  import TrashIcon from '@lucide/svelte/icons/trash';
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 </script>
@@ -208,7 +208,7 @@ Use the `variant` prop of `AlertDialog.Action` to add a destructive action butto
   <AlertDialog.Content size="sm">
     <AlertDialog.Header>
       <AlertDialog.Media class="bg-destructive text-card">
-        <Trash2Icon />
+        <TrashIcon />
       </AlertDialog.Media>
       <AlertDialog.Title>Delete chat?</AlertDialog.Title>
       <AlertDialog.Description>
