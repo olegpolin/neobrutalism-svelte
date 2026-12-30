@@ -9,7 +9,7 @@ description: How to set up your project and add components.
 
 ## Create a project
 
-The components need Svelte 5.56 or later. Create a SvelteKit project with Tailwind CSS. The default answers work for every prompt:
+The components support the latest versions of SvelteKit, Svelte and Tailwind CSS. Create a SvelteKit project with Tailwind CSS. The default answers work for every prompt:
 
 ```
 npx sv create my-app --add tailwindcss
@@ -51,8 +51,6 @@ You can then import it like this:
 
 <Button>Click me</Button>
 ```
-
-If your project uses `$lib` instead of `#lib`, change the imports in the examples. The CLI already does this for the components.
 
 ## Add everything
 
