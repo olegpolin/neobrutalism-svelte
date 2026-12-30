@@ -23,7 +23,7 @@
     "@fontsource-variable/dm-sans": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.1",
     "@internationalized/date": "^3.12.4",
-    "@lucide/svelte": "^1.96.0",
+    "@lucide/svelte": "~1.96.0",
     "@mdsvex/plugin-anchors": "^0.1.1",
     "@mdsvex/plugin-external-links": "^0.1.1",
     "@mdsvex/plugin-toc": "^0.2.0",
