@@ -196,21 +196,21 @@ The `props` prop is how you can pass custom props to the various components that
 
 ```svelte {9-11}
 <Chart.Container config={chartConfig} class="min-h-50 w-full">
-	<BarChart
-		data={chartData}
-		x="month"
-		axis="x"
-		seriesLayout="group"
-		bandPadding={0.25}
-		tooltipContext={false}
-		props={{
-			xAxis: { format: (month) => month.slice(0, 3) }
-		}}
-		series={[
-			{ key: 'desktop', ...chartConfig.desktop },
-			{ key: 'mobile', ...chartConfig.mobile }
-		]}
-	/>
+  <BarChart
+    data={chartData}
+    x="month"
+    axis="x"
+    seriesLayout="group"
+    bandPadding={0.25}
+    tooltipContext={false}
+    props={{
+      xAxis: { format: (month) => month.slice(0, 3) }
+    }}
+    series={[
+      { key: 'desktop', ...chartConfig.desktop },
+      { key: 'mobile', ...chartConfig.mobile }
+    ]}
+  />
 </Chart.Container>
 ```
 
@@ -407,7 +407,11 @@ Set `innerRadius` to turn the pie into a donut.
 
 ## Radar
 
-A radar chart is a `radial` line chart with a closed, filled spline.
+A radar chart is a `radial` line chart with a closed, filled spline. The curve comes from D3:
+
+```bash
+npm install -D d3-shape @types/d3-shape
+```
 
 ```svelte run
 <script lang="ts">

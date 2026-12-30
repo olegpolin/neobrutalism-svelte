@@ -82,7 +82,7 @@ api: https://bits-ui.com/docs/components/navigation-menu#api-reference
     <NavigationMenu.Item class="hidden md:block">
       <NavigationMenu.Trigger>Components</NavigationMenu.Trigger>
       <NavigationMenu.Content>
-        <ul class="grid w-125 grid-cols-2 gap-1 lg:w-150">
+        <ul class="grid w-125 grid-cols-2 gap-1">
           {#each components as component (component.title)}
             {@render ListItem({
               href: component.href,

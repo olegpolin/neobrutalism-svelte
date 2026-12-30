@@ -144,6 +144,8 @@ description: Combine labels, controls, and help text to compose accessible form 
 
 ## Usage
 
+This example also uses the [Input](/docs/components/input) and [Switch](/docs/components/switch) components.
+
 ```svelte
 <script lang="ts">
   import * as Field from '#lib/components/ui/field/index.js';

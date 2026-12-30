@@ -121,16 +121,16 @@ A date picker component for selecting a range of dates.
   import CalendarIcon from '@lucide/svelte/icons/calendar';
   import { CalendarDate, DateFormatter, getLocalTimeZone, today } from '@internationalized/date';
   import type { DateRange } from 'bits-ui';
+  import { MediaQuery } from 'svelte/reactivity';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Field from '#lib/components/ui/field/index.js';
   import * as Popover from '#lib/components/ui/popover/index.js';
   import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
-  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js';
 
   const df = new DateFormatter('en-US', { dateStyle: 'medium' });
   const start = new CalendarDate(today(getLocalTimeZone()).year, 1, 20);
 
-  const isMobile = new IsMobile();
+  const isMobile = new MediaQuery('max-width: 767px');
 
   let value = $state<DateRange | undefined>({ start, end: start.add({ days: 20 }) });
 </script>

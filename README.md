@@ -25,15 +25,15 @@ npm install
 npm run dev
 ```
 
-| Path                         | What it holds                                           |
-| ---------------------------- | ------------------------------------------------------- |
-| `src/lib/components/ui`      | The components                                          |
-| `src/lib/components/blocks`  | Whole pages, listed in `src/lib/blocks.ts`              |
-| `src/lib/components/charts`  | Chart examples                                          |
-| `src/routes/layout.css`      | The theme                                               |
-| `src/routes/themes.css`      | The other colors                                        |
-| `src/routes/docs/components` | A page for each component. Blocks marked `run` are live |
-| `scripts/registry.js`        | Writes `registry.json` from the files above             |
+| Path                         | What it holds                                        |
+| ---------------------------- | ---------------------------------------------------- |
+| `src/lib/components/ui`      | The components                                       |
+| `src/lib/components/blocks`  | Whole pages, listed in `src/lib/blocks.ts`           |
+| `src/lib/components/charts`  | Chart examples                                       |
+| `src/routes/layout.css`      | The theme                                            |
+| `src/routes/themes.css`      | The other colors                                     |
+| `src/routes/docs/components` | A page for each component. Code marked `run` is live |
+| `scripts/registry.js`        | Writes `registry.json` from the files above          |
 
 `npm run build` generates the registry in `static/r` and builds the site. Run `npm run check` and `npm run format:check` before you open a pull request.
 

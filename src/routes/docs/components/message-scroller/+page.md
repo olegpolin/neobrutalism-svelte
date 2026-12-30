@@ -1207,7 +1207,7 @@ in any component inside the provider, including controls rendered outside the
 {/snippet}
 
 <MessageScroller.Provider defaultScrollPosition="end">
-  <Card.Root class="h-120 w-full max-w-sm gap-0">
+  <Card.Root class="h-120 w-full max-w-sm gap-0 pb-0">
     <Card.Header class="border-b">
       <Card.Title>Commands</Card.Title>
       <Card.Description>Drive the thread from outside.</Card.Description>

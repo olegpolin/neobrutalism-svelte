@@ -99,6 +99,8 @@ Syntax highlighting is optional and lives in a separate hook, so a block that on
 ```svelte
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
+
+  const output = 'added 42 packages in 3s';
 </script>
 
 <CodeBlock.Root>
@@ -1182,6 +1184,18 @@ While the code streams, the hook tokenizes only the new lines, starting where th
 
 Render the message with [svelte-streamdown](https://github.com/beynar/svelte-streamdown) and route fenced code to a `CodeBlock` with `components.code`. Inline code goes through the `codespan` snippet, so it stays inline.
 
+Install it first:
+
+```bash
+npm install svelte-streamdown
+```
+
+Then add its classes to your stylesheet:
+
+```css title="src/routes/layout.css"
+@source '../../node_modules/svelte-streamdown/**/*';
+```
+
 The `code` component gets `incomplete`, which is `true` until the closing fence arrives. Use it to disable the copy button while the code is incomplete.
 
 ```svelte title="markdown-code-block.svelte"
@@ -1215,7 +1229,18 @@ The `code` component gets `incomplete`, which is `true` until the closing fence 
 ```
 
 ```svelte
-<Streamdown {content} controls={false} components={{ code: MarkdownCodeBlock }} />
+<script lang="ts">
+  import { Streamdown } from 'svelte-streamdown';
+  import MarkdownCodeBlock from './markdown-code-block.svelte';
+
+  let { content }: { content: string } = $props();
+</script>
+
+<Streamdown {content} controls={false} components={{ code: MarkdownCodeBlock }}>
+  {#snippet codespan({ children })}
+    <code class="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em]">{@render children()}</code>
+  {/snippet}
+</Streamdown>
 ```
 
 ## Accessibility

@@ -56,11 +56,11 @@ You can replace the default spinner icon with any other icon by editing the `Spi
 
 ```svelte title="src/lib/components/ui/spinner/spinner.svelte"
 <script lang="ts">
+  import type { LucideProps } from '@lucide/svelte';
   import LoaderIcon from '@lucide/svelte/icons/loader';
   import { cn } from '#lib/utils.js';
-  import type { SVGAttributes } from 'svelte/elements';
 
-  let { class: className, ...restProps }: SVGAttributes<SVGSVGElement> = $props();
+  let { class: className, ...restProps }: LucideProps = $props();
 </script>
 
 <LoaderIcon

@@ -10,11 +10,11 @@ doc: https://vaul-svelte.com
 
 ```svelte run
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import { toast } from 'svelte-sonner';
   import * as Drawer from '#lib/components/ui/drawer/index.js';
   import * as Field from '#lib/components/ui/field/index.js';
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
-  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js';
   import { Badge } from '#lib/components/ui/badge/index.js';
   import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 
@@ -54,7 +54,7 @@ doc: https://vaul-svelte.com
 
   let open = $state(false);
   let deliveryTime = $state('asap');
-  const isMobile = new IsMobile();
+  const isMobile = new MediaQuery('max-width: 767px');
 
   function handleConfirm() {
     const selected = deliveryTimes.find((time) => time.value === deliveryTime);
@@ -226,11 +226,11 @@ Open drawers from inside another drawer using `Drawer.NestedRoot`. Parent drawer
 
 ```svelte run
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import * as Drawer from '#lib/components/ui/drawer/index.js';
-  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 
-  const isMobile = new IsMobile();
+  const isMobile = new MediaQuery('max-width: 767px');
   const direction = $derived(isMobile.current ? 'bottom' : 'right');
 </script>
 

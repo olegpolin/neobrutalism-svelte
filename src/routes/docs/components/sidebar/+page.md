@@ -130,7 +130,7 @@ description: A composable, themeable and customizable sidebar component.
           <DropdownMenu.Root>
             <DropdownMenu.Trigger>
               {#snippet child({ props })}
-                <Sidebar.MenuButton size="lg" {...props}>
+                <Sidebar.MenuButton size="lg" class="data-open:bg-sidebar-accent" {...props}>
                   <Avatar.Root class="size-8">
                     <Avatar.Image src="https://github.com/shadcn.png" alt="" />
                     <Avatar.Fallback>CN</Avatar.Fallback>
@@ -169,6 +169,7 @@ description: A composable, themeable and customizable sidebar component.
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
+  import './layout.css';
   import * as Sidebar from '#lib/components/ui/sidebar/index.js';
   import AppSidebar from '#lib/components/app-sidebar.svelte';
 
@@ -971,7 +972,7 @@ The `Sidebar.MenuSkeleton` component is used to render a skeleton for a `Sidebar
 
 ## Sidebar.Trigger
 
-Use the `Sidebar.Trigger` component to render a button that toggles the sidebar.
+Use the `Sidebar.Trigger` component to render a button that toggles the sidebar. For your own button, use `useSidebar`:
 
 ```svelte
 <script lang="ts">
@@ -1000,7 +1001,7 @@ The `Sidebar.Rail` component is used to render a rail within a `Sidebar.Root`. T
 
 ## Controlled Sidebar
 
-Use `bind:open` to control the sidebar.
+Use `bind:open` to control the sidebar on large screens. On phones it opens with `Sidebar.Trigger` or `useSidebar().setOpenMobile`.
 
 ```svelte run
 <script lang="ts">

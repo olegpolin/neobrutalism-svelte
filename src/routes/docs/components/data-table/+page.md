@@ -312,6 +312,8 @@ This guide uses **TanStack Table v9**. Install it first:
 npm install @tanstack/svelte-table
 ```
 
+Put the files below next to each other in the route that shows the table, such as `src/routes/payments`.
+
 ### Set up the features
 
 TanStack Table v9 is feature-based: you opt into the behavior you want by declaring it with `tableFeatures()`. Anything you don't register is tree-shaken out of your bundle.
@@ -379,6 +381,34 @@ export const columns = columnHelper.columns([
 ]);
 ```
 
+The actions are a component that gets the row's `id`:
+
+```svelte
+<!-- data-table-actions.svelte -->
+<script lang="ts">
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+
+  let { id }: { id: string } = $props();
+</script>
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger>
+    {#snippet child({ props })}
+      <Button {...props} variant="ghost" size="icon-sm" aria-label="Open menu">
+        <EllipsisIcon />
+      </Button>
+    {/snippet}
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content align="end">
+    <DropdownMenu.Item onSelect={() => navigator.clipboard.writeText(id)}>
+      Copy payment ID
+    </DropdownMenu.Item>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+```
+
 ### Render the table
 
 `createTable` must be called at the top level of your `<script>`. From there the table manages its own state, and reads such as `table.getRowModel()` are reactive.
@@ -400,7 +430,9 @@ export const columns = columnHelper.columns([
     get data() {
       return data;
     },
-    columns,
+    get columns() {
+      return columns;
+    },
   });
 </script>
 
@@ -462,6 +494,23 @@ export const columns = columnHelper.columns([
     </Button>
   </div>
 </div>
+```
+
+Then use it in the page:
+
+```svelte
+<!-- +page.svelte -->
+<script lang="ts">
+  import { columns, type Payment } from './columns.js';
+  import DataTable from './data-table.svelte';
+
+  const data: Payment[] = [
+    { id: '728ed52f', amount: 100, status: 'pending', email: 'maria@example.com' },
+    { id: '489e1d42', amount: 125, status: 'processing', email: 'jordan@example.com' },
+  ];
+</script>
+
+<DataTable {data} {columns} />
 ```
 
 See the [TanStack Table documentation](https://tanstack.com/table/latest/docs/framework/svelte/quick-start) for controlled state, server-side data and the full API.

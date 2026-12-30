@@ -50,27 +50,6 @@ api: https://bits-ui.com/docs/components/select#api-reference
 ```svelte
 <script lang="ts">
   import * as Select from '#lib/components/ui/select/index.js';
-</script>
-
-<Select.Root type="single">
-  <Select.Trigger class="w-44">
-    <Select.Value placeholder="Select a theme" />
-  </Select.Trigger>
-  <Select.Content>
-    <Select.Item value="light">Light</Select.Item>
-    <Select.Item value="dark">Dark</Select.Item>
-    <Select.Item value="system">System</Select.Item>
-  </Select.Content>
-</Select.Root>
-```
-
-`Select.Value` renders the label of the selected item, falling back to `placeholder` when nothing is selected.
-
-Pass `items` to `Select.Root` to keep showing the label after the menu closes. Otherwise the trigger shows the raw value:
-
-```svelte
-<script lang="ts">
-  import * as Select from '#lib/components/ui/select/index.js';
 
   const themes = [
     { value: 'light', label: 'Light' },
@@ -90,6 +69,8 @@ Pass `items` to `Select.Root` to keep showing the label after the menu closes. O
   </Select.Content>
 </Select.Root>
 ```
+
+`Select.Value` renders the label of the selected item, falling back to `placeholder` when nothing is selected. Without `items` on `Select.Root`, it shows the raw value once the menu closes.
 
 ## Groups
 

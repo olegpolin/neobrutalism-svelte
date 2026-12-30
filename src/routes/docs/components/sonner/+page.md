@@ -38,10 +38,11 @@ The Sonner component is provided by [svelte-sonner](https://svelte-sonner.vercel
 
 <InstallCommand name="sonner" />
 
-Add the `Toaster` component to your root layout:
+Add the import and the `Toaster` component to your root layout:
 
-```svelte
+```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
+  import './layout.css';
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 
   let { children } = $props();

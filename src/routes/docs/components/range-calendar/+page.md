@@ -59,5 +59,5 @@ Use `numberOfMonths` to show more than one month.
   let value = $state({ start, end: start.add({ days: 20 }) });
 </script>
 
-<RangeCalendar bind:value numberOfMonths={2} class="rounded-lg border" />
+<RangeCalendar bind:value numberOfMonths={2} class="rounded-lg border shadow-md" />
 ```

@@ -68,8 +68,18 @@ See the installation instructions for the [Popover](/docs/components/popover#ins
 Put `Command.Root` inside `Popover.Content` and mark the selected item with `data-checked`.
 
 ```svelte
+<script lang="ts">
+  import * as Command from '#lib/components/ui/command/index.js';
+  import * as Popover from '#lib/components/ui/popover/index.js';
+
+  const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'];
+
+  let open = $state(false);
+  let value = $state('');
+</script>
+
 <Popover.Root bind:open>
-  <Popover.Trigger>Select a framework</Popover.Trigger>
+  <Popover.Trigger>{value || 'Select a framework'}</Popover.Trigger>
   <Popover.Content class="p-0">
     <Command.Root>
       <Command.Input placeholder="Search framework..." />

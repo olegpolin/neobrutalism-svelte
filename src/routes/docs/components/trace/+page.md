@@ -768,15 +768,14 @@ A commit is a collapsible row with a line for each changed file. Say what change
       added: false,
       additions: 2,
       deletions: 2,
-      diff: `@@ -14,7 +14,7 @@ export default async function LoginPage({
-   searchParams,
- }) {
-   const { next } = await searchParams
+      diff: `@@ -3,6 +3,6 @@ import type { PageLoad } from "./$types"
+ export const load: PageLoad = ({ url }) => {
+   const next = url.searchParams.get("next")
 -  const redirectTo =
 -    next && next.startsWith("/") ? next : "/"
 +  const redirectTo = safeRedirect(next)
 +
-   return <LoginForm redirectTo={redirectTo} />
+   return { redirectTo }
  }`,
     },
     {
@@ -785,7 +784,7 @@ A commit is a collapsible row with a line for each changed file. Say what change
       additions: 7,
       deletions: 0,
       diff: `@@ -0,0 +1,7 @@
-+export function safeRedirect(next: string | undefined) {
++export function safeRedirect(next: string | null) {
 +  if (!next || !next.startsWith("/") || next.startsWith("//")) {
 +    return "/"
 +  }

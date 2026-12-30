@@ -18,7 +18,7 @@ cd my-app
 
 ## Initialize shadcn-svelte
 
-Run `init` with the preset these components use, and accept the defaults:
+If your project already uses shadcn-svelte, skip this step. Otherwise, run `init` with the preset these components use, and accept the defaults:
 
 ```
 npx shadcn-svelte@latest init --preset b0
@@ -26,13 +26,13 @@ npx shadcn-svelte@latest init --preset b0
 
 ## Add the theme
 
-The theme adds the colors, borders, shadows and fonts to your global stylesheet. The components need it to look right:
+The theme adds the colors, borders, shadows and fonts to your global stylesheet. The components need it to look right.
+
+On Windows, make sure your stylesheet uses LF line endings first. With CRLF, the CLI writes invalid CSS.
 
 <InstallCommand name="theme" />
 
 Every color on the [themes page](/themes) can be added on top of it in the same way.
-
-On Windows, make sure your stylesheet uses LF line endings first. With CRLF, the CLI writes invalid CSS.
 
 ## Add components
 
@@ -40,7 +40,7 @@ Add components using their registry URL. For example, to add the button:
 
 <InstallCommand name="button" />
 
-The command for each component is on its docs page. The npm packages and other components it needs are installed too.
+The command for each component is on its docs page. The npm packages and other components it needs are installed too. If you already have a component with that name, the CLI asks before replacing it.
 
 You can then import it like this:
 
@@ -52,8 +52,10 @@ You can then import it like this:
 <Button>Click me</Button>
 ```
 
+If your project uses `$lib` instead of `#lib`, change the imports in the examples. The CLI already does this for the components.
+
 ## Add everything
 
-You can also add the theme and all components at once:
+You can also add the theme and all components at once. This sets the colors back to yellow, so add another color afterwards:
 
 <InstallCommand name="all" />
