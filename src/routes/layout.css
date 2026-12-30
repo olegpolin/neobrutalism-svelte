@@ -168,8 +168,9 @@
 
   /* Highlighted code blocks. */
   .twinkleplop {
-    @apply no-scrollbar max-h-96 overflow-auto py-3.5 pr-14 pl-4 font-mono text-sm leading-6.5;
+    @apply overflow-x-auto py-3.5 pr-14 pl-4 font-mono text-sm leading-6.5;
     tab-size: 2;
+    scrollbar-width: thin;
   }
 }
 

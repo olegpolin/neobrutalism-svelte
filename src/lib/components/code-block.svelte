@@ -27,14 +27,22 @@
   {:else if title}
     <figcaption class="border-b px-4 py-2.5 font-mono text-sm">{title}</figcaption>
   {/if}
-  {#if Demo && !expanded}
-    <div class="flex justify-center p-3">
-      <Button variant="outline" size="sm" onclick={() => (expanded = true)}>View code</Button>
-    </div>
-  {:else}
-    <div class="relative">
+  {#if !Demo || expanded}
+    <div class={['relative', Demo && 'border-b']}>
       {@render children()}
       <CopyButton text={code} />
+    </div>
+  {/if}
+  {#if Demo}
+    <div class="flex justify-center p-3">
+      <Button
+        variant="outline"
+        size="sm"
+        aria-expanded={expanded}
+        onclick={() => (expanded = !expanded)}
+      >
+        {expanded ? 'Hide' : 'View'} code
+      </Button>
     </div>
   {/if}
 </figure>

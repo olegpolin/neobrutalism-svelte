@@ -96,7 +96,9 @@
       {/if}
     </footer>
   </article>
-  <aside class="sticky top-16 hidden h-[calc(100svh-4rem)] w-64 pt-12 xl:block">
+  <aside
+    class="sticky top-16 hidden h-[calc(100svh-4rem)] w-64 [scrollbar-width:thin] overflow-y-auto pt-12 xl:block"
+  >
     {#if headings.length}
       <DocsToc {headings} />
     {/if}
