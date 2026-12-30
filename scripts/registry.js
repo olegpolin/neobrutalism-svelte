@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { blocks } from '../src/lib/blocks.ts';
 import { siteConfig } from '../src/lib/config.ts';
+import { themes } from '../src/lib/themes.ts';
 
 const read = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -36,7 +37,9 @@ function dependencies(paths, self) {
   const imports = code.matchAll(/'#lib\/(?:components\/ui\/|hooks\/|(?=[\w-]+\.js'))([\w-]+)/g);
   const names = new Set(Array.from(imports, ([, name]) => name));
   names.delete(self);
-  return Array.from(names, (name) => (name === 'utils' ? name : `local:${name}`)).sort();
+  // `init` has already added it.
+  names.delete('utils');
+  return Array.from(names, (name) => `local:${name}`).sort();
 }
 
 const fonts = ['@fontsource-variable/dm-sans', '@fontsource-variable/geist-mono'];
@@ -76,7 +79,7 @@ const theme = {
   files: [],
 };
 
-const colors = Array.from(themesCss.matchAll(/^\[data-theme\^='(.+)'\]/gm), ([, name]) => name)
+const colors = themes
   .flatMap((name) => [name, `${name}-duotone`])
   .map((theme) => {
     const [name] = theme.split('-');
@@ -146,7 +149,7 @@ const pages = blocks.map(({ name, title, description }) => {
     files: paths.map((path) =>
       path.endsWith('/page.svelte')
         ? { path, type: 'registry:page', target: `${name}/+page.svelte` }
-        : { path, type: 'registry:component', target: path.replace('src/lib/components/', '') },
+        : { path, type: 'registry:component', target: path.split('/blocks/')[1] },
     ),
   };
 });
@@ -166,7 +169,7 @@ const all = {
   type: 'registry:style',
   title: 'All components',
   description: 'The theme and every component.',
-  registryDependencies: ['utils', 'local:theme', ...ui.map(({ name }) => `local:${name}`)],
+  registryDependencies: ['local:theme', ...ui.map(({ name }) => `local:${name}`)],
   files: [],
 };
 
@@ -177,7 +180,8 @@ const registry = {
   aliases: {
     lib: '#lib',
     ui: '#lib/components/ui',
-    components: '#lib/components',
+    // The blocks only, or the CLI would write imports of `ui` as `components/ui`.
+    components: '#lib/components/blocks',
     utils: '#lib/utils',
     hooks: '#lib/hooks',
   },
