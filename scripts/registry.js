@@ -4,7 +4,7 @@ import { blocks } from '../src/lib/blocks.ts';
 import { siteConfig } from '../src/lib/config.ts';
 import { themes } from '../src/lib/themes.ts';
 
-const read = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
+const read = (path) => readFileSync(path, 'utf8');
 const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 const layoutCss = withoutComments(read('src/routes/layout.css'));
